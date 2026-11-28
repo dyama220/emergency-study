@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>うさぎ もじ ギャラクシー</title>
+<title>うさぎ もじ にっきゅー</title>
 <style>
 :root{--navy:#070c26;--navy2:#0d1538;--ink:#eef2ff;--rb:linear-gradient(115deg,#ff4d6d,#ff9f1c,#ffe94d,#4dff88,#32d2ff,#6c63ff,#d65bff,#ff4d6d);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -96,6 +96,19 @@ background:linear-gradient(var(--navy2),var(--navy2)) padding-box,var(--rb) bord
 #gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(2,4,18,.9);padding:16px;overflow:auto}
 #gc{width:min(100%,420px);text-align:center}#gc .row{margin:14px 0}
 .rbw{background:var(--rb);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flow 3s linear infinite;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
+.mode{position:relative}
+.medal{position:absolute;top:-14px;right:-8px;width:46px;height:60px;filter:drop-shadow(0 0 8px #ffd23f);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(4deg)}}
+/* ボタン：単色ネオンが基本、押した瞬間だけ虹色 */
+:root{--nc:#9fb0ff}
+#m-hira{--nc:#ff5fa2}#m-kata{--nc:#32d2ff}#m-kanji{--nc:#7dff6b}
+.ch button,.mini,.mode{background:linear-gradient(var(--navy2),var(--navy2)) padding-box,linear-gradient(var(--nc),var(--nc)) border-box;background-size:100% 100%;animation:none;box-shadow:0 0 9px var(--nc),inset 0 0 8px rgba(255,255,255,.06);transition:transform .12s}
+.mode b.neon{background:none;-webkit-text-fill-color:var(--nc);color:var(--nc);animation:none;text-shadow:0 0 12px var(--nc)}
+.ch button.nudge{animation:nd 1s ease-in-out infinite;box-shadow:0 0 22px #ffe94d}
+.next{background:var(--nc);animation:none;box-shadow:0 0 18px var(--nc);color:#10153a}
+.ch button.hit,.mini.hit,.mode.hit,.ch button:active,.mini:active,.mode:active{background:linear-gradient(var(--navy2),var(--navy2)) padding-box,var(--rb) border-box;background-size:100% 100%,200% 100%;animation:flow .6s linear infinite;box-shadow:0 0 18px #fff,0 0 30px #b36bff;transform:scale(.97)}
+.next.hit,.next:active{background:var(--rb);background-size:200% 100%;animation:flow .6s linear infinite;box-shadow:0 0 22px #fff,0 0 32px #b36bff;transform:scale(.97)}
+#rsb{font-size:15px;min-height:46px;padding:0 18px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.draw path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -194,7 +207,7 @@ function render(){
  var st=$("stage");done=false;wrong=0;glow(st,"flash");
  if(i>=Q.length){
   showRabbit(false);
-  var last=sg>=STG.length-1;st.innerHTML='<div class="end"><div class="neon glow" style="font-size:30px">'+(last?"ぜんぶ クリア！":"ステージ "+(sg+1)+" クリア！")+'</div><div style="width:150px;animation:hue 5s linear infinite">'+rabbit(off()+c)+'</div><p class="qt">'+(last?"うさぎは キラキラの おうさまに なったよ！":"つぎは ちょっと むずかしく なるよ！")+'</p><button class="next" id="again" type="button">'+(last?"もういちど あそぶ":"つぎのステージへ ▶")+'</button></div>';
+  var last=sg>=STG.length-1;if(last){try{localStorage.setItem("usagi-medal-"+mode,"1");}catch(e){}}st.innerHTML='<div class="end"><div class="neon glow" style="font-size:30px">'+(last?"ぜんぶ クリア！":"ステージ "+(sg+1)+" クリア！")+'</div><div style="width:150px;animation:hue 5s linear infinite">'+rabbit(off()+c)+'</div><p class="qt">'+(last?"うさぎは キラキラの おうさまに なったよ！":"つぎは ちょっと むずかしく なるよ！")+'</p><button class="next" id="again" type="button">'+(last?"もういちど あそぶ":"つぎのステージへ ▶")+'</button></div>';
   $("again").onclick=function(){if(last)sg=0;else sg++;Q=round();i=0;c=0;save();render();window.scrollTo(0,0);};
   return;
  }
@@ -287,8 +300,9 @@ function glow(el,cls){el.classList.remove("popfx","flash");
  if(cls==="popfx"){var r=el.getBoundingClientRect();el.style.transformOrigin=(innerWidth/2-r.left)+"px "+(innerHeight/2-r.top)+"px";}
  void el.offsetWidth;el.classList.add(cls);}
 /* きろくのリセット（おうちのひと用：計算ゲート付き） */
-var KEYS={kanji:"usagi-kanji-v3",hira:"usagi-hira-v1",kata:"usagi-kata-v1"};
-function wipe(w){try{(w==="all"?["kanji","hira","kata"]:[w]).forEach(function(m){localStorage.removeItem(KEYS[m]);});if(w==="all"||w==="kanji"){localStorage.removeItem("usagi-kanji-v1");localStorage.removeItem("usagi-kanji-v2");}}catch(e){}}
+var KEYS={kanji:"usagi-kanji-v3",hira:"usagi-hira-v1",kata:"usagi-kata-v1"},LAST={kanji:7,hira:4,kata:4};
+var MEDAL='<svg class="medal" viewBox="0 0 44 58" role="img" aria-label="クリアのメダル"><polygon points="10,0 22,24 16,26 4,4" fill="#ff4d6d"/><polygon points="34,0 22,24 28,26 40,4" fill="#32d2ff"/><circle cx="22" cy="38" r="17" fill="#ffd23f" stroke="#fff3b0" stroke-width="3"/><circle cx="22" cy="38" r="12" fill="none" stroke="#e0a800" stroke-width="2"/><polygon points="22,28 25,35 33,35.5 27,40.5 29,48 22,43.5 15,48 17,40.5 11,35.5 19,35" fill="#fff6c8"/></svg>';
+function wipe(w){try{(w==="all"?["kanji","hira","kata"]:[w]).forEach(function(m){localStorage.removeItem(KEYS[m]);localStorage.removeItem("usagi-medal-"+m);});if(w==="all"||w==="kanji"){localStorage.removeItem("usagi-kanji-v1");localStorage.removeItem("usagi-kanji-v2");}}catch(e){}}
 function resetUI(step,msg){
  var el=step?$("gc"):$("rs");$("gate").hidden=!step;
  if(!step){el.innerHTML='<button class="mini" id="rsb" type="button">きろくを けす（おうちのひと）</button>'+(msg?'<p class="note">'+msg+'</p>':'');$("rsb").onclick=function(){resetUI(1);};return;}
@@ -304,10 +318,14 @@ function title(){
  $("menu").hidden=false;document.querySelector(".top").hidden=true;$("stage").hidden=true;
  [["kanji","usagi-kanji-v3"],["hira","usagi-hira-v1"],["kata","usagi-kata-v1"]].forEach(function(m){var t="はじめから";
   try{var s=JSON.parse(localStorage.getItem(m[1])||"null");if(s&&s.q&&((s.g|0)>0||s.i>0))t="つづきから ステージ "+((s.g|0)+1);}catch(e){}
-  $("m-"+m[0]).querySelector("small").textContent=t;});resetUI(0);glow($("menu"),"popfx");
+  var has=false,full=false;try{has=!!localStorage.getItem("usagi-medal-"+m[0]);var s2=JSON.parse(localStorage.getItem(m[1])||"null");full=!!(s2&&s2.q&&s2.i>=s2.q.length&&(s2.g|0)>=LAST[m[0]]);}catch(e){}
+  var btn=$("m-"+m[0]),md=btn.querySelector(".medal");if(!md){btn.insertAdjacentHTML("beforeend",MEDAL);md=btn.querySelector(".medal");}
+  md.style.display=has?"block":"none";
+  btn.querySelector("small").textContent=full?"クリア！ タップで はじめから":t;});document.documentElement.style.setProperty("--nc","#9fb0ff");resetUI(0);glow($("menu"),"popfx");
  window.scrollTo(0,0);
 }
-function start(m){setMode(m);$("menu").hidden=true;document.querySelector(".top").hidden=false;$("stage").hidden=false;render();window.scrollTo(0,0);glow(document.querySelector(".top"),"popfx");glow($("stage"),"popfx");}
+function start(m){setMode(m);document.documentElement.style.setProperty("--nc",{hira:"#ff5fa2",kata:"#32d2ff",kanji:"#7dff6b"}[m]);if(i>=Q.length&&sg>=STG.length-1){sg=0;Q=round();i=0;c=0;save();}$("menu").hidden=true;document.querySelector(".top").hidden=false;$("stage").hidden=false;render();window.scrollTo(0,0);glow(document.querySelector(".top"),"popfx");glow($("stage"),"popfx");}
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");setTimeout(function(){b.classList.remove("hit");},550);});
 $("home").onclick=title;
 $("m-hira").onclick=function(){start("hira");};
 $("m-kata").onclick=function(){start("kata");};
