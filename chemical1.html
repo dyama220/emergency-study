@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>化学熱傷　現場対応の基本</title>
+<style>
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+:root{--y:#ffe94d;--l:#7dff6b;--b:#2d7bff;--s:#4fd8ff;--fs:clamp(17px,2.3vw,23px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100dvh}
+body{background:#04060f;color:#fff;font-family:system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow:hidden;display:flex;flex-direction:column;font-size:var(--fs);line-height:1.7}
+#fx{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+header,main,footer{position:relative;z-index:2}
+header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
+#cn{flex:1;font-size:.7em;opacity:.85;text-align:center}
+button{font:inherit;color:#fff;cursor:pointer}
+.ib{background:rgba(255,255,255,.08);border:1px solid rgba(125,255,107,.5);border-radius:10px;width:42px;height:42px;display:grid;place-items:center;padding:0}
+.ib svg{width:22px;height:22px}
+main{flex:1;min-height:0;overflow:auto;padding:6px 12px;display:flex}
+.card{margin:auto;width:100%;max-width:1000px;max-height:100%;overflow:auto;padding:clamp(14px,3vw,30px);border:3px solid transparent;border-radius:18px;
+background:linear-gradient(rgba(10,16,34,.82),rgba(10,16,34,.82)) padding-box,conic-gradient(from var(--a),var(--y),var(--l),var(--s),var(--b),var(--y)) border-box;
+backdrop-filter:blur(8px);opacity:0;animation:rot 6s linear infinite,up .5s forwards}
+@keyframes rot{to{--a:360deg}}
+@keyframes up{to{opacity:1;transform:none}}
+.it{opacity:0;transform:translateY(16px);animation:up .5s forwards;animation-delay:var(--d)}
+.card.cv{text-align:center;padding:12vh 16px}
+.bd{display:inline-block;font-size:.68em;padding:2px 12px;border-radius:99px;border:1px solid var(--l);color:var(--l)}
+.th{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#0a2a66,#0d1f4f);border:1px solid rgba(79,216,255,.35)}
+.rc{display:flex;flex-direction:row;gap:18px;justify-content:center;align-items:center;margin-top:14px}
+.ci{flex:0 1 270px;max-width:31%;aspect-ratio:1;border-radius:50%;border:3px solid var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5%;line-height:1.4;background:radial-gradient(circle,rgba(79,216,255,.18),rgba(10,16,34,.6));box-shadow:0 0 18px rgba(79,216,255,.4)}
+.ci:nth-child(1){border-color:var(--y);box-shadow:0 0 18px rgba(255,233,77,.4)}
+.ci:nth-child(3){border-color:var(--l);box-shadow:0 0 18px rgba(125,255,107,.4)}
+.ci b{font-size:1.9em;line-height:1.2}
+.ci span{font-size:1em}
+.li.lb{font-size:1.45em;margin:16px 0;font-weight:700}
+.lg{color:var(--l)}
+.bx.big{font-size:1.9em;font-weight:800;padding:26px 10px;border-width:2px;box-shadow:0 0 16px rgba(79,216,255,.35)}
+.th svg{width:34px;height:34px;flex:none;stroke:var(--s);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1,h2{margin:0;line-height:1.3}
+h2{font-size:1.45em}
+.cv h1{font-size:clamp(30px,7vw,64px)}
+.cv svg{width:80px;height:80px;stroke:var(--l);fill:none;stroke-width:2}
+.km{font-size:1.15em;font-weight:700;margin:8px 0 14px}
+.g{font-weight:800;background:linear-gradient(90deg,var(--s),var(--l),var(--b),var(--s));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gm 4s linear infinite}
+@keyframes gm{to{background-position:300% 0}}
+.li{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:1.25em}
+.n{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;font-size:1.15em;font-weight:800;background:linear-gradient(135deg,var(--y),var(--l));color:#04101a}
+.li svg{flex:none;width:1.6em;height:1.6em;stroke:var(--y);fill:none;stroke-width:2}
+.fl{display:flex;gap:6px;align-items:stretch;flex-direction:row;flex-wrap:nowrap;overflow-x:auto}
+.bx{font-size:1.1em;flex:1;min-width:120px;padding:12px;border-radius:12px;border:1.5px solid var(--s);background:rgba(79,216,255,.08);text-align:center;display:grid;align-content:center}
+.bx .n{margin:0 auto 6px}
+.ar{align-self:center;color:var(--y);font-size:1.4em;flex:none}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{font-size:1.1em;border:1px solid rgba(79,216,255,.5);padding:8px 10px;text-align:left}
+th{background:rgba(125,255,107,.15)}
+.im{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ph{flex:1;min-width:160px;min-height:110px;border:2px dashed var(--s);border-radius:12px;display:grid;place-items:center;font-size:.8em;opacity:.8;cursor:pointer;background:none}
+.im img{max-width:100%;border-radius:10px;cursor:pointer}
+footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
+.nv{flex:none;min-width:96px;height:46px;border:0;border-radius:12px;font-weight:800;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,var(--y),var(--s),var(--l),var(--y));background-size:300% 100%;animation:gm 5s linear infinite}
+.nv:disabled{opacity:.35}
+#pw{flex:1;text-align:center;font-size:.75em}
+#pb{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}
+#pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--l),var(--s),var(--b));transition:width .4s}
+#lz{position:fixed;left:0;top:50%;width:100%;height:4px;z-index:30;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#c04dff,#fff,#c04dff,transparent);box-shadow:0 0 18px 6px #b030ff}
+#lz.go{animation:lz .45s ease-out}
+@keyframes lz{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(100%)}}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.94);display:none}
+.ov.on{display:block}
+#co{display:none;place-items:center;text-align:center;overflow:hidden}
+#co.on{display:grid}
+#dk{position:fixed;inset:0;z-index:25;background:#000;opacity:0;pointer-events:none}
+#dk.go{animation:dk .45s ease-in-out}
+@keyframes dk{0%{opacity:0}45%{opacity:.92}100%{opacity:0}}
+#cl{position:absolute;inset:0;overflow:hidden}
+#co>div:last-child{position:relative;z-index:1;text-align:center}
+#co b{display:block;font-size:clamp(34px,9vw,80px);color:#9dff3a;text-shadow:0 0 18px #7dff2a}
+#co span{font-size:clamp(20px,5vw,40px);color:#9dff3a}
+.rl{position:absolute;left:0;width:30vw;height:2px;animation:rl 1.2s linear infinite;opacity:.85}
+@keyframes rl{from{transform:translateX(-35vw)}to{transform:translateX(105vw)}}
+.dt{flex:none;width:.5em;height:.5em;margin-top:.65em;border-radius:50%;background:linear-gradient(135deg,var(--y),var(--l));box-shadow:0 0 8px var(--l)}
+#toc{padding:calc(16px + env(safe-area-inset-top)) 16px 16px;overflow:auto}
+.tb{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:8px auto;padding:12px 16px;text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--s);border-radius:12px;opacity:0;transform:translateY(-24px);animation:up .4s forwards;animation-delay:var(--d)}
+.tb .g{background-image:linear-gradient(90deg,#ff9a2e,#b04dff,#ff9a2e);font-weight:800}
+#fl{position:fixed;inset:0;z-index:50;background:#2d9bff;pointer-events:none;opacity:0}
+#fl.go{animation:fl .5s}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#md{z-index:45;display:none;place-items:center;padding:3vmin}
+#md.on{display:grid}
+#mb{max-width:100%;max-height:100%;padding:6px;border-radius:14px;background:linear-gradient(var(--a),var(--y),var(--l),var(--b),var(--s));background:conic-gradient(from var(--a),var(--y),var(--l),var(--b),var(--s),var(--y));animation:rot 4s linear infinite;position:relative}
+#mb img{display:block;max-width:92vw;max-height:84dvh;border-radius:10px}
+#mb .ph{width:70vw;height:50vh;background:#04101a;cursor:default}
+#x{position:absolute;top:-14px;right:-10px;background:#000;border:2px solid var(--y);border-radius:50%;width:36px;height:36px}
+@media (max-width:600px){.rc{flex-direction:column}.ci{flex:none;max-width:none;width:min(66vw,240px);padding:18px}.fl{flex-direction:column;overflow:visible}.bx{min-width:0}.ar{transform:rotate(90deg)}.nv{min-width:80px}}
+@media (max-height:500px) and (orientation:landscape){:root{--fs:15px}.cv{padding:4vh 10px}}
+@media (min-width:900px){:root{--fs:23px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<canvas id="fx"></canvas>
+<header><button class="ib" id="tg" aria-label="Chapter目次"><svg viewBox="0 0 24 24" fill="none" stroke="#7dff6b" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="cn"></div><button class="ib" id="fs" aria-label="全画面"><svg viewBox="0 0 24 24" fill="none" stroke="#4fd8ff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header>
+<main id="mn"></main>
+<footer><button class="nv" id="pv">前へ</button><div id="pw"><span id="pt"></span><div id="pb"><i></i></div></div><button class="nv" id="nx">次へ</button></footer>
+<div id="dk"></div><div id="lz"></div><div id="fl"></div>
+<div class="ov" id="co"><div id="cl"></div><div><b id="c1"></b><span id="c2"></span></div></div>
+<div class="ov" id="toc"></div>
+<div class="ov" id="md"><div id="mb"></div></div>
+<script>
+"use strict";
+/* ===== データ部（ここだけ差し替え） ===== */
+const IMGS={};
+const CH=["オープニング","化学熱傷とは","分類：酸・アルカリ・特殊枠"];
+const SIM=[];
+const S=[
+{c:0,t:4,ic:"flask",ti:"化学熱傷　現場対応の基本",k:"救急隊員のための研修"},
+{c:0,t:1,ic:"book",ti:"学習目標",k:"この研修では、[[3つ]]のことを身につけます。",b:["[[分類]]（酸・アルカリ・特殊枠）で考えます","[[事故事例]]から、起こり方を学びます","現場で、[[迷わず動ける]]ようにします"]},
+{c:0,t:3,ic:"flow",ti:"全体の流れ",k:"知識から現場対応へ、[[順番]]に学びます。",st:["Chapter 1 化学熱傷とは","Chapter 2 分類","Chapter 3〜5 物質・特殊枠・誤飲","Chapter 6 事故事例","Chapter 7〜10 救急活動","Chapter 11〜12 ラベル・まとめ"]},
+{c:1,t:1,ic:"book",ti:"この章で学ぶこと",k:"まず、化学熱傷の[[全体像]]をつかみます。",b:["[[定義]]","[[やけどとの違い]]","[[傷つく場所と重症度]]"]},
+{c:1,t:1,ic:"flask",ti:"定義",k:"化学熱傷は、[[薬品で体が壊れる]]傷です。",b:["酸やアルカリなどが、[[皮膚や粘膜]]に触れて起こります","「[[薬傷]]」とも呼びます","[[火や熱湯がなくても]]起こります"]},
+{c:1,t:10,ic:"table",ti:"やけどとの違い",k:"化学熱傷は、薬品が[[残る限り]]進みます。",tc:2,tb:[["","熱によるやけど","化学熱傷"],["原因","火・熱湯","[[薬品]]"],["進み方","熱源が離れれば止まる","薬品が残る限り[[進む]]"],["対応の目的","冷やす","[[薬品を取り除く]]"]]},
+{c:1,t:1,ic:"drop",ti:"傷つく場所",k:"皮膚だけでなく、[[4か所]]が傷つきます。",b:["[[皮膚]]：やけどのような傷になります","[[目]]：[[失明]]することもあります","[[消化管・気道]]：ただれ、穴、狭窄、咳や呼吸困難が起こります"]},
+{c:1,t:1,ic:"bolt",ti:"重症度を決めるもの",k:"重症度は、[[3つの視点]]で決まります。",b:["[[薬品]]：種類・濃度・量","[[接触]]：時間・場所","[[対応]]：洗えた早さ、ガスを吸ったか"]},
+{c:1,t:1,ic:"drop",ti:"最優先は、薬品を取り除くこと",k:"早く取り除くほど、傷は[[浅く]]済みます。",num:1,lb:1,b:["[[服を脱がせ]]ます","[[粉は先に払い落と]]します","[[大量の水で洗い]]ます"]},
+{c:2,t:1,ic:"book",ti:"この章で学ぶこと",k:"原因物質を[[3つの枠]]で考えます。",rc:[["[[酸]]","塩酸・硫酸・硝酸など"],["[[アルカリ]]","水酸化ナトリウム・セメントなど"],["[[特殊枠]]","酸・アルカリと重なることもあります"]]},
+{c:2,t:1,ic:"flask",ti:"酸の仕組み",k:"酸は、組織を[[固めて]]傷つけます。",b:["「[[凝固壊死]]」を起こします","固まった層が防壁になり、比較的[[浅く]]とどまりやすいです"]},
+{c:2,t:1,ic:"bolt",ti:"酸の注意",k:"高濃度の酸は、[[深く]]傷つけます。",b:["[[高濃度の強酸]]は、深くなります","[[フッ化水素酸]]は、特に注意が必要です"]},
+{c:2,t:1,ic:"flask",ti:"アルカリの仕組み",k:"アルカリは、組織を[[溶かして]]傷つけます。",b:["「[[液化壊死]]」を起こします","[[かさぶた（痂皮）ができず]]、薬品が奥へ進みます"]},
+{c:2,t:3,ic:"flow",ti:"けん化で、深くなる理由",k:"脂肪が石けんになり、薬品が[[入りやすく]]なります。",nm:1,st:["アルカリが皮膚に触れる","脂肪が石けん化（けん化）","皮膚のバリアが弱まる","さらに深くしみ込む"]},
+{c:2,t:1,ic:"eye",ti:"見た目に頼れません",k:"初めは軽く見えても、[[深い]]ことがあります。",b:["時間とともに、[[傷が進みます]]","見た目だけで、[[軽症と判断しません]]"]},
+{c:2,t:1,ic:"bolt",ti:"石灰・セメントは、例外があります",k:"石灰は深さが限られますが、[[重症]]もあります。",b:["[[石灰]]は、カルシウム石けんが沈殿して、深部への進行が止まりやすいです","[[セメント]]でも、難治性の潰瘍や全層熱傷の症例があります"]},
+{c:2,t:1,ic:"flask",ti:"特殊枠は、5つのタイプです",k:"特殊枠には、[[取り扱いの注意点]]があります。",b:["[[水と反応する]]（生石灰、金属ナトリウム・カリウム）","[[粉を払ってから水洗する]]（セメント）","[[全身に毒性がある]]（フッ化水素酸、フェノール）","[[油を溶かす]]（ガソリン、灯油）","[[酸化剤]]（漂白剤、過酸化水素、臭素）"]},
+{c:2,t:3,ic:"flow",ti:"特殊枠は、酸・アルカリと重なります",k:"本来の型を、[[あわせて]]覚えます。",na:1,st:["[[生石灰]]：特殊＋アルカリ（水と反応して発熱）","[[セメント]]：アルカリ＋特殊（吸水性が強い）","[[金属Na・K]]：特殊＋アルカリ（発熱・発火）","[[フッ化水素酸]]：特殊＋酸（全身毒性）"]},
+{c:2,t:10,ic:"table",ti:"酸とアルカリの比較",k:"酸は[[固め]]、アルカリは[[溶かし]]ます。",tb:[["","酸","アルカリ"],["壊死のしかた","凝固壊死（固める）","液化壊死（溶かす）"],["かさぶた","できる","できない"],["深さ","比較的浅くとどまりやすい","深くなりやすい"],["例外","高濃度の強酸、フッ化水素酸","石灰（深さが限られる）"]]},
+{c:2,t:1,ic:"book",ti:"この章のまとめ",k:"どの枠でも、早く取り除くことが[[最優先]]です。",b:["[[酸・アルカリ・特殊枠]]で考えます","薬品が[[残る限り]]、傷は進みます"]}
+];
+/* ===== 描画部 ===== */
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fm=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="g">$1</span>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const P={bolt:"M13 2 4 14h6l-1 8 9-12h-6z",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7",flask:"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3",drop:"M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",flow:"M3 12h14M13 7l5 5-5 5",table:"M3 5h18v14H3zM3 10h18M9 5v14"};
+const ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(P[n]||P.book)+'"/></svg>';
+const N=S.length;let i=0,busy=false;
+function show(){
+ const s=S[i];let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
+ let h='';
+ if(s.t===4){h='<div class="card cv"><div class="it" '+d()+'>'+ic(s.ic)+'</div><h1 class="g it" '+d()+'>'+esc(s.ti)+'</h1><div class="km it" '+d()+'>'+fm(s.k||"")+'</div></div>';}
+ else{
+  h='<div class="card"><span class="bd it" '+d()+'>Chapter '+p2(s.c)+'</span><div class="th it" '+d()+'>'+ic(s.ic)+'<h2>'+esc(s.ti)+'</h2></div>';
+  if(s.k)h+='<div class="km it" '+d()+'>'+fm(s.k)+'</div>';
+  (s.b||[]).forEach((b,j)=>{const a=Array.isArray(b);h+='<div class="li it'+(s.lb?' lb':'')+'" '+d()+'>'+(a?ic(b[0]):(s.num?'<span class="n">'+(j+1)+'</span>':'<span class="dt"></span>'))+'<span>'+fm(a?b[1]:b)+'</span></div>';});
+  if(s.t===3){h+='<div class="fl it" '+d()+'>';s.st.forEach((x,j)=>{if(j&&!s.na)h+='<span class="ar">▶</span>';h+='<div class="bx'+(s.big?' big':'')+'">'+(s.nm?'<span class="n">'+p2(j+1)+'</span>':'')+'<span>'+fm(x)+'</span></div>';});h+='</div>';}
+  if(s.t===10){h+='<div class="tw it" '+d()+'><table>';s.tb.forEach((r,j)=>{h+='<tr>'+r.map((c,x)=>{const k2=s.tc===x?' class="lg"':'';return j?'<td'+k2+'>'+fm(c)+'</td>':'<th'+k2+'>'+fm(c)+'</th>';}).join('')+'</tr>';});h+='</table></div>';}
+  if(s.rc){h+='<div class="rc">';s.rc.forEach(r=>{h+='<div class="ci it" '+d()+'><b>'+fm(r[0])+'</b><span>'+fm(r[1])+'</span></div>';});h+='</div>';}
+  if(s.im&&s.im.length){h+='<div class="im it" '+d()+'>';s.im.forEach(m=>{h+=IMGS[m]?'<img data-m="'+esc(m)+'" src="'+esc(IMGS[m])+'" alt="">':'<button class="ph" data-m="">（画像未配置）</button>';});h+='</div>';}
+  h+='</div>';
+ }
+ $("#mn").innerHTML=h;
+ $("#cn").textContent=i?"Chapter "+p2(s.c)+"　"+CH[s.c]:"";
+ $("#pt").textContent=(i+1)+" / "+N;$("#pb i").style.width=(i+1)/N*100+"%";
+ $("#pv").disabled=i===0;$("#nx").disabled=i===N-1;
+ document.querySelectorAll(".im [data-m]").forEach(e=>e.onclick=()=>openM(e.dataset.m));
+}
+function laser(){for(const q of [$("#dk"),$("#lz")]){q.classList.remove("go");void q.offsetWidth;q.classList.add("go");}}
+function chap(c,cb){
+ const o=$("#co"),l=$("#cl");l.textContent="";
+ for(let j=0;j<40;j++){const r=document.createElement("i");r.className="rl";const up=Math.random()<.5;r.style.cssText="top:"+(up?Math.random()*42:58+Math.random()*42)+"%;animation-delay:-"+Math.random()*1.5+"s;animation-duration:"+(.8+Math.random()*.9)+"s;background:linear-gradient(90deg,transparent,"+(up?"#4fd8ff":"#ffe94d")+")";l.appendChild(r);}
+ $("#c1").textContent="Chapter "+p2(c);$("#c2").textContent=CH[c];o.classList.add("on");
+ setTimeout(()=>{o.classList.remove("on");cb();},1500);
+}
+function go(n){
+ if(busy||n<0||n>=N||n===i)return;busy=true;const pc=S[i].c;i=n;
+ const done=()=>{show();busy=false};
+ if(S[i].c!==pc&&S[i].c>0)chap(S[i].c,done);else{laser();setTimeout(done,230);}
+}
+function openM(m){const b=$("#mb");b.textContent="";
+ if(m&&IMGS[m]){const im=document.createElement("img");im.src=IMGS[m];im.alt="";b.appendChild(im);}
+ else{const p=document.createElement("div");p.className="ph";p.textContent="（画像未配置）";b.appendChild(p);}
+ const x=document.createElement("button");x.id="x";x.textContent="×";x.setAttribute("aria-label","閉じる");x.onclick=closeM;b.appendChild(x);$("#md").classList.add("on");}
+function closeM(){$("#md").classList.remove("on");}
+$("#md").onclick=e=>{if(e.target.id==="md")closeM();};
+function toc(){const t=$("#toc");t.textContent="";
+ CH.forEach((n,c)=>{const b=document.createElement("button");b.className="tb";b.style.setProperty("--d",(.07*c)+"s");
+  const a=document.createElement("span");a.className="g";a.textContent=c?"Chapter "+p2(c):"Chapter 00";const m=document.createElement("span");m.textContent=n;b.append(a,m);
+  b.onclick=()=>{const j=S.findIndex(s=>s.c===c);t.classList.remove("on");const f=$("#fl");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");i=j;show();};t.appendChild(b);});
+ t.classList.add("on");}
+$("#tg").onclick=toc;$("#pv").onclick=()=>go(i-1);$("#nx").onclick=()=>go(i+1);
+$("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();$("#toc").classList.remove("on");}else if(e.key==="ArrowRight")go(i+1);else if(e.key==="ArrowLeft")go(i-1);});
+/* 炎 */
+const cv=$("#fx"),cx=cv.getContext("2d");let W,H,ps=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}addEventListener("resize",rs);rs();
+function fr(){cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
+ if(ps.length<90)ps.push({x:W*(.05+Math.random()*.9),y:H+10,r:25+Math.random()*45,v:.6+Math.random()*1.5,l:1,h:Math.random()});
+ ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/30+p.h*9)*.6;p.l-=.006;p.r*=.996;const c=p.h>.5?"125,255,107":"79,216,255",g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+  g.addColorStop(0,"rgba("+c+","+.2*p.l+")");g.addColorStop(1,"rgba("+c+",0)");cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
+ ps=ps.filter(p=>p.l>0);requestAnimationFrame(fr);}
+fr();show();
+</script></body></html>
