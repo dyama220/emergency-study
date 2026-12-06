@@ -98,10 +98,6 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 #mb .ph{width:70vw;height:50vh;background:#04101a;cursor:default}
 #x{position:absolute;top:-14px;right:-10px;background:#000;border:2px solid var(--y);border-radius:50%;width:36px;height:36px}
 .tj{flex:1;display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;padding:0;font:inherit;color:#fff;cursor:pointer}
-#ne{display:none;place-items:center;text-align:center;background:#000}
-#ne.on{display:grid}
-#ne b{display:block;font-size:clamp(34px,9vw,80px)}
-#ne span{font-size:clamp(22px,6vw,48px)}
 .qz{font-size:1.2em;font-weight:700;margin:10px 0}
 .op{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;font-size:1.15em;border-radius:4px;border:2px solid var(--s);background:color-mix(in srgb,var(--s) 8%,transparent)}
 .op.bad{border-color:#ff6b6b;opacity:.6}
@@ -144,7 +140,7 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 .bx svg{width:1.7em;height:1.7em;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
 td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:6px}
 .bx .skw{display:block;margin-top:8px}
-.bx .skw svg{width:2.4em;height:2.4em;stroke:#ff4f7a;margin:0;filter:drop-shadow(0 0 6px #ff4f7a)}
+.bx .skw svg{width:2.4em;height:2.4em;stroke:#c77dff;margin:0;filter:drop-shadow(0 0 6px #b030ff) drop-shadow(0 0 12px #b030ff)}
 .bx.sk{flex:none;min-width:96px;place-items:center;align-content:center;border-color:#ff4f7a;background:rgba(255,79,122,.12);box-shadow:0 0 18px rgba(255,79,122,.5)}
 .bx.sk svg{width:2.6em;height:2.6em;stroke:#ff4f7a;margin:0}
 .li.dk{background:#0c0e12;padding:10px 12px;border-radius:4px}
@@ -173,10 +169,9 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 <div class="ov" id="co"><div id="cl"></div><div><b id="c1"></b><span id="c2"></span></div></div>
 <div class="ov" id="toc"></div>
 <div class="ov" id="md"><div id="mb"></div></div>
-<div class="ov" id="ne"><div><b class="g" id="n1"></b><span id="n2"></span></div></div>
 <div class="ov" id="qo"><div id="qs"></div><div id="qt"><b class="g" id="qb"></b><p id="qe"></p><button class="nv" id="qn">次へ</button></div></div>
 <div class="ov" id="pp"><div id="pr"></div><div id="pc2"><button id="px" aria-label="閉じる">×</button><div id="ph"></div><div id="pbd"></div></div></div>
-<button class="nv" id="as" style="display:none;position:fixed;z-index:60;top:calc(58px + env(safe-area-inset-top));right:12px;min-width:0;padding:0 14px;height:40px">■ 音声停止</button>
+
 <script>
 "use strict";
 /* ===== データ部（ここだけ差し替え） ===== */
@@ -195,7 +190,7 @@ const S=[
 {c:1,t:1,ic:"book",ti:"この章で学ぶこと",k:"まず、化学熱傷の[[全体像]]をつかみます。",b:["[[定義]]","[[やけどとの違い]]","[[傷つく場所と重症度]]"]},
 {c:1,t:1,ic:"flask",ti:"定義",k:"化学熱傷は、[[薬品で体が壊れる]]傷です。",b:["酸やアルカリなどが、[[皮膚や粘膜]]に触れて起こります","「[[薬傷]]」とも呼びます","[[火や熱湯がなくても]]起こります"]},
 {c:1,t:10,ic:"table",ti:"やけどとの違い",im:["burn_compare"],k:"化学熱傷は、薬品が[[残る限り]]進みます。",tc:2,tb:[["","熱によるやけど","化学熱傷"],["原因","火・熱湯","[[薬品]]"],["進み方","熱源が離れれば止まる","薬品が残る限り[[進む]]"],["対応の目的","冷やす","[[薬品を取り除く]]"]]},
-{c:1,t:1,ic:"drop",ti:"傷つく場所",k:"皮膚だけでなく、[[4か所]]が傷つきます。",b:["[[皮膚]]：やけどのような傷になります","[[目]]：[[失明]]することもあります","[[消化管・気道]]：ただれ、穴、狭窄、咳や呼吸困難が起こります"]},
+{c:1,t:1,ic:"drop",ti:"傷つく場所",k:"皮膚だけでなく、[[以下の部位]]に注意",b:["[[皮膚]]：やけどのような傷になります","[[目]]：[[失明]]することもあります","[[消化管・気道]]：ただれ、穴、狭窄、咳や呼吸困難が起こります"]},
 {c:1,t:1,ic:"bolt",ti:"重症度を決めるもの",k:"重症度は、[[3つの視点]]で決まります。",b:["[[薬品]]：種類・濃度・量","[[接触]]：時間・場所","[[対応]]：洗えた早さ、ガスを吸ったか"]},
 {c:1,t:1,ic:"drop",ti:"最優先は、薬品を取り除くこと",k:"早く取り除くほど、傷は[[浅く]]済みます。",num:1,lb:1,b:["[[服を脱がせ]]ます","[[粉は先に払い落と]]します","[[大量の水で洗い]]ます"]},
 {c:1,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"化学熱傷の対応の目的は、どれですか？",ch:["冷やす","薬品を取り除く","傷を乾かす"],a:1,hint:"熱によるやけどとの違いを思い出しましょう。薬品が残る限り進みます。",ex:"化学熱傷は、薬品が残る限り進みます。対応の目的は、薬品を取り除くことです。"},
@@ -375,18 +370,16 @@ function openM(m){const b=$("#mb");b.textContent="";
  const x=document.createElement("button");x.id="x";x.textContent="×";x.setAttribute("aria-label","閉じる");x.onclick=closeM;b.appendChild(x);$("#md").classList.add("on");}
 function closeM(){$("#md").classList.remove("on");}
 $("#md").onclick=e=>{if(e.target.id==="md")closeM();};
-function toc(){const t=$("#toc");t.textContent="";aStop();
+function toc(){const t=$("#toc");t.textContent="";
  const cx2=document.createElement("button");cx2.className="ib";cx2.setAttribute("aria-label","閉じる");cx2.style.cssText="position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:5";cx2.innerHTML="<svg viewBox='0 0 24 24' fill='none' stroke='#ff5577' stroke-width='3' stroke-linecap='round'><path d='M5 5l14 14M19 5L5 19'/></svg>";cx2.onclick=()=>t.classList.remove("on");t.appendChild(cx2);
  CH.forEach((n,c)=>{const r=document.createElement("div");r.className="tb";r.style.setProperty("--d",(.07*c)+"s");
   const b=document.createElement("button");b.className="tj";const a=document.createElement("span");a.className="g";a.textContent="Chapter "+p2(c);const m=document.createElement("span");m.textContent=n;b.append(a,m);
-  b.onclick=()=>{const j=S.findIndex(s=>s.c===c);t.classList.remove("on");const f=$("#fl");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");i=j;show();};
-  const v=document.createElement("button");v.className="ib";v.setAttribute("aria-label",n+"を音声で聞く");v.innerHTML=SP;v.onclick=()=>aStart(c);
-  r.append(b,v);t.appendChild(r);});
- const all=document.createElement("button");all.className="nv";all.style.cssText="display:block;margin:18px auto;min-width:240px";all.textContent="全Chapterを音声で聞く";all.onclick=()=>aStart(-1);t.appendChild(all);
+  b.onclick=()=>{if(busy)return;const j=S.findIndex(s=>s.c===c),pc=S[i].c;t.classList.remove("on");const f=$("#fl");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");i=j;if(c>0&&c!==pc){busy=true;chap(c,()=>{show();busy=false;});}else show();};
+  r.append(b);t.appendChild(r);});
  t.classList.add("on");}
-$("#tg").onclick=toc;$("#pv").onclick=()=>{aStop();go(i-1)};$("#nx").onclick=()=>{aStop();go(i+1)};$("#as").onclick=aStop;
+$("#tg").onclick=toc;$("#pv").onclick=()=>go(i-1);$("#nx").onclick=()=>go(i+1);
 $("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeP();aStop();$("#toc").classList.remove("on");}else if(e.key==="ArrowRight"){aStop();go(i+1);}else if(e.key==="ArrowLeft"){aStop();go(i-1);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeP();$("#toc").classList.remove("on");}else if(e.key==="ArrowRight")go(i+1);else if(e.key==="ArrowLeft")go(i-1);});
 /* 3択・ボタン式 */
 const ok={};
 function pick(k,e){const s=S[i];
@@ -430,25 +423,6 @@ function simTxt(){return SIM.map((m,j)=>"【"+m.t+"】\n"+(m.c||[]).join("\n")+"
 function fb(t,done){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
 function copyTxt(t,b){const done=()=>{b.textContent="コピーしました";setTimeout(()=>{b.textContent="回答内容コピー";},1800);};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fb(t,done));}else fb(t,done);}
-/* 音声解説 */
-const SP="<svg viewBox='0 0 24 24' fill='none' stroke='#7dff6b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'/></svg>";
-let au=null;
-const strip=t=>String(t).replace(/\[\[|\]\]|\*\*/g,"");
-function narr(s){const a=[s.ti,s.k,s.q,s.tx&&s.tx.replace(/\{\}/g,"空欄")];const m=SIM[s.sm];if(m){a.push(m.t);(m.c||[]).forEach(x=>a.push(x));a.push(m.q);}(s.xs?[]:(s.b||[])).forEach(b=>a.push(btx(b)));(s.st||[]).forEach(x=>a.push(btx(x)));(s.rc||[]).forEach(r=>a.push(r[0]+"。"+r[1]));(s.tb||[]).slice(1).forEach(r=>a.push(r.map(btx).join("、")));return a.filter(Boolean).map(strip).join("。");}
-function say(t,cb){const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.onend=u.onerror=cb;window._u=u;speechSynthesis.speak(u);}
-function aStop(){if(!au)return;au=null;try{speechSynthesis.cancel();}catch(e){}$("#as").style.display="none";$("#ne").classList.remove("on");}
-function aStart(c){$("#toc").classList.remove("on");
- if(!window.speechSynthesis){$("#cn").textContent="この端末は音声読み上げに対応していません";return;}
- aStop();const id={m:c};au=id;$("#as").style.display="block";aPlay(c<0?0:S.findIndex(s=>s.c===c),id);}
-function aPlay(n,id){if(au!==id)return;
- const run=()=>{setTimeout(()=>{if(au!==id)return;say(narr(S[i]),()=>{if(au===id)aNext(id);});},1000);};
- if(n===i){show();run();}else go(n,run,true);}
-function aNext(id){const s=S[i],last=i===N-1||S[i+1].c!==s.c;
- if(!last){aPlay(i+1,id);return;}
- if(id.m<0){if(i===N-1){aStop();return;}aPlay(i+1,id);return;}
- const nc=i<N-1?S[i+1].c:null;
- $("#n1").textContent=nc!==null?"Chapter "+p2(nc):"おわり";$("#n2").textContent=nc!==null?CH[nc]:"お疲れさまでした";$("#ne").classList.add("on");
- say(nc!==null?"次のチャプターは、"+CH[nc]+"です。よろしくお願いします。":"以上で終わります。お疲れさまでした。",()=>{setTimeout(()=>{if(au===id)aStop();},800);});}
 /* 章ごとの色 */
 const ST={y:["#ffe94d","#ff9a2e","#ff4fa3"],l:["#7dff6b","#2bd45a","#4fd8ff"],s:["#4fd8ff","#2d7bff","#a64dff"],b:["#2d7bff","#5a5cff","#8a4dff"]};
 let FC=[[125,255,107],[79,216,255]];
