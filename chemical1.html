@@ -5,7 +5,11 @@
 <title>化学熱傷　現場対応の基本</title>
 <style>
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-:root{--y:#ffe94d;--l:#7dff6b;--b:#2d7bff;--s:#4fd8ff;--fs:clamp(17px,2.3vw,23px)}
+@property --y{syntax:"<color>";initial-value:#ffe94d;inherits:true}
+@property --l{syntax:"<color>";initial-value:#7dff6b;inherits:true}
+@property --s{syntax:"<color>";initial-value:#4fd8ff;inherits:true}
+@property --b{syntax:"<color>";initial-value:#2d7bff;inherits:true}
+:root{--y:#ffe94d;--l:#7dff6b;--b:#2d7bff;--s:#4fd8ff;--fs:clamp(17px,2.3vw,23px);transition:--y 1.2s,--l 1.2s,--s 1.2s,--b 1.2s}
 *{box-sizing:border-box}
 html,body{margin:0;height:100dvh}
 body{background:#04060f;color:#fff;font-family:system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow:hidden;display:flex;flex-direction:column;font-size:var(--fs);line-height:1.7}
@@ -14,28 +18,28 @@ header,main,footer{position:relative;z-index:2}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
 #cn{flex:1;font-size:.7em;opacity:.85;text-align:center}
 button{font:inherit;color:#fff;cursor:pointer}
-.ib{background:rgba(255,255,255,.08);border:1px solid rgba(125,255,107,.5);border-radius:10px;width:42px;height:42px;display:grid;place-items:center;padding:0}
+.ib{background:rgba(255,255,255,.08);border:1px solid color-mix(in srgb,var(--l) 50%,transparent);border-radius:4px;width:42px;height:42px;display:grid;place-items:center;padding:0}
 .ib svg{width:22px;height:22px}
 main{flex:1;min-height:0;overflow:auto;padding:6px 12px;display:flex}
-.card{margin:auto;width:100%;max-width:1000px;max-height:100%;overflow:auto;padding:clamp(14px,3vw,30px);border:3px solid transparent;border-radius:18px;
+.card{margin:auto;width:100%;max-width:1000px;max-height:100%;overflow:auto;padding:clamp(14px,3vw,30px);border:3px solid transparent;border-radius:4px;
 background:linear-gradient(rgba(10,16,34,.82),rgba(10,16,34,.82)) padding-box,conic-gradient(from var(--a),var(--y),var(--l),var(--s),var(--b),var(--y)) border-box;
 backdrop-filter:blur(8px);opacity:0;animation:rot 6s linear infinite,up .5s forwards}
 @keyframes rot{to{--a:360deg}}
 @keyframes up{to{opacity:1;transform:none}}
 .it{opacity:0;transform:translateY(16px);animation:up .5s forwards;animation-delay:var(--d)}
 .card.cv{text-align:center;padding:12vh 16px}
-.bd{display:inline-block;font-size:.68em;padding:2px 12px;border-radius:99px;border:1px solid var(--l);color:var(--l)}
-.th{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#0a2a66,#0d1f4f);border:1px solid rgba(79,216,255,.35)}
+.bd{display:inline-block;font-size:.68em;padding:2px 12px;border-radius:4px;border:1px solid var(--l);color:var(--l)}
+.th{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 14px;border-radius:4px;background:linear-gradient(90deg,#0a2a66,#0d1f4f);border:1px solid color-mix(in srgb,var(--s) 35%,transparent)}
 .rc{display:flex;flex-direction:row;gap:18px;justify-content:center;align-items:center;margin-top:14px}
-.ci{flex:0 1 270px;max-width:31%;aspect-ratio:1;border-radius:50%;border:3px solid var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5%;line-height:1.4;background:radial-gradient(circle,rgba(79,216,255,.18),rgba(10,16,34,.6));box-shadow:0 0 18px rgba(79,216,255,.4)}
-.ci:nth-child(1){border-color:var(--y);box-shadow:0 0 18px rgba(255,233,77,.4)}
-.ci:nth-child(3){border-color:var(--l);box-shadow:0 0 18px rgba(125,255,107,.4)}
+.ci{flex:0 1 270px;max-width:31%;aspect-ratio:1;border-radius:50%;border:3px solid var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5%;line-height:1.4;background:radial-gradient(circle,color-mix(in srgb,var(--s) 18%,transparent),rgba(10,16,34,.6));box-shadow:0 0 18px color-mix(in srgb,var(--s) 40%,transparent)}
+.ci:nth-child(1){border-color:var(--y);box-shadow:0 0 18px color-mix(in srgb,var(--y) 40%,transparent)}
+.ci:nth-child(3){border-color:var(--l);box-shadow:0 0 18px color-mix(in srgb,var(--l) 40%,transparent)}
 .ci b{font-size:1.9em;line-height:1.2}
 .ci span{font-size:1em}
 .li.lb{font-size:1.45em;margin:16px 0;font-weight:700}
 .li.xs{font-size:.72em;margin:6px 0;word-break:break-all;line-height:1.5}
 .lg{color:var(--l)}
-.bx.big{font-size:1.9em;font-weight:800;padding:26px 10px;border-width:2px;box-shadow:0 0 16px rgba(79,216,255,.35)}
+.bx.big{font-size:1.9em;font-weight:800;padding:26px 10px;border-width:2px;box-shadow:0 0 16px color-mix(in srgb,var(--s) 35%,transparent)}
 .th svg{width:34px;height:34px;flex:none;stroke:var(--s);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 h1,h2{margin:0;line-height:1.3}
 h2{font-size:1.45em}
@@ -48,21 +52,21 @@ h2{font-size:1.45em}
 .n{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;font-size:1.15em;font-weight:800;background:linear-gradient(135deg,var(--y),var(--l));color:#04101a}
 .li svg{flex:none;width:1.6em;height:1.6em;stroke:var(--y);fill:none;stroke-width:2}
 .fl{display:flex;gap:6px;align-items:stretch;flex-direction:row;flex-wrap:nowrap;overflow-x:auto}
-.bx{font-size:1.1em;flex:1;min-width:120px;padding:12px;border-radius:12px;border:1.5px solid var(--s);background:rgba(79,216,255,.08);text-align:left;display:grid;align-content:start}
+.bx{font-size:1.1em;flex:1;min-width:120px;padding:12px;border-radius:4px;border:1.5px solid var(--s);background:color-mix(in srgb,var(--s) 8%,transparent);text-align:left;display:grid;align-content:start}
 .bx .n{margin:0 0 6px}
 .ar{align-self:center;color:var(--y);font-size:1.4em;flex:none}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
-th,td{font-size:1.1em;border:1px solid rgba(79,216,255,.5);padding:8px 10px;text-align:left}
-th{background:rgba(125,255,107,.15)}
+th,td{font-size:1.1em;border:1px solid color-mix(in srgb,var(--s) 50%,transparent);padding:8px 10px;text-align:left}
+th{background:color-mix(in srgb,var(--l) 15%,transparent)}
 .im{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.ph{flex:1;min-width:160px;min-height:110px;border:2px dashed var(--s);border-radius:12px;display:grid;place-items:center;font-size:.8em;opacity:.8;cursor:pointer;background:none}
-.im img{max-width:100%;border-radius:10px;cursor:pointer}
+.ph{flex:1;min-width:160px;min-height:110px;border:2px dashed var(--s);border-radius:4px;display:grid;place-items:center;font-size:.8em;opacity:.8;cursor:pointer;background:none}
+.im img{max-width:100%;border-radius:4px;cursor:pointer}
 footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
-.nv{flex:none;min-width:96px;height:46px;border:0;border-radius:12px;font-weight:800;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,var(--y),var(--s),var(--l),var(--y));background-size:300% 100%;animation:gm 5s linear infinite}
+.nv{flex:none;min-width:96px;height:46px;border:0;border-radius:4px;font-weight:800;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,var(--y),var(--s),var(--l),var(--y));background-size:300% 100%;animation:gm 5s linear infinite}
 .nv:disabled{opacity:.35}
 #pw{flex:1;text-align:center;font-size:.75em}
-#pb{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}
+#pb{height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}
 #pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--l),var(--s),var(--b));transition:width .4s}
 #lz{position:fixed;left:0;top:50%;width:100%;height:4px;z-index:30;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#c04dff,#fff,#c04dff,transparent);box-shadow:0 0 18px 6px #b030ff}
 #lz.go{animation:lz .45s ease-out}
@@ -82,15 +86,15 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 @keyframes rl{from{transform:translateX(-35vw)}to{transform:translateX(105vw)}}
 .dt{flex:none;width:.5em;height:.5em;margin-top:.65em;border-radius:50%;background:linear-gradient(135deg,var(--y),var(--l));box-shadow:0 0 8px var(--l)}
 #toc{padding:calc(16px + env(safe-area-inset-top)) 16px 16px;overflow:auto}
-.tb{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:8px auto;padding:12px 16px;text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--s);border-radius:12px;opacity:0;transform:translateY(-24px);animation:up .4s forwards;animation-delay:var(--d)}
+.tb{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:8px auto;padding:12px 16px;text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--s);border-radius:4px;opacity:0;transform:translateY(-24px);animation:up .4s forwards;animation-delay:var(--d)}
 .tb .g{background-image:linear-gradient(90deg,#ff9a2e,#b04dff,#ff9a2e);font-weight:800}
 #fl{position:fixed;inset:0;z-index:50;background:#2d9bff;pointer-events:none;opacity:0}
 #fl.go{animation:fl .5s}
 @keyframes fl{0%{opacity:.9}100%{opacity:0}}
 #md{z-index:45;display:none;place-items:center;padding:3vmin}
 #md.on{display:grid}
-#mb{max-width:100%;max-height:100%;padding:6px;border-radius:14px;background:linear-gradient(var(--a),var(--y),var(--l),var(--b),var(--s));background:conic-gradient(from var(--a),var(--y),var(--l),var(--b),var(--s),var(--y));animation:rot 4s linear infinite;position:relative}
-#mb img{display:block;max-width:92vw;max-height:84dvh;border-radius:10px}
+#mb{max-width:100%;max-height:100%;padding:6px;border-radius:4px;background:linear-gradient(var(--a),var(--y),var(--l),var(--b),var(--s));background:conic-gradient(from var(--a),var(--y),var(--l),var(--b),var(--s),var(--y));animation:rot 4s linear infinite;position:relative}
+#mb img{display:block;max-width:92vw;max-height:84dvh;border-radius:4px}
 #mb .ph{width:70vw;height:50vh;background:#04101a;cursor:default}
 #x{position:absolute;top:-14px;right:-10px;background:#000;border:2px solid var(--y);border-radius:50%;width:36px;height:36px}
 .tj{flex:1;display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;padding:0;font:inherit;color:#fff;cursor:pointer}
@@ -99,21 +103,21 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 #ne b{display:block;font-size:clamp(34px,9vw,80px)}
 #ne span{font-size:clamp(22px,6vw,48px)}
 .qz{font-size:1.2em;font-weight:700;margin:10px 0}
-.op{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;font-size:1.15em;border-radius:12px;border:2px solid var(--s);background:rgba(79,216,255,.08)}
+.op{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;font-size:1.15em;border-radius:4px;border:2px solid var(--s);background:color-mix(in srgb,var(--s) 8%,transparent)}
 .op.bad{border-color:#ff6b6b;opacity:.6}
-.op.good{border-color:var(--l);background:rgba(125,255,107,.18)}
-.ht{margin-top:12px;padding:12px;border-radius:10px;border:1px solid var(--y);color:var(--y)}
+.op.good{border-color:var(--l);background:color-mix(in srgb,var(--l) 18%,transparent)}
+.ht{margin-top:12px;padding:12px;border-radius:4px;border:1px solid var(--y);color:var(--y)}
 #qo{display:none;place-items:center;text-align:center;background:rgba(0,0,0,.95)}
 #qo.on{display:grid}
 #qs{position:absolute;inset:0;overflow:hidden}
 #qt{position:relative;max-width:min(92vw,720px);padding:16px}
 #qb{display:block;font-size:clamp(40px,10vw,84px)}
 #qe{font-size:1.1em;margin:12px 0 20px;text-align:left;white-space:pre-wrap}
-.bl{width:6em;max-width:40vw;font:inherit;color:#fff;background:rgba(79,216,255,.12);border:0;border-bottom:3px solid var(--y);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 4px;text-align:center}
-.ta{width:100%;font:inherit;color:#fff;background:rgba(255,255,255,.07);border:2px solid var(--s);border-radius:12px;padding:12px;margin-top:10px;resize:vertical}
+.bl{width:6em;max-width:40vw;font:inherit;color:#fff;background:color-mix(in srgb,var(--s) 12%,transparent);border:0;border-bottom:3px solid var(--y);border-radius:4px 4px 0 0;padding:2px 6px;margin:0 4px;text-align:center}
+.ta{width:100%;font:inherit;color:#fff;background:rgba(255,255,255,.07);border:2px solid var(--s);border-radius:4px;padding:12px;margin-top:10px;resize:vertical}
 .jb{margin-top:16px;min-width:160px}
 .nv.it{animation:up .5s forwards,gm 5s linear infinite;animation-delay:var(--d),0s}
-.sb{margin:12px 0;padding:12px;border:1px solid var(--s);border-radius:12px}
+.sb{margin:12px 0;padding:12px;border:1px solid var(--s);border-radius:4px}
 .sb p{margin:6px 0;white-space:pre-wrap}
 .bx[data-p]{cursor:pointer;border-color:var(--l)}
 .bx[data-p]::after{content:"タップで解説";display:block;font-size:.6em;color:var(--y)}
@@ -123,20 +127,32 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 .sr::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
 .bts{display:flex;gap:16px;justify-content:center;margin-top:16px}
-.bt{flex:1;max-width:300px;padding:22px 12px;font-size:1.3em;font-weight:800;border-radius:16px;border:2px solid var(--l);background:rgba(125,255,107,.1)}
+.bt{flex:1;max-width:300px;padding:22px 12px;font-size:1.3em;font-weight:800;border-radius:4px;border:2px solid var(--l);background:color-mix(in srgb,var(--l) 10%,transparent)}
 .bt svg,#ph svg{width:1.3em;height:1.3em;stroke:var(--y);fill:none;stroke-width:2;vertical-align:-.25em;margin-right:6px}
 #pp{display:none;place-items:center;background:rgba(0,0,0,.93);z-index:46}
 #pp.on{display:grid}
 #pr{position:absolute;left:50%;top:50%;width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;border-radius:50%;border:4px solid var(--s);box-shadow:0 0 40px var(--s),inset 0 0 40px var(--l);opacity:0}
 .in #pr{animation:rg .6s ease-out}
 @keyframes rg{from{transform:scale(0);opacity:1}to{transform:scale(1.2);opacity:0}}
-#pc2{position:relative;max-width:min(92vw,720px);max-height:86dvh;overflow:auto;padding:22px;border-radius:18px;border:2px solid var(--l);background:rgba(10,16,34,.95)}
+#pc2{position:relative;max-width:min(92vw,720px);max-height:86dvh;overflow:auto;padding:22px;border-radius:4px;border:2px solid var(--l);background:rgba(10,16,34,.95)}
 .in #pc2{animation:pin .45s forwards}
 .out #pc2{animation:pout .35s forwards}
 @keyframes pin{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes pout{from{transform:scale(1);opacity:1}to{transform:scale(0);opacity:0}}
 #px{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#000;border:2px solid var(--y)}
 #ph{font-size:1.4em;font-weight:800;margin:0 40px 10px 0}
+.bx svg{width:1.7em;height:1.7em;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:6px}
+.bx.sk{flex:none;min-width:96px;place-items:center;align-content:center;border-color:#ff4f7a;background:rgba(255,79,122,.12);box-shadow:0 0 18px rgba(255,79,122,.5)}
+.bx.sk svg{width:2.6em;height:2.6em;stroke:#ff4f7a;margin:0}
+.li.dk{background:#0c0e12;padding:10px 12px;border-radius:4px}
+#qb.pp{background:none;color:#c77dff;-webkit-text-fill-color:#c77dff;animation:none;text-shadow:0 0 12px #b030ff,0 0 32px #b030ff}
+.bolt{position:absolute;height:60%;width:auto;overflow:visible;opacity:0;animation:bo 1.4s infinite}
+.bolt polyline{fill:none;stroke:#d28bff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 6px #b030ff)}
+@keyframes bo{0%,60%,100%{opacity:0}62%{opacity:1}64%{opacity:.2}66%{opacity:1}70%{opacity:0}}
+#cp{background-image:linear-gradient(90deg,#ff4d6d,#ffb84d,#fff04d,#4dff7a,#4dc3ff,#a64dff,#ff4d6d);background-size:300% 100%}
+#pp{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--s) 26%,#000) 0,rgba(0,0,0,.94) 62%)}
+#pc2{box-shadow:0 0 50px color-mix(in srgb,var(--s) 60%,transparent)}
 @media (max-width:600px){.bts{flex-direction:column;align-items:stretch}.bt{max-width:none}.rc{flex-direction:column}.ci{flex:none;max-width:none;width:min(66vw,240px);padding:18px}.fl{flex-direction:column;overflow:visible}.bx{min-width:0}.ar{transform:rotate(90deg)}.nv{min-width:80px}}
 @media (max-height:500px) and (orientation:landscape){:root{--fs:15px}.cv{padding:4vh 10px}}
 @media (min-width:900px){:root{--fs:23px}}
@@ -163,7 +179,7 @@ const SIM=[
 {t:"フェーズ1：指令",c:["製造工場で、水酸化ナトリウム水溶液が顔と手にかかったとの通報です。","傷病者は1名で、意識はあります。"],q:"出動前に、何を準備しますか。また、酸・アルカリ・特殊枠のどれと見当をつけますか。"},
 {t:"フェーズ2：現着",c:["工場の配管から液が漏れています。強い刺激臭があり、ミストが漂っています。","現場最高指揮者が、安全確認をしています。"],q:"あなたは、現場に入ってよいですか。判断の理由も書いてください。"},
 {t:"フェーズ3：洗浄",c:["傷病者は、消防隊から安全区域へ引き継がれました。","顔と手に薬液が付着し、目に痛みを訴えています。衣服は濡れています。"],q:"何を、どの順番で行いますか。"},
-{t:"フェーズ4：搬送・引き継ぎ",c:["洗浄を15分以上行いました。顔と手の面積は、約2%です。","目の痛みが残り、声がかすれています。"],q:"病院へ、SBARで何を伝えますか。"}
+{t:"フェーズ4：搬送・引き継ぎ",c:["洗浄を15分以上行いました。顔と手の面積は、約2%です。","目の痛みが残り、声がかすれています。"],q:"病院へ、MISTで何を伝えますか。"}
 ];
 const S=[
 {c:0,t:4,ic:"flask",ti:"化学熱傷　現場対応の基本",im:["cover"],k:"救急隊員のための研修"},
@@ -180,14 +196,14 @@ const S=[
 {c:2,t:1,ic:"flask",ti:"酸の仕組み",k:"酸は、組織を[[固めて]]傷つけます。",b:["「[[凝固壊死]]」を起こします","固まった層が防壁になり、比較的[[浅く]]とどまりやすいです"]},
 {c:2,t:1,ic:"bolt",ti:"酸の注意",k:"高濃度の酸は、[[深く]]傷つけます。",b:["[[高濃度の強酸]]は、深くなります","[[フッ化水素酸]]は、特に注意が必要です"]},
 {c:2,t:1,ic:"flask",ti:"アルカリの仕組み",k:"アルカリは、組織を[[溶かして]]傷つけます。",b:["「[[液化壊死]]」を起こします","[[かさぶた（痂皮）ができず]]、薬品が奥へ進みます"]},
-{c:2,t:3,ic:"flow",ti:"けん化で、深くなる理由",im:["saponification"],k:"脂肪が石けんになり、薬品が[[入りやすく]]なります。",nm:1,st:["アルカリが皮膚に触れる","脂肪が石けん化（けん化）","皮膚のバリアが弱まる","さらに深くしみ込む"]},
+{c:2,t:3,ic:"flow",ti:"けん化で、深くなる理由",end:"skull",im:["saponification"],k:"脂肪が石けんになり、薬品が[[入りやすく]]なります。",nm:1,st:["アルカリが皮膚に触れる","脂肪が石けん化（けん化）","皮膚のバリアが弱まる","さらに深くしみ込む"]},
 {c:2,t:1,ic:"eye",ti:"見た目に頼れません",k:"初めは軽く見えても、[[深い]]ことがあります。",b:["時間とともに、[[傷が進みます]]","見た目だけで、[[軽症と判断しません]]"]},
 {c:2,t:1,ic:"bolt",ti:"石灰・セメントは、例外があります",k:"石灰は深さが限られますが、[[重症]]もあります。",b:["[[石灰]]は、カルシウム石けんが沈殿して、深部への進行が止まりやすいです","[[セメント]]でも、難治性の潰瘍や全層熱傷の症例があります"]},
 {c:2,t:1,ic:"flask",ti:"特殊枠は、5つのタイプです",k:"特殊枠には、[[取り扱いの注意点]]があります。",b:["[[水と反応する]]（生石灰、金属ナトリウム・カリウム）","[[粉を払ってから水洗する]]（セメント）","[[全身に毒性がある]]（フッ化水素酸、フェノール）","[[油を溶かす]]（ガソリン、灯油）","[[酸化剤]]（漂白剤、過酸化水素、臭素）"]},
 {c:2,t:3,ic:"flow",ti:"特殊枠は、酸・アルカリと重なります",k:"本来の型を、[[あわせて]]覚えます。",na:1,st:["[[生石灰]]：特殊＋アルカリ（水と反応して発熱）","[[セメント]]：アルカリ＋特殊（吸水性が強い）","[[金属Na・K]]：特殊＋アルカリ（発熱・発火）","[[フッ化水素酸]]：特殊＋酸（全身毒性）"]},
 {c:2,t:10,ic:"table",ti:"酸とアルカリの比較",k:"酸は[[固め]]、アルカリは[[溶かし]]ます。",tb:[["","酸","アルカリ"],["壊死のしかた","凝固壊死（固める）","液化壊死（溶かす）"],["かさぶた","できる","できない"],["深さ","比較的浅くとどまりやすい","深くなりやすい"],["例外","高濃度の強酸、フッ化水素酸","石灰（深さが限られる）"]]},
 {c:2,t:1,ic:"book",ti:"この章のまとめ",k:"どの枠でも、早く取り除くことが[[最優先]]です。",b:["[[酸・アルカリ・特殊枠]]で考えます","薬品が[[残る限り]]、傷は進みます"]},
-{c:2,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"酸は組織を固めて{}壊死、アルカリは組織を溶かして{}壊死を起こします。",an:["凝固","液化"],ex:"酸は凝固壊死で、固まった層が防壁になります。アルカリは液化壊死で、かさぶたができず、深くなりやすいです。"},
+{c:2,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"酸は組織を固めて{}壊死、アルカリは組織を溶かして{}壊死を起こします。",an:["凝固","液化"],ex:"酸は[[凝固壊死]]で、固まった層が防壁になります。アルカリは[[液化壊死]]で、かさぶたができず、深くなりやすいです。"},
 {c:3,t:1,ic:"book",ti:"この章で学ぶこと",k:"身近な製品にも、[[腐食性物質]]があります。",b:["[[代表的な物質]]","[[家庭用の濃度の決まり]]","[[混ぜると危険な組み合わせ]]"]},
 {c:3,t:10,ic:"table",ti:"代表的な腐食性物質",k:"3つの枠ごとに、[[代表例]]を覚えます。",tb:[["枠","代表例"],["[[酸]]","塩酸、硫酸、硝酸、トイレ用の酸性洗剤"],["[[アルカリ]]","水酸化ナトリウム、アンモニア、消石灰、セメント、洗濯・食器洗い用洗剤、ボタン電池"],["[[特殊]]","生石灰、金属Na・K、フッ化水素酸、フェノール、ガソリン・灯油、漂白剤・過酸化水素・臭素"]]},
 {c:3,t:1,ic:"flask",ti:"水酸化ナトリウムを含む製品",k:"[[排水管用の洗浄剤]]に、よく含まれます。",b:["排水管用洗浄剤は、[[水酸化ナトリウム]]と次亜塩素酸ナトリウムが主成分です","例：水酸化ナトリウム2%、次亜塩素酸塩、界面活性剤","[[カビ取り剤]]にも含まれます（0.5〜1%の例があります）"]},
@@ -198,7 +214,7 @@ const S=[
 {c:4,t:3,ic:"flow",ti:"この章で学ぶこと",k:"特殊枠は、[[5つのタイプ]]で覚えます。",nm:1,na:1,st:["[[水と反応する]]：生石灰、金属Na・K","[[粉を払ってから]]：セメント","[[全身に毒性]]：フッ化水素酸、フェノール","[[油を溶かす]]：ガソリン、灯油","[[酸化剤]]：漂白剤、過酸化水素、臭素"]},
 {c:4,t:1,ic:"flask",ti:"生石灰",k:"生石灰は、アルカリと[[発熱]]の二重の性質があります。",b:["水に触れると、水酸化カルシウム（アルカリ）になります","水と反応して、[[熱]]も出ます","洗浄の前に、[[十分に払い落とし]]ます"]},
 {c:4,t:1,ic:"bolt",ti:"金属ナトリウム・カリウム",k:"金属ナトリウム・カリウムは、水と[[激しく反応]]します。",b:["[[高熱]]と強いアルカリが生じます","先に、[[静かに機械的に取り除き]]ます","そのあとで、大量の流水で洗います"]},
-{c:4,t:1,ic:"drop",ti:"セメント",k:"セメントは、気づかないうちに[[深く]]傷つけます。",b:["吸水性が強く、[[強いアルカリ]]です","最初の数時間は、無害に見えることがあります","衣服を取り除き、[[払い落としてから]]水洗します"]},
+{c:4,t:1,ic:"drop",ti:"セメント",k:"セメントは、気づかないうちに[[深く]]傷つけます。",b:["吸水性が強く、[[強いアルカリ]]です",{x:"最初の数時間は、無害に見えることがあります",dk:1},"衣服を取り除き、[[払い落としてから]]水洗します"]},
 {c:4,t:1,ic:"bolt",ti:"フッ化水素酸①　全身に毒性があります",k:"フッ化水素酸は、皮膚の傷に[[とどまりません]]。",b:["フッ化物イオンが、カルシウムとマグネシウムに結びつきます","[[低カルシウム血症]]や、不整脈を起こします"]},
 {c:4,t:3,ic:"bolt",ti:"フッ化水素酸②　濃度と面積",k:"[[濃度]]と[[面積]]が、危険度の目安です。",b:["濃いフッ化水素酸では、体表面積[[2.5%]]でも死亡例があります"],nm:1,na:1,st:["[[濃度が50%を超える]]","[[面積が5%を超える]]","[[吸入・誤飲がある]]"]},
 {c:4,t:1,ic:"eye",ti:"フッ化水素酸③　痛みの特徴",k:"濃度によって、痛みの出方が[[違います]]。",b:["高濃度では、直後から[[痛みと、目に見える損傷]]が出ます","低濃度では、皮膚の変化が乏しいのに、[[強い痛み]]が出ます","20%を浴びた3%の熱傷で、16時間後に心停止を起こした症例があります"]},
@@ -207,18 +223,18 @@ const S=[
 {c:4,t:1,ic:"eye",ti:"石油系②　症状は遅れて出ます",k:"灯油は、接触してしばらくしてから[[症状が出ます]]。",b:["灯油がこぼれた服で、[[2時間後]]に痛みが出た症例があります","洗わずに着続けて、[[2日後]]に紅斑・びらんが出た症例があります","吸入や肝障害など、全身にも影響し得ます"]},
 {c:4,t:1,ic:"flask",ti:"酸化剤",k:"酸化剤は、組織を[[酸化]]して傷つけます。",b:["例：漂白剤、過酸化水素、臭素","[[過酸化水素]]は、漏れた液で手指に化学熱傷、ガスで中毒が起きた事例があります"]},
 {c:4,t:10,ic:"table",ti:"この章のまとめ",k:"特殊枠は、[[タイプごと]]に対応が変わります。",tb:[["タイプ","対応のポイント"],["水と反応","先に[[払い落とす・取り除く]]"],["セメント","[[払い落としてから]]水洗"],["全身毒性","[[濃度・面積]]を病院へ伝える"],["油を溶かす","[[脱衣と洗浄]]"],["酸化剤","[[液・ガスの両方]]に注意"]]},
-{c:4,t:9,ic:"book",ti:"タイプ別の対応",k:"ボタンを押して、対応を確認します。",bt:[{ic:"flask",l:"水と反応する",tt:"水と反応する（生石灰・金属Na・K）",ex:["生石灰は、十分に払い落としてから洗います。","金属Na・Kは、先に静かに取り除き、そのあと大量の流水で洗います。いきなり水をかけません。"]},{ic:"bolt",l:"全身に毒性",tt:"全身に毒性（フッ化水素酸・フェノール）",ex:["フッ化水素酸は、濃度と面積を病院へ伝えます。心電図モニターを装着します。","フェノールは、水だけでは落ちにくく、PEGを用います。"]},{ic:"drop",l:"油を溶かす",tt:"油を溶かす（ガソリン・灯油）",ex:["症状がなくても、脱衣と洗浄で早く除去します。","痛みや皮膚の変化は、遅れて出ます。受傷の原因となった病気も確認します。"]}]},
+{c:4,t:9,ic:"book",ti:"タイプ別の対応",k:"ボタンを押して、対応を確認します。",bt:[{ic:"flask",l:"水と反応する",tt:"水と反応する（生石灰・金属Na・K）",ex:["[[生石灰]]は、[[十分に払い落としてから]]洗います。","[[金属Na・K]]は、先に[[静かに取り除き]]、そのあと大量の流水で洗います。[[いきなり水をかけません]]。"]},{ic:"bolt",l:"全身に毒性",tt:"全身に毒性（フッ化水素酸・フェノール）",ex:["[[フッ化水素酸]]は、[[濃度と面積]]を病院へ伝えます。[[心電図モニター]]を装着します。","[[フェノール]]は、水だけでは落ちにくく、[[PEG]]を用います。"]},{ic:"drop",l:"油を溶かす",tt:"油を溶かす（ガソリン・灯油）",ex:["症状がなくても、[[脱衣と洗浄]]で早く除去します。","痛みや皮膚の変化は、[[遅れて出ます]]。受傷の原因となった病気も確認します。"]}]},
 {c:5,t:1,ic:"book",ti:"この章で学ぶこと",k:"口からと、息からの[[曝露]]を学びます。",b:["[[誤飲]]：消化管と気道が傷つきます","[[吸入]]：ミストやガスが、気道を傷つけます"]},
 {c:5,t:3,ic:"flow",ti:"誤飲で起こること",k:"アルカリは、飲み込むと[[食道]]から傷つけます。",b:["液体は広範囲に、固形は限られた範囲に傷が出ます"],st:["アルカリを飲む","液化壊死（かさぶたができない）","中和・希釈されるまで進む","食道に影響しやすく、大量なら胃にも"]},
 {c:5,t:3,ic:"flow",ti:"穿孔と狭窄の時間経過",k:"[[穿孔]]は早く、[[狭窄]]は遅れて起こります。",na:1,st:["[[数時間〜1週間以内]]：穿孔（縦隔炎・膿胸・腹膜炎）","[[数週間後]]：食道の狭窄（瘢痕）"]},
 {c:5,t:1,ic:"eye",ti:"口の中が無事でも、安心できません",k:"口の中に傷がなくても、[[食道]]が傷ついています。",b:["口腔内に熱傷がなくても、[[10〜30%]]で食道損傷が見つかります","痛みや見た目で、[[軽症と判断しません]]"]},
-{c:5,t:1,ic:"bolt",ti:"気道の浮腫",k:"飲んだ数時間後に、[[息ができなく]]なることがあります。",b:["約1.5時間後に呼吸困難、2.5時間後に咽頭の浮腫で声門が狭くなりました","挿管できず、[[緊急気管切開]]で救命した症例です"]},
-{c:5,t:1,ic:"drop",ti:"ミスト・ガスの吸入",k:"水に溶けやすいガスは、[[数分]]で気道を傷つけます。",b:["ガス・ヒューム・蒸気・ミスト・エアロゾルとして吸い込みます","[[塩素・アンモニア・フッ化水素酸]]は、眼・鼻・のど・気管を傷つけます"]},
-{c:5,t:1,ic:"flask",ti:"アンモニアの例",k:"アンモニアは、粘膜の上で[[アルカリ]]になります。",b:["溶けやすく、すぐに上気道を傷つけます","大量では、[[喉頭痙攣や肺水腫]]に至ることもあります"]},
-{c:5,t:1,ic:"eye",ti:"遅れて悪化します",k:"重い曝露は、[[翌日]]まで経過を見ます。",b:["[[ARDS]]（急性呼吸窮迫症候群）が、遅ければ24時間かかって起こります","軽症に見えても、[[気道を繰り返し評価]]します"]},
+{c:5,t:1,ic:"lung",ti:"気道の浮腫",k:"飲んだ数時間後に、[[息ができなく]]なることがあります。",b:["約1.5時間後に呼吸困難、2.5時間後に咽頭の浮腫で声門が狭くなりました","挿管できず、[[緊急気管切開]]で救命した症例です"]},
+{c:5,t:1,ic:"lung",ti:"ミスト・ガスの吸入",k:"水に溶けやすいガスは、[[数分]]で気道を傷つけます。",b:["ガス・ヒューム・蒸気・ミスト・エアロゾルとして吸い込みます","[[塩素・アンモニア・フッ化水素酸]]は、眼・鼻・のど・気管を傷つけます"]},
+{c:5,t:1,ic:"lung",ti:"アンモニアの例",k:"アンモニアは、粘膜の上で[[アルカリ]]になります。",b:["溶けやすく、すぐに上気道を傷つけます","大量では、[[喉頭痙攣や肺水腫]]に至ることもあります"]},
+{c:5,t:1,ic:"lung",ti:"遅れて悪化します",k:"重い曝露は、[[翌日]]まで経過を見ます。",b:["[[ARDS]]（急性呼吸窮迫症候群）が、遅ければ24時間かかって起こります","軽症に見えても、[[気道を繰り返し評価]]します"]},
 {c:5,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"口の中に熱傷がなくても、食道損傷が見つかる割合は？",ch:["ほぼ0%","10〜30%","ほぼ100%"],a:1,hint:"口の中が無事でも安心できない、という内容でした。",ex:"口腔内に熱傷がなくても、10〜30%で食道損傷が見つかります。痛みや見た目で、軽症と判断しません。"},
 {c:6,t:1,ic:"book",ti:"この章で学ぶこと",k:"事故の起こり方には、[[パターン]]があります。",b:["厚生労働省の事例と、症例報告から学びます","「いつ・どこで・何をしていて・何が起きたか」を見ます"]},
-{c:6,t:3,ic:"flow",ti:"事故の6パターン",k:"事故は、[[6つのパターン]]に分けられます。",nm:1,na:1,st:["[[噴き出す]]：配管・ホース・バルブの残液","[[はねる・こぼれる]]：移し替え・投入のとき","[[靴・手袋に入る]]：気づかず長く触れる","[[取り違え・手順ミス]]：違う薬品、薄め方の間違い","[[飲み込む]]：消化管・気道の傷","[[ミスト・ガス]]：離れた人も浴びる・吸う"]},
+{c:6,t:3,ic:"flow",ti:"事故の6パターン",k:"事故は、[[6つのパターン]]に分けられます。",nm:1,na:1,st:[["spray","[[噴き出す]]：配管・ホース・バルブの残液"],["splash","[[はねる・こぼれる]]：移し替え・投入のとき"],["boot","[[靴・手袋に入る]]：気づかず長く触れる"],["swap","[[取り違え・手順ミス]]：違う薬品、薄め方の間違い"],["cup","[[飲み込む]]：消化管・気道の傷"],["cloud","[[ミスト・ガス]]：離れた人も浴びる・吸う"]]},
 {c:6,t:1,ic:"drop",ti:"事例①　逆流した水酸化ナトリウム（アルカリ）",k:"コックの閉め忘れで、薬液が[[逆流]]して噴き出しました。",b:["培養タンクで、30%の水酸化ナトリウム水溶液を入れていました","コックが閉じたままポンプを動かし、ポンプ停止後に逆流して噴出しました","顔・首にかかり、[[4名]]が薬傷を負いました（平成21年）"]},
 {c:6,t:1,ic:"drop",ti:"事例②　バルブの残液（アルカリ）",k:"外した瞬間に、残っていた液が[[噴き出し]]ました。",b:["製造プラントで、ボールバルブの部品を取り外しました","残っていた水酸化ナトリウム水溶液（1%未満、70〜80℃）が噴出しました","顔に薬傷を負った方が、[[3名]]いました（平成21年）"]},
 {c:6,t:1,ic:"eye",ti:"事例③　ミストが広がった（アルカリ）",k:"漏れた液が風で[[ミスト]]になり、24名が被害を受けました。",b:["紙の製造工場で、配管が石灰で詰まりました","漏れた溶液が強風でミスト状に広がりました","通行中の作業者[[24名]]が、薬傷を負いました（平成24年）"]},
@@ -235,9 +251,9 @@ const S=[
 {c:6,t:1,ic:"eye",ti:"事例⑭　灯油を浴びて、洗わず着続けた（特殊：石油系）",k:"受傷の原因となった[[病気]]も、確認します。",b:["給油中に転倒して灯油を浴び、洗わずに着続けて、2日後に紅斑・びらんが出ました","転倒の原因は、[[房室ブロック]]による失神と考えられました","灯油皮膚炎では、早期の除去と全身の精査が必要です"]},
 {c:6,t:10,ic:"table",ti:"事例からわかる共通点",k:"事故は、[[特定の場面]]で起こりやすいです。",b:["厚生労働省の分析では、[[清掃・洗浄作業中が約3割]]です（有害物等との接触による労働災害）"],tb:[["場面","よくある原因"],["[[清掃・洗浄]]","洗剤のはね、手袋の隙間"],["[[移し替え・投入]]","はね、突沸、取り違え"],["[[点検・修理]]","配管・バルブの残液"],["[[全般]]","保護具の穴・未着用"]]},
 {c:6,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"「長靴に生コンが入った」事故は、どのパターンですか？",ch:["噴き出す","靴・手袋に入る","ミスト・ガス"],a:1,hint:"気づかず長く触れ続けるパターンです。",ex:"靴や手袋の口から入り、気づかないまま長く触れ続けます。数時間後に強い痛みが出た例もあります。"},
-{c:7,t:3,ic:"flow",ti:"この章で学ぶこと",k:"現着前の準備が、[[洗浄開始の早さ]]を決めます。",b:["※地域の基準を確認"],st:["指令","準備・積み込み","PPE着装","現着","3S","引き継ぎ"]},
+{c:7,t:3,ic:"flow",ti:"この章で学ぶこと",k:"現着前の準備が、[[洗浄開始の早さ]]を決めます。",b:["※地域の基準を確認"],st:[["phone","指令"],["box","[[準備・積み込み]]"],["shield","[[PPE]]着装"],["pin","現着"],["shieldck","[[3S]]"],["swap","引き継ぎ"]]},
 {c:7,t:1,ic:"bolt",ti:"指令を受けた時点",k:"化学熱傷が疑われたら、そのモードで[[準備]]します。",b:["薬品・洗剤・目・工場などの情報に注意します","物質名・ラベルを聞き、[[酸・アルカリ・特殊枠]]のどれか見当をつけます"]},
-{c:7,t:10,ic:"table",ti:"積み込む資機材",im:["equipment"],k:"洗浄・除染・保温・記録の[[4種類]]を準備します。",tb:[["目的","資機材"],["[[洗浄]]","2Lペットボトルの水（冬は温水も）、生食、吸水シート、ガーゼ"],["[[除染]]","脱がせた服を密閉する袋、排水の受け皿"],["[[保温]]","毛布、アルミシート"],["[[記録]]","カメラ・スマホ（袋に入れて使います）"]]},
+{c:7,t:10,ic:"table",ti:"積み込む資機材",im:["equipment"],k:"洗浄・除染・保温・記録の[[4種類]]を準備します。",tb:[["目的","資機材"],[["drop","[[洗浄]]"],"2Lペットボトルの水（冬は温水も）、生食、吸水シート、ガーゼ"],[["bag","[[除染]]"],"脱がせた服を密閉する袋、排水の受け皿"],[["therm","[[保温]]"],"毛布、アルミシート"],[["camera","[[記録]]"],"カメラ・スマホ（袋に入れて使います）"]]},
 {c:7,t:1,ic:"flask",ti:"PPEは、現着前に着ます",im:["ppe"],k:"現着後に着ると、洗浄の開始が[[遅れます]]。",b:["防護レベルは、物質・濃度・形態・状況で決まります","消防庁の資料では、レベルAからDに分けています","※地域の基準を確認"]},
 {c:7,t:3,ic:"flow",ti:"3S：安全確保の順序",k:"安全は、[[自分、現場、傷病者]]の順に確保します。",nm:1,st:["Self（自分）","Scene（現場）","Survivor（傷病者）"]},
 {c:7,t:1,ic:"book",ti:"現場最高指揮者の指示を受けます",k:"立入りの可否は、[[指揮者]]が判断します。",b:["活動区域・応援の要否は、指揮者の指示に従います","救急隊は原則、[[危険な区域に入りません]]","消防隊・救助隊から、傷病者を引き継ぎます"]},
@@ -258,7 +274,7 @@ const S=[
 {c:8,t:1,ic:"bolt",ti:"車内洗浄の準備と、低体温の予防",im:["vehicle_wash"],k:"車内でも洗浄を続けられるように、[[備え]]ます。",b:["シート・吸水材・排水の受け皿・換気・防護具を用意します","大面積では、温水と保温（毛布・アルミシート）で[[低体温]]を防ぎます","洗浄に手を取られて、バイタル評価が疎かにならないようにします"]},
 {c:8,t:1,ic:"flask",ti:"中和はしません",k:"酸にアルカリ、アルカリに酸を[[かけてはいけません]]。",b:["中和すると[[発熱]]し、傷が悪化します","中和剤を探す時間は、洗浄に使います"]},
 {c:8,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"酸を浴びた傷病者に、アルカリの液をかけて中和してもよいですか？",ch:["よい","ぬるま湯でなら、よい","よくない（中和はしない）"],a:2,hint:"中和すると何が起こるかを思い出しましょう。",ex:"中和すると発熱し、傷が悪化します。中和剤を探す時間は、洗浄に使います。"},
-{c:8,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"受傷から{}分以内に洗浄を始めて、{}分以上洗います。",an:["10","15"],ex:"10分以内に開始し、15分以上が十分な洗浄の目安です。濃度や範囲によっては、30分〜2時間必要です。"},
+{c:8,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"受傷から{}分以内に洗浄を始めて、{}分以上洗います。",an:["10","15"],ex:"[[10]]分以内に開始し、[[15]]分以上が十分な洗浄の目安です。濃度や範囲によっては、30分〜2時間必要です。"},
 {c:9,t:3,ic:"flow",ti:"この章で学ぶこと",k:"特殊枠は、タイプごとに[[対応を変えます]]。",na:1,st:["[[粉を払ってから]]：生石灰・セメント","[[先に取り除く]]：金属Na・K","[[専用の物質]]：フェノール（PEG）","[[病院へ伝える]]：フッ化水素酸"]},
 {c:9,t:1,ic:"drop",ti:"生石灰・セメント",k:"衣服を取り除き、[[十分に払い落としてから]]洗います。",b:["生石灰は、水と反応して[[発熱]]します","セメントは、吸水性が強く、[[強いアルカリ]]です"]},
 {c:9,t:1,ic:"bolt",ti:"金属ナトリウム・カリウム",k:"先に[[静かに取り除いてから]]、大量の流水で洗います。",b:["水と激しく反応し、高熱と強いアルカリが生じます","[[いきなり水をかけません]]"]},
@@ -266,16 +282,16 @@ const S=[
 {c:9,t:1,ic:"bolt",ti:"フッ化水素酸",k:"[[濃度と面積]]を、病院へ伝えます。",b:["[[心電図モニター]]を装着します","顔・首の曝露では、[[吸入]]も考えます","グルコン酸カルシウムは、医療機関で用います"]},
 {c:9,t:1,ic:"drop",ti:"石油系（ガソリン・灯油）",k:"症状がなくても、[[早く除去]]します。",b:["脱衣と洗浄を行います","痛みや皮膚の変化は、[[遅れて出る]]ことがあります","転倒・失神など、受傷の原因となった病気も確認します"]},
 {c:9,t:1,ic:"flask",ti:"誤飲の対応",k:"[[吐かせてはいけません]]。",b:["[[胃洗浄・中和・活性炭]]も避けます","水や牛乳を飲ませるかは、資料で扱いが分かれます","[[中毒110番]]や医師の指示を優先します"]},
-{c:9,t:1,ic:"eye",ti:"吸入の対応",k:"軽症に見えても、[[気道を繰り返し評価]]します。",b:["嗄声・喘鳴・咳・息切れ・顔や口の灼熱感に注意します","[[遅れて悪化]]することがあります"]},
+{c:9,t:1,ic:"lung",ti:"吸入の対応",k:"軽症に見えても、[[気道を繰り返し評価]]します。",b:["嗄声・喘鳴・咳・息切れ・顔や口の灼熱感に注意します","[[遅れて悪化]]することがあります"]},
 {c:9,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"金属ナトリウムが付着していたとき、最初の対応は？",ch:["すぐに大量の水をかける","静かに機械的に取り除く","酸で中和する"],a:1,hint:"水と激しく反応する物質です。",ex:"先に静かに取り除いてから、大量の流水で洗います。いきなり水をかけません。"},
-{c:10,t:3,ic:"flow",ti:"この章で学ぶこと",k:"評価して、[[搬送先]]と病院へ確実に伝えます。",b:["※地域の基準を確認"],st:["気道","面積","輸液","搬送先の選定","事前連絡","SBARで引き継ぎ"]},
-{c:10,t:1,ic:"eye",ti:"気道の評価",k:"気道は、[[繰り返し]]評価します。",b:["嗄声・喘鳴・すすの付着を確認します","急な浮腫に備えて、[[酸素]]を投与します"]},
+{c:10,t:3,ic:"flow",ti:"この章で学ぶこと",k:"評価して、[[搬送先]]と病院へ確実に伝えます。",b:["※地域の基準を確認"],st:[["lung","気道"],["ruler","面積"],["hosp","搬送先の選定"],["phone","事前連絡"],["clip","MISTで引き継ぎ"]]},
+{c:10,t:1,ic:"lung",ti:"気道の評価",k:"気道は、[[繰り返し]]評価します。",b:["嗄声・喘鳴・すすの付着を確認します","急な浮腫に備えて、[[酸素]]を投与します"]},
 {c:10,t:1,ic:"drop",ti:"面積の見方",k:"手のひらと指で、約[[1%]]です。",b:["患者さんの手のひらと指で、約0.8〜1%です","目・誤飲・全身症状も、あわせて確認します"]},
 {c:10,t:1,ic:"bolt",ti:"搬送先の考え方",k:"化学熱傷は、[[専門施設]]への紹介基準に含まれます。",b:["米国熱傷学会の紹介基準に、化学熱傷が含まれます","実際の搬送先は、[[地域のプロトコル]]に従います"]},
 {c:10,t:1,ic:"book",ti:"病院への事前連絡",k:"受け入れ前に、[[除染の準備]]を依頼します。",b:["[[物質名・洗浄の状況（時間・量）・症状]]を伝えます","受け入れ時の除染の準備を依頼します","容器・ラベルは、写真を撮り、病院へ持参します"]},
-{c:10,t:3,ic:"flow",ti:"SBARで引き継ぎます",k:"[[4つの順番]]で、簡潔に伝えます。",na:1,st:["[[S 状況]]：物質・分類（酸／アルカリ／特殊）","[[B 背景]]：接触時間","[[A 評価]]：面積・深さ・目・気道","[[R 処置]]：洗浄時間・輸液"]},
+{c:10,t:3,ic:"flow",ti:"MISTで引き継ぎます",k:"[[4つの順番]]で、簡潔に伝えます。",na:1,st:["[[M 受傷機転]]：物質・分類（酸／アルカリ／特殊）、接触時間","[[I 受傷部位]]：面積・深さ・目","[[S 症状・徴候]]：気道・痛み・全身症状","[[T 処置]]：洗浄の時間・量、実施した処置"]},
 {c:10,t:10,ic:"table",ti:"中毒110番",k:"物質がわからないときは、[[相談]]します。",tb:[["区分","大阪","つくば"],["[[一般向け]]（24時間・365日、無料）","072-727-2499","029-852-9999"],["[[医療機関専用]]（有料）","072-726-9923","029-851-9999"]]},
-{c:10,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"傷病者の手のひらと指で、体表面積の約{}%です。気道は{}評価し、急な浮腫に備えて酸素を投与します。",an:["1","繰り返し"],ex:"手のひらと指で約1%です。気道は繰り返し評価し、目・誤飲・全身症状もあわせて確認します。"},
+{c:10,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"傷病者の手のひらと指で、体表面積の約{}%です。気道は{}評価し、急な浮腫に備えて酸素を投与します。",an:["1","繰り返し"],ex:"手のひらと指で約[[1]]%です。気道は[[繰り返し]]評価し、目・誤飲・全身症状もあわせて確認します。"},
 {c:10,t:7,ic:"book",ti:"確認クイズ（記述）",k:"自分の言葉で書きます。",q:"病院への事前連絡で、伝える内容を書いてください。",kw:[["物質"],["洗浄"],["症状"]],model:"物質名、洗浄の状況（時間・量）、症状を伝えます。あわせて、受け入れ時の除染の準備を依頼します。",ex:"容器・ラベルは、写真を撮り、病院へ持参します。"},
 {c:11,t:1,ic:"book",ti:"この章で学ぶこと",k:"洗剤などを誤飲したときは、[[ラベル]]が手がかりです。",b:["[[ラベルのどこを見るか]]","[[ラベル以外に、何を確認するか]]","[[容器をどうするか]]"]},
 {c:11,t:10,ic:"table",ti:"ラベルの5つの見どころ",k:"[[成分・液性・品名・警告表示・応急処置]]を見ます。",tb:[["見る場所","わかること"],["[[成分]]","酸・アルカリ・特殊枠のどれか、濃度（%）"],["[[液性]]","酸性・中性・アルカリ性"],["[[品名・用途]]","排水管洗浄剤、カビ取り剤、洗濯用洗剤など"],["[[警告表示]]","「危険」「警告」「注意」、「混ぜるな危険」"],["[[応急処置]]","製品ごとの指示"]]},
@@ -296,20 +312,21 @@ const S=[
 const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,"0");
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fm=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="g">$1</span>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
-const P={bolt:"M13 2 4 14h6l-1 8 9-12h-6z",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7",flask:"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3",drop:"M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",flow:"M3 12h14M13 7l5 5-5 5",table:"M3 5h18v14H3zM3 10h18M9 5v14"};
+const P={lung:"M12 3v8M12 11c-2.5 0-4 1.5-5 3.5L5 19a2 2 0 0 0 2 2h2c1.5 0 2-1 2-2.5V9M12 11c2.5 0 4 1.5 5 3.5L19 19a2 2 0 0 1-2 2h-2c-1.5 0-2-1-2-2.5V9",skull:"M12 3a8 8 0 0 0-8 8c0 2.6 1.3 4.5 3 5.6V20h3v-2h4v2h3v-3.4c1.7-1.1 3-3 3-5.6a8 8 0 0 0-8-8zM9 12h.01M15 12h.01",spray:"M5 20h14M12 20V6M8 10l4-4 4 4",splash:"M12 3s4 4.5 4 7.5a4 4 0 0 1-8 0C8 7.5 12 3 12 3zM4 17l2 2M20 17l-2 2M12 20v2",boot:"M8 3h6v9l5 3v5H6zM8 8h6",swap:"M4 8h14l-3-3M20 16H6l3 3",cup:"M6 4h12l-1.5 16h-9zM7 9h10",cloud:"M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.5-1.5A4 4 0 0 1 17 18z",phone:"M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z",box:"M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9",shield:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",shieldck:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9",pin:"M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",bag:"M6 8h12l1 13H5zM9 8a3 3 0 0 1 6 0",therm:"M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z",camera:"M3 8h4l2-3h6l2 3h4v12H3zM12 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7",ruler:"M4 4h16v16H4zM4 12h16M12 4v16",hosp:"M3 21V8l9-5 9 5v13zM12 10v6M9 13h6",clip:"M9 3h6v3H9zM6 5h12v16H6zM9 11h6M9 15h6",bolt:"M13 2 4 14h6l-1 8 9-12h-6z",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7",flask:"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3",drop:"M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",flow:"M3 12h14M13 7l5 5-5 5",table:"M3 5h18v14H3zM3 10h18M9 5v14"};
 const ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(P[n]||P.book)+'"/></svg>';
 const imh=(L,dl)=>{const F=L.filter(m=>IMGS[m]);return F.length?'<div class="im it" '+dl+'>'+F.map(m=>'<img data-m="'+esc(m)+'" src="'+esc(IMGS[m])+'" alt="">').join('')+'</div>':'';};
+const btx=b=>Array.isArray(b)?b[1]:(b&&typeof b==="object"?b.x:b);
 const N=S.length;let i=0,busy=false;
 function show(){
- const s=S[i];let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
+ const s=S[i];theme(s.c);let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
  let h='';
  if(s.t===4){h='<div class="card cv"><div class="it" '+d()+'>'+ic(s.ic)+'</div><h1 class="g it" '+d()+'>'+esc(s.ti)+'</h1><div class="km it" '+d()+'>'+fm(s.k||"")+'</div>'+(s.im?imh(s.im,d()):"")+'</div>';}
  else{
   h='<div class="card"><span class="bd it" '+d()+'>Chapter '+p2(s.c)+'</span><div class="th it" '+d()+'>'+ic(s.ic)+'<h2>'+esc(s.ti)+'</h2></div>';
   if(s.k)h+='<div class="km it" '+d()+'>'+fm(s.k)+'</div>';
-  (s.b||[]).forEach((b,j)=>{const a=Array.isArray(b);h+='<div class="li it'+(s.lb?' lb':'')+(s.xs?' xs':'')+'" '+d()+'>'+(a?ic(b[0]):(s.num?'<span class="n">'+(j+1)+'</span>':'<span class="dt"></span>'))+'<span>'+fm(a?b[1]:b)+'</span></div>';});
-  if(s.t===3){h+='<div class="fl it" '+d()+'>';s.st.forEach((x,j)=>{if(j&&!s.na)h+='<span class="ar">▶</span>';h+='<div class="bx'+(s.big?' big':'')+'"'+(s.pu&&s.pu[j]?' data-p="'+j+'" tabindex="0" role="button"':'')+'>'+(s.nm?'<span class="n">'+p2(j+1)+'</span>':'')+'<span>'+fm(x)+'</span></div>';});h+='</div>';}
-  if(s.t===10){h+='<div class="tw it" '+d()+'><table>';s.tb.forEach((r,j)=>{h+='<tr>'+r.map((c,x)=>{const k2=s.tc===x?' class="lg"':'';return j?'<td'+k2+'>'+fm(c)+'</td>':'<th'+k2+'>'+fm(c)+'</th>';}).join('')+'</tr>';});h+='</table></div>';}
+  (s.b||[]).forEach((b,j)=>{const a=Array.isArray(b);h+='<div class="li it'+(s.lb?' lb':'')+(s.xs?' xs':'')+(b&&b.dk?' dk':'')+'" '+d()+'>'+(a?ic(b[0]):(s.num?'<span class="n">'+(j+1)+'</span>':'<span class="dt"></span>'))+'<span>'+fm(btx(b))+'</span></div>';});
+  if(s.t===3){h+='<div class="fl it" '+d()+'>';s.st.forEach((x,j)=>{if(j&&!s.na)h+='<span class="ar">▶</span>';h+='<div class="bx'+(s.big?' big':'')+'"'+(s.pu&&s.pu[j]?' data-p="'+j+'" tabindex="0" role="button"':'')+'>'+(s.nm?'<span class="n">'+p2(j+1)+'</span>':'')+(Array.isArray(x)?ic(x[0]):'')+'<span>'+fm(btx(x))+'</span></div>';});if(s.end==="skull")h+='<span class="ar">▶</span><div class="bx sk">'+ic("skull")+'</div>';h+='</div>';}
+  if(s.t===10){h+='<div class="tw it" '+d()+'><table>';s.tb.forEach((r,j)=>{h+='<tr>'+r.map((c,x)=>{const k2=s.tc===x?' class="lg"':'';const ct=Array.isArray(c)?ic(c[0])+fm(c[1]):fm(c);return j?'<td'+k2+'>'+ct+'</td>':'<th'+k2+'>'+ct+'</th>';}).join('')+'</tr>';});h+='</table></div>';}
   if(s.rc){h+='<div class="rc">';s.rc.forEach(r=>{h+='<div class="ci it" '+d()+'><b>'+fm(r[0])+'</b><span>'+fm(r[1])+'</span></div>';});h+='</div>';}
   if(s.t===6){const ps=(s.tx||"").split("{}");h+='<div class="qz it" '+d()+'>';ps.forEach((x,j)=>{h+=fm(x)+(j<ps.length-1?'<input class="bl" data-k="'+j+'" maxlength="30" autocomplete="off" aria-label="空欄'+(j+1)+'">':'');});h+='</div><div class="ht" id="ht" hidden></div><button class="nv jb it" id="jb" '+d()+'>回答する</button>';}
   if(s.t===7){h+='<div class="qz it" '+d()+'>'+fm(s.q||"")+'</div><textarea class="ta it" id="ta" maxlength="500" rows="5" '+d()+'></textarea><div class="ht" id="ht" hidden></div><button class="nv jb it" id="jb" '+d()+'>回答する</button>';}
@@ -366,14 +383,16 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeP();aStop();$(
 const ok={};
 function pick(k,e){const s=S[i];
  if(k===s.a){ok[i]=1;e.classList.add("good");$("#nx").disabled=i===N-1;cutin(s.ex||"");}
- else{e.classList.add("bad");e.disabled=true;hintcut(s.hint||"もう一度考えてみましょう");}}
-function hintcut(t){$("#qs").textContent="";$("#qb").textContent="ヒント";$("#qe").textContent=t;const n=$("#qn");n.textContent="もう一度";n.onclick=()=>{$("#qo").classList.remove("on");};$("#qo").classList.add("on");}
-function cutin(t,ti){const n=$("#qn");n.textContent="次へ";n.onclick=()=>{$("#qo").classList.remove("on");go(i+1);};const o=$("#qo"),q=$("#qs"),C=["#4fd8ff","#ffe94d","#7dff6b"];q.textContent="";
- for(let j=0;j<22;j++){const r=document.createElement("i");r.className="sr";r.style.cssText="left:"+Math.random()*96+"%;top:"+Math.random()*96+"%;--z:"+(14+Math.random()*30)+"px;color:"+C[j%3]+";animation-delay:-"+Math.random()*1.6+"s";q.appendChild(r);}
- $("#qb").textContent=ti||"正解！";$("#qe").textContent=t;o.classList.add("on");}
+ else{e.classList.add("bad");e.disabled=true;hintcut("ヒント："+(s.hint||"もう一度考えてみましょう"));}}
+function bolts(q){const ns="http://www.w3.org/2000/svg";for(let j=0;j<7;j++){const sv=document.createElementNS(ns,"svg");sv.setAttribute("class","bolt");sv.setAttribute("viewBox","0 0 40 100");sv.style.cssText="left:"+Math.random()*96+"%;top:"+Math.random()*40+"%;animation-delay:-"+Math.random()*1.4+"s;animation-duration:"+(.9+Math.random()*1.2)+"s";let x=20;const pts=[];for(let y=0;y<=100;y+=12){pts.push(x+","+y);x=Math.max(4,Math.min(36,x+(Math.random()*16-8)));}const pl=document.createElementNS(ns,"polyline");pl.setAttribute("points",pts.join(" "));sv.appendChild(pl);q.appendChild(sv);}}
+function hintcut(t){const q=$("#qs");q.textContent="";bolts(q);const b=$("#qb");b.textContent="残念";b.classList.add("pp");$("#qe").innerHTML=fm(t);const n=$("#qn");n.textContent="もう一度";n.onclick=()=>{$("#qo").classList.remove("on");};$("#qo").classList.add("on");}
+function cutin(t,ti){const n=$("#qn");n.textContent="次へ";n.onclick=()=>{$("#qo").classList.remove("on");go(i+1);};const o=$("#qo"),q=$("#qs"),b=$("#qb"),C=["#4fd8ff","#ffe94d","#7dff6b"];q.textContent="";
+ if(ti==="残念"){bolts(q);b.classList.add("pp");}else{b.classList.remove("pp");
+ for(let j=0;j<22;j++){const r=document.createElement("i");r.className="sr";r.style.cssText="left:"+Math.random()*96+"%;top:"+Math.random()*96+"%;--z:"+(14+Math.random()*30)+"px;color:"+C[j%3]+";animation-delay:-"+Math.random()*1.6+"s";q.appendChild(r);}}
+ b.textContent=ti||"正解！";$("#qe").innerHTML=fm(t);o.classList.add("on");}
 $("#qn").onclick=()=>{$("#qo").classList.remove("on");go(i+1);};
 function openP(j){popB(S[i].bt[j]);}
-function popB(b){const p=$("#pp");$("#ph").innerHTML=ic(b.ic)+esc(b.tt||b.l);const d=$("#pbd");d.textContent="";
+function popB(b){const p=$("#pp");$("#ph").innerHTML=ic(b.ic)+'<span class="g">'+esc(b.tt||b.l)+'</span>';const d=$("#pbd");d.textContent="";
  [].concat(b.ex||[]).forEach(x=>{const e=document.createElement("p");e.innerHTML=fm(x);d.appendChild(e);});
  p.classList.remove("out","in");p.classList.add("on");void p.offsetWidth;p.classList.add("in");}
 function closeP(){const p=$("#pp");if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.remove("in");p.classList.add("out");setTimeout(()=>{p.classList.remove("on","out");},340);}
@@ -388,7 +407,7 @@ function judge6(){const s=S[i],ins=[...document.querySelectorAll(".bl")];
  if(ins.some(e=>!e.value.trim())){msg("すべての空欄を入力してください。");return;}
  let c=0;ins.forEach((e,j)=>{if([].concat(s.an[j]).some(a=>nz(a)===nz(e.value)))c++;});
  const r=c/ins.length;ins.forEach(e=>e.disabled=true);
- fin(r,(r<1?"答え："+s.an.map(a=>[].concat(a)[0]).join("、")+"\n":"")+(s.ex||""));}
+ fin(r,(r<1?"答え："+s.an.map(a=>"[["+[].concat(a)[0]+"]]").join("、")+"\n":"")+(s.ex||""));}
 function judge7(){const s=S[i],v=$("#ta").value;
  if(!v.trim()){msg("回答を入力してください。");return;}
  const k=s.kw||[],c=k.filter(w=>[].concat(w).some(a=>nz(v).includes(nz(a)))).length,r=k.length?c/k.length:1;
@@ -401,7 +420,7 @@ function copyTxt(t,b){const done=()=>{b.textContent="コピーしました";setT
 const SP="<svg viewBox='0 0 24 24' fill='none' stroke='#7dff6b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'/></svg>";
 let au=null;
 const strip=t=>String(t).replace(/\[\[|\]\]|\*\*/g,"");
-function narr(s){const a=[s.ti,s.k,s.q,s.tx&&s.tx.replace(/\{\}/g,"空欄")];const m=SIM[s.sm];if(m){a.push(m.t);(m.c||[]).forEach(x=>a.push(x));a.push(m.q);}(s.xs?[]:(s.b||[])).forEach(b=>a.push(Array.isArray(b)?b[1]:b));(s.st||[]).forEach(x=>a.push(x));(s.rc||[]).forEach(r=>a.push(r[0]+"。"+r[1]));(s.tb||[]).slice(1).forEach(r=>a.push(r.join("、")));return a.filter(Boolean).map(strip).join("。");}
+function narr(s){const a=[s.ti,s.k,s.q,s.tx&&s.tx.replace(/\{\}/g,"空欄")];const m=SIM[s.sm];if(m){a.push(m.t);(m.c||[]).forEach(x=>a.push(x));a.push(m.q);}(s.xs?[]:(s.b||[])).forEach(b=>a.push(btx(b)));(s.st||[]).forEach(x=>a.push(btx(x)));(s.rc||[]).forEach(r=>a.push(r[0]+"。"+r[1]));(s.tb||[]).slice(1).forEach(r=>a.push(r.map(btx).join("、")));return a.filter(Boolean).map(strip).join("。");}
 function say(t,cb){const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.onend=u.onerror=cb;window._u=u;speechSynthesis.speak(u);}
 function aStop(){if(!au)return;au=null;try{speechSynthesis.cancel();}catch(e){}$("#as").style.display="none";$("#ne").classList.remove("on");}
 function aStart(c){$("#toc").classList.remove("on");
@@ -416,12 +435,20 @@ function aNext(id){const s=S[i],last=i===N-1||S[i+1].c!==s.c;
  const nc=i<N-1?S[i+1].c:null;
  $("#n1").textContent=nc!==null?"Chapter "+p2(nc):"おわり";$("#n2").textContent=nc!==null?CH[nc]:"お疲れさまでした";$("#ne").classList.add("on");
  say(nc!==null?"次のチャプターは、"+CH[nc]+"です。よろしくお願いします。":"以上で終わります。お疲れさまでした。",()=>{setTimeout(()=>{if(au===id)aStop();},800);});}
+/* 章ごとの色 */
+const ST={y:["#ffe94d","#ff9a2e","#ff4fa3"],l:["#7dff6b","#2bd45a","#4fd8ff"],s:["#4fd8ff","#2d7bff","#a64dff"],b:["#2d7bff","#5a5cff","#8a4dff"]};
+let FC=[[125,255,107],[79,216,255]];
+const hx=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16));
+const mx=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+const p3=(L,t)=>{const q=t*2,j=Math.min(1,Math.floor(q));return mx(hx(L[j]),hx(L[j+1]),q-j);};
+const rgbh=a=>"#"+a.map(v=>v.toString(16).padStart(2,"0")).join("");
+function theme(c){const t=c<=1?0:(c-1)/(CH.length-2),R=document.documentElement.style;for(const k of["y","l","s","b"]){const v=p3(ST[k],t);R.setProperty("--"+k,rgbh(v));if(k==="l")FC[0]=v;if(k==="s")FC[1]=v;}}
 /* 炎 */
 const cv=$("#fx"),cx=cv.getContext("2d");let W,H,ps=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}addEventListener("resize",rs);rs();
 function fr(){cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
  if(ps.length<90)ps.push({x:W*(.05+Math.random()*.9),y:H+10,r:25+Math.random()*45,v:.6+Math.random()*1.5,l:1,h:Math.random()});
- ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/30+p.h*9)*.6;p.l-=.006;p.r*=.996;const c=p.h>.5?"125,255,107":"79,216,255",g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+ ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/30+p.h*9)*.6;p.l-=.006;p.r*=.996;const c=(p.h>.5?FC[0]:FC[1]).join(","),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
   g.addColorStop(0,"rgba("+c+","+.2*p.l+")");g.addColorStop(1,"rgba("+c+",0)");cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
  ps=ps.filter(p=>p.l>0);requestAnimationFrame(fr);}
 fr();show();
