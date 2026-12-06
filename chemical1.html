@@ -112,6 +112,7 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 .bl{width:6em;max-width:40vw;font:inherit;color:#fff;background:rgba(79,216,255,.12);border:0;border-bottom:3px solid var(--y);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 4px;text-align:center}
 .ta{width:100%;font:inherit;color:#fff;background:rgba(255,255,255,.07);border:2px solid var(--s);border-radius:12px;padding:12px;margin-top:10px;resize:vertical}
 .jb{margin-top:16px;min-width:160px}
+.nv.it{animation:up .5s forwards,gm 5s linear infinite;animation-delay:var(--d),0s}
 .sb{margin:12px 0;padding:12px;border:1px solid var(--s);border-radius:12px}
 .sb p{margin:6px 0;white-space:pre-wrap}
 .bx[data-p]{cursor:pointer;border-color:var(--l)}
@@ -310,8 +311,8 @@ function show(){
   if(s.t===3){h+='<div class="fl it" '+d()+'>';s.st.forEach((x,j)=>{if(j&&!s.na)h+='<span class="ar">▶</span>';h+='<div class="bx'+(s.big?' big':'')+'"'+(s.pu&&s.pu[j]?' data-p="'+j+'" tabindex="0" role="button"':'')+'>'+(s.nm?'<span class="n">'+p2(j+1)+'</span>':'')+'<span>'+fm(x)+'</span></div>';});h+='</div>';}
   if(s.t===10){h+='<div class="tw it" '+d()+'><table>';s.tb.forEach((r,j)=>{h+='<tr>'+r.map((c,x)=>{const k2=s.tc===x?' class="lg"':'';return j?'<td'+k2+'>'+fm(c)+'</td>':'<th'+k2+'>'+fm(c)+'</th>';}).join('')+'</tr>';});h+='</table></div>';}
   if(s.rc){h+='<div class="rc">';s.rc.forEach(r=>{h+='<div class="ci it" '+d()+'><b>'+fm(r[0])+'</b><span>'+fm(r[1])+'</span></div>';});h+='</div>';}
-  if(s.t===6){const ps=(s.tx||"").split("{}");h+='<div class="qz it" '+d()+'>';ps.forEach((x,j)=>{h+=fm(x)+(j<ps.length-1?'<input class="bl" data-k="'+j+'" maxlength="30" autocomplete="off" aria-label="空欄'+(j+1)+'">':'');});h+='</div><div class="ht" id="ht" hidden></div><button class="nv jb it" id="jb" '+d()+'>答え合わせ</button>';}
-  if(s.t===7){h+='<div class="qz it" '+d()+'>'+fm(s.q||"")+'</div><textarea class="ta it" id="ta" maxlength="500" rows="5" '+d()+'></textarea><div class="ht" id="ht" hidden></div><button class="nv jb it" id="jb" '+d()+'>答え合わせ</button>';}
+  if(s.t===6){const ps=(s.tx||"").split("{}");h+='<div class="qz it" '+d()+'>';ps.forEach((x,j)=>{h+=fm(x)+(j<ps.length-1?'<input class="bl" data-k="'+j+'" maxlength="30" autocomplete="off" aria-label="空欄'+(j+1)+'">':'');});h+='</div><div class="ht" id="ht" hidden></div><button class="nv jb it" id="jb" '+d()+'>回答する</button>';}
+  if(s.t===7){h+='<div class="qz it" '+d()+'>'+fm(s.q||"")+'</div><textarea class="ta it" id="ta" maxlength="500" rows="5" '+d()+'></textarea><div class="ht" id="ht" hidden></div><button class="nv jb it" id="jb" '+d()+'>回答する</button>';}
   if(s.t===8&&!s.sum){const m=SIM[s.sm]||{};h+='<div class="km it" '+d()+'>'+fm(m.t||"")+'</div>';(m.c||[]).forEach(x=>{h+='<div class="li it" '+d()+'><span class="dt"></span><span>'+fm(x)+'</span></div>';});h+='<div class="qz it" '+d()+'>'+fm(m.q||"")+'</div><textarea class="ta it" id="sa" maxlength="1000" rows="5" '+d()+'></textarea>';}
   if(s.t===8&&s.sum){SIM.forEach((m,j)=>{h+='<div class="sb it" '+d()+'><b>'+esc(m.t||"")+'</b><p>'+esc((m.c||[]).join("\n"))+'</p><p>回答：'+esc(simAns[j]||"（未回答）")+'</p></div>';});h+='<button class="nv jb it" id="cp" '+d()+'>回答内容コピー</button>';}
   if(s.t===5){h+='<div class="qz it" '+d()+'>'+fm(s.q||"")+'</div>';s.ch.forEach((c,j)=>{h+='<button class="op it" data-k="'+j+'" '+d()+'>'+fm(c)+'</button>';});h+='<div class="ht" id="ht" hidden></div>';}
@@ -365,8 +366,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeP();aStop();$(
 const ok={};
 function pick(k,e){const s=S[i];
  if(k===s.a){ok[i]=1;e.classList.add("good");$("#nx").disabled=i===N-1;cutin(s.ex||"");}
- else{e.classList.add("bad");e.disabled=true;const h=$("#ht");h.textContent="ヒント："+(s.hint||"もう一度考えてみましょう");h.hidden=false;}}
-function cutin(t,ti){const o=$("#qo"),q=$("#qs"),C=["#4fd8ff","#ffe94d","#7dff6b"];q.textContent="";
+ else{e.classList.add("bad");e.disabled=true;hintcut(s.hint||"もう一度考えてみましょう");}}
+function hintcut(t){$("#qs").textContent="";$("#qb").textContent="ヒント";$("#qe").textContent=t;const n=$("#qn");n.textContent="もう一度";n.onclick=()=>{$("#qo").classList.remove("on");};$("#qo").classList.add("on");}
+function cutin(t,ti){const n=$("#qn");n.textContent="次へ";n.onclick=()=>{$("#qo").classList.remove("on");go(i+1);};const o=$("#qo"),q=$("#qs"),C=["#4fd8ff","#ffe94d","#7dff6b"];q.textContent="";
  for(let j=0;j<22;j++){const r=document.createElement("i");r.className="sr";r.style.cssText="left:"+Math.random()*96+"%;top:"+Math.random()*96+"%;--z:"+(14+Math.random()*30)+"px;color:"+C[j%3]+";animation-delay:-"+Math.random()*1.6+"s";q.appendChild(r);}
  $("#qb").textContent=ti||"正解！";$("#qe").textContent=t;o.classList.add("on");}
 $("#qn").onclick=()=>{$("#qo").classList.remove("on");go(i+1);};
