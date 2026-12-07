@@ -144,6 +144,7 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 .bx.sk{flex:none;min-width:96px;place-items:center;align-content:center;border-color:#ff4f7a;background:rgba(255,79,122,.12);box-shadow:0 0 18px rgba(255,79,122,.5)}
 .bx.sk svg{width:2.6em;height:2.6em;stroke:#ff4f7a;margin:0}
 .li.dk{background:#0c0e12;padding:10px 12px;border-radius:4px}
+.li.dp{background:#1b0c3a}
 #qb.pp{background:none;color:#c77dff;-webkit-text-fill-color:#c77dff;animation:none;text-shadow:0 0 12px #b030ff,0 0 32px #b030ff}
 .bolt{position:absolute;height:60%;width:auto;overflow:visible;opacity:0;animation:bo 1.4s infinite}
 .bolt polyline{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -278,7 +279,7 @@ const S=[
 {c:8,t:1,ic:"eye",ti:"物質の確認",k:"ラベルと容器を、[[写真]]に撮ります。",b:["名称・成分・SDS（安全データシート）を確認します","酸・アルカリ・特殊枠のどれかを判断します"]},
 {c:8,t:1,ic:"drop",ti:"脱衣",k:"汚れた服は、[[すぐ]]に脱がせます。",b:["衣服・装飾品を取り除きます","脱がせた服からガスが出て、救助者が吸うことがあります","すぐに[[袋に密閉]]します"]},
 {c:8,t:1,ic:"bolt",ti:"乾的除染",im:["dry_decon"],k:"粉や固形物は、水をかける[[前]]に払い落とします。",b:["乾いた粉や粒子は、ブラシなどで落とします","[[生石灰・セメント・金属Na・K]]で、特に重要です"]},
-{c:8,t:3,ic:"flow",ti:"水で洗う：時間の目安",k:"[[10分以内]]に始めて、[[15分以上]]洗います。",b:["皮膚のpHが戻るまで、30分以上かかることもあります"],na:1,st:["受傷から[[10分以内]]：洗浄を開始","[[15分以上]]：十分な洗浄の目安","[[30分〜2時間]]：濃度や範囲によっては必要"]},
+{c:8,t:3,ic:"flow",ti:"水で洗う：時間の目安",k:"[[10分以内]]に始めて、[[15分以上]]洗います。",b:[{x:"皮膚のpHを[[正常化]]し、[[化学反応を鈍化]]させることも、洗う目的の一つです",dk:"p"},"皮膚のpHが戻るまで、30分以上かかることもあります"],na:1,st:["受傷から[[10分以内]]：洗浄を開始","[[15分以上]]：十分な洗浄の目安","[[30分〜2時間]]：濃度や範囲によっては必要"]},
 {c:8,t:1,ic:"eye",ti:"目の洗浄",im:["eye_wash"],k:"目に入ったら、[[何よりも先]]に洗います。",b:["少なくとも[[30分]]、洗います","洗浄後のpHが[[7.0〜7.2]]になることが目安です","生理食塩水・乳酸リンゲル液のほか、清潔な水でもすぐ始めます"]},
 {c:8,t:1,ic:"drop",ti:"低圧でやさしく洗います",k:"水量は[[多く]]、勢いは[[弱く]]します。",b:["高圧で洗うと、薬品が皮膚の深くに入り込みます","飛沫で、患者と隊員が危険になります"]},
 {c:8,t:10,ic:"table",ti:"生食しかない場合",k:"水が使えるなら、[[水を優先]]します。",tb:[["状況","対応"],["水道ホースが使える","[[水を使用]]。水を調達できるならやる"],["目","生食で、[[すぐ]]洗います"],["局所（小範囲）","生食で洗い始め、搬送中も続けます"],["量が足りない","水を足します"]]},
@@ -300,7 +301,7 @@ const S=[
 {c:10,t:3,ic:"flow",ti:"この章で学ぶこと",k:"評価して、[[搬送先]]と病院へ確実に伝えます。",b:["※地域の基準を確認"],st:[["lung","気道"],["ruler","面積"],["hosp","搬送先の選定"],["phone","病院連絡"],["clip","MISTで引き継ぎ"]]},
 {c:10,t:1,ic:"lung",ti:"気道の評価",k:"気道は、[[繰り返し]]評価します。",b:["嗄声・喘鳴・すすの付着を確認します","急な浮腫に備えて、[[酸素]]を投与します"]},
 {c:10,t:1,ic:"drop",ti:"面積の見方",k:"手のひらと指で、約[[1%]]です。",b:["患者さんの手のひらと指で、約0.8〜1%です","目・誤飲・全身症状も、あわせて確認します"]},
-{c:10,t:1,ic:"bolt",ti:"搬送先の考え方",k:"化学熱傷は、[[専門施設]]への紹介基準に含まれます。",b:["米国熱傷学会の紹介基準に、化学熱傷が含まれます","実際の搬送先は、[[地域のプロトコル]]に従います"]},
+{c:10,t:1,ic:"bolt",ti:"搬送先の考え方",k:"化学熱傷は、[[専門施設]]への紹介基準に含まれます。",b:[{x:"熱傷緊急度・重症度判定では、[[化学熱傷]]はその時点で[[赤]]",dk:1},"米国熱傷学会の紹介基準に、化学熱傷が含まれます","実際の搬送先は、[[地域のプロトコル]]に従います"]},
 {c:10,t:1,ic:"book",ti:"病院連絡",k:"受け入れ前に、[[除染の準備]]を依頼します。",b:["[[物質名・洗浄の状況（時間・量）・症状]]を伝えます","受け入れ時の除染の準備を依頼します","容器・ラベルは、写真を撮り、病院へ持参します"]},
 {c:10,t:3,ic:"flow",ti:"MISTで引き継ぎます",k:"[[4つの順番]]で、簡潔に伝えます。",na:1,st:["[[M 受傷機転]]：物質・分類（酸／アルカリ／特殊）、接触時間","[[I 受傷部位]]：面積・深さ・目","[[S 症状・徴候]]：気道・痛み・全身症状","[[T 処置]]：洗浄の時間・量、実施した処置"]},
 {c:10,t:10,ic:"table",ti:"中毒110番",k:"物質がわからないときは、[[相談]]します。",tb:[["区分","大阪","つくば"],["[[一般向け]]（24時間・365日、無料）","072-727-2499","029-852-9999"],["[[医療機関専用]]（有料）","072-726-9923","029-851-9999"]]},
@@ -337,7 +338,7 @@ function show(){
  else{
   h='<div class="card"><span class="bd it" '+d()+'>Chapter '+p2(s.c)+'</span><div class="th it" '+d()+'>'+ic(s.ic)+'<h2>'+esc(s.ti)+'</h2></div>';
   if(s.k)h+='<div class="km it" '+d()+'>'+fm(s.k)+'</div>';
-  (s.b||[]).forEach((b,j)=>{const a=Array.isArray(b);h+='<div class="li it'+(s.lb?' lb':'')+(s.xs?' xs':'')+(b&&b.dk?' dk':'')+'" '+d()+'>'+(a?ic(b[0]):(s.num?'<span class="n">'+(j+1)+'</span>':'<span class="dt"></span>'))+'<span>'+fm(btx(b))+'</span></div>';});
+  (s.b||[]).forEach((b,j)=>{const a=Array.isArray(b);h+='<div class="li it'+(s.lb?' lb':'')+(s.xs?' xs':'')+(b&&b.dk?' dk'+(b.dk==="p"?' dp':''):'')+'" '+d()+'>'+(a?ic(b[0]):(s.num?'<span class="n">'+(j+1)+'</span>':'<span class="dt"></span>'))+'<span>'+fm(btx(b))+'</span></div>';});
   if(s.t===3){h+='<div class="fl it" '+d()+'>';s.st.forEach((x,j)=>{if(j&&!s.na)h+='<span class="ar">▶</span>';h+='<div class="bx'+(s.big?' big':'')+'"'+(s.pu&&s.pu[j]?' data-p="'+j+'" tabindex="0" role="button"':'')+'>'+(s.nm?'<span class="n">'+p2(j+1)+'</span>':'')+(Array.isArray(x)?ic(x[0]):'')+'<span>'+fm(btx(x))+'</span>'+(s.end==="skull"&&j===s.st.length-1?'<span class="skw">'+ic("skull")+'</span>':'')+'</div>';});h+='</div>';}
   if(s.t===10){h+='<div class="tw it" '+d()+'><table>';s.tb.forEach((r,j)=>{h+='<tr>'+r.map((c,x)=>{const k2=s.tc===x?' class="lg"':'';const ct=Array.isArray(c)?ic(c[0])+fm(c[1]):fm(c);return j?'<td'+k2+'>'+ct+'</td>':'<th'+k2+'>'+ct+'</th>';}).join('')+'</tr>';});h+='</table></div>';}
   if(s.rc){h+='<div class="rc">';s.rc.forEach(r=>{h+='<div class="ci it" '+d()+'><b>'+fm(r[0])+'</b><span>'+fm(r[1])+'</span></div>';});h+='</div>';}
