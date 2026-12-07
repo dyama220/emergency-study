@@ -81,7 +81,7 @@ footer{display:flex;align-items:center;gap:10px;padding:6px 12px calc(10px + env
 #cl{position:absolute;inset:0;overflow:hidden}
 #co>div:last-child{position:relative;z-index:1;text-align:center}
 #co b{display:block;font-size:clamp(54px,16vw,150px);line-height:1.15;color:#9dff3a;text-shadow:0 0 18px #7dff2a}
-#co span{display:block;font-size:clamp(32px,9vw,86px);font-weight:800;line-height:1.3;padding:0 4vw;color:#9dff3a}
+#co span{display:block;font-size:clamp(22px,6vw,56px);font-weight:400;line-height:1.3;padding:0 4vw;color:#9dff3a}
 .rl{position:absolute;left:0;width:30vw;height:2px;animation:rl .3s linear infinite;opacity:.85}
 @keyframes rl{from{transform:translateX(-35vw)}to{transform:translateX(105vw)}}
 .dt{flex:none;width:.5em;height:.5em;margin-top:.65em;border-radius:50%;background:linear-gradient(135deg,var(--y),var(--l));box-shadow:0 0 8px var(--l)}
@@ -160,6 +160,13 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 #cp{background-image:linear-gradient(90deg,#ff4d6d,#ffb84d,#fff04d,#4dff7a,#4dc3ff,#a64dff,#ff4d6d);background-size:300% 100%}
 #pp{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--s) 26%,#000) 0,rgba(0,0,0,.94) 62%)}
 #pc2{box-shadow:0 0 50px color-mix(in srgb,var(--s) 60%,transparent)}
+#fx{transition:opacity .8s}
+.card.nc{background:none;border:0;backdrop-filter:none;animation:up .5s forwards}
+.cv h1{color:#7fe9ff;font-size:clamp(54px,16vw,150px);line-height:1.15}
+.cv h1.it{animation:up .5s forwards,gl 3.2s ease-in-out infinite alternate;animation-delay:var(--d),0s}
+.cv .km.it{animation:up .5s forwards,gl2 3.2s ease-in-out infinite alternate;animation-delay:var(--d),0s;color:#7fe9ff;font-size:clamp(16px,4.6vw,30px);font-weight:400;margin-top:14px}
+@keyframes gl{from{text-shadow:0 0 6px rgba(63,208,255,.5),0 0 16px rgba(63,208,255,.3)}to{text-shadow:0 0 12px rgba(127,233,255,.9),0 0 34px rgba(63,208,255,.7)}}
+@keyframes gl2{from{text-shadow:0 0 4px rgba(63,208,255,.4)}to{text-shadow:0 0 10px rgba(127,233,255,.8)}}
 @media (max-width:600px){.bts{flex-direction:column;align-items:stretch}.bt{max-width:none}.rc{flex-direction:column}.ci{flex:none;max-width:none;width:min(66vw,240px);padding:18px}.fl{flex-direction:column;overflow:visible}.bx{min-width:0}.ar{transform:rotate(90deg)}.nv{min-width:80px}}
 @media (max-height:500px) and (orientation:landscape){:root{--fs:15px}.cv{padding:4vh 10px}}
 @media (min-width:900px){:root{--fs:23px}}
@@ -188,7 +195,7 @@ const SIM=[
 {t:"フェーズ4：搬送・引き継ぎ",c:["洗浄を15分以上行いました。顔と手の面積は、約2%です。","目の痛みが残り、声がかすれています。"],q:"病院へ、MISTで何を伝えますか。"}
 ];
 const S=[
-{c:0,t:4,ic:"flask",ti:"化学熱傷　現場対応の基本",im:["cover"],k:"救急隊員のための研修"},
+{c:0,t:4,ic:"flask",ti:"化学熱傷",im:["cover"],k:"〜身を守り、人を救うために〜"},
 {c:0,t:1,ic:"book",ti:"学習目標",k:"この研修では、[[3つ]]のことを身につけます。",b:["[[分類]]（酸・アルカリ・特殊枠）で考えます","[[事故事例]]から、起こり方を学びます","現場で、[[迷わず動ける]]ようにします"]},
 {c:0,t:3,ic:"flow",ti:"全体の流れ",k:"知識から現場対応へ、[[順番]]に学びます。",st:["Chapter 1 化学熱傷とは","Chapter 2 分類","Chapter 3〜5 物質・特殊枠・誤飲","Chapter 6 事故事例","Chapter 7〜10 救急活動","Chapter 11〜12 ラベル・まとめ"]},
 {c:1,t:1,ic:"book",ti:"この章で学ぶこと",k:"まず、化学熱傷の[[全体像]]をつかみます。",b:["[[定義]]","[[やけどとの違い]]","[[傷つく場所と重症度]]"]},
@@ -324,9 +331,9 @@ const imh=(L,dl)=>{const F=L.filter(m=>IMGS[m]);return F.length?'<div class="im 
 const btx=b=>Array.isArray(b)?b[1]:(b&&typeof b==="object"?b.x:b);
 const N=S.length;let i=0,busy=false;
 function show(){
- const s=S[i];theme(s.c);let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
+ const s=S[i];theme(s.c);document.body.classList.toggle("ttl",s.t===4);let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
  let h='';
- if(s.t===4){h='<div class="card cv"><div class="it" '+d()+'>'+ic(s.ic)+'</div><h1 class="g it" '+d()+'>'+esc(s.ti)+'</h1><div class="km it" '+d()+'>'+fm(s.k||"")+'</div>'+(s.im?imh(s.im,d()):"")+'</div>';}
+ if(s.t===4){h='<div class="card cv nc"><h1 class="it" '+d()+'>'+esc(s.ti)+'</h1><div class="km it" '+d()+'>'+fm(s.k||"")+'</div>'+(s.im?imh(s.im,d()):"")+'</div>';}
  else{
   h='<div class="card"><span class="bd it" '+d()+'>Chapter '+p2(s.c)+'</span><div class="th it" '+d()+'>'+ic(s.ic)+'<h2>'+esc(s.ti)+'</h2></div>';
   if(s.k)h+='<div class="km it" '+d()+'>'+fm(s.k)+'</div>';
@@ -440,10 +447,10 @@ function theme(c){const t=c<=1?0:(c-1)/(CH.length-2),R=document.documentElement.
 /* 炎 */
 const cv=$("#fx"),cx=cv.getContext("2d");let W,H,ps=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}addEventListener("resize",rs);rs();
-function fr(){cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
- if(ps.length<90)ps.push({x:W*(.05+Math.random()*.9),y:H+10,r:25+Math.random()*45,v:.6+Math.random()*1.5,l:1,h:Math.random()});
- ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/30+p.h*9)*.6;p.l-=.006;p.r*=.996;const c=(p.h>.5?FC[0]:FC[1]).join(","),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
-  g.addColorStop(0,"rgba("+c+","+.2*p.l+")");g.addColorStop(1,"rgba("+c+",0)");cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
+function fr(){const T=document.body.classList.contains("ttl"),K=T?2.6:1;cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
+ for(let n=0;n<(T?2:1);n++)if(ps.length<90*K)ps.push({x:W*(.03+Math.random()*.94),y:H+10,r:(25+Math.random()*45)*(T?1.3:1),v:(.6+Math.random()*1.5)*(T?1.5:1),l:1,h:Math.random()});
+ ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/30+p.h*9)*.6;p.l-=T?.0045:.006;p.r*=.996;const c=(p.h>.5?FC[0]:FC[1]).join(","),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+  g.addColorStop(0,"rgba("+c+","+.2*p.l*(T?1.05:1)+")");g.addColorStop(1,"rgba("+c+",0)");cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
  ps=ps.filter(p=>p.l>0);requestAnimationFrame(fr);}
 fr();show();
 </script></body></html>
