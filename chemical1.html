@@ -168,7 +168,20 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 .cv .km.it{animation:up 2.4s ease-out forwards,gl2 3.2s ease-in-out infinite alternate;animation-delay:1.6s,0s;color:#7fe9ff;font-size:clamp(16px,4.6vw,30px);font-weight:400;margin-top:14px}
 @keyframes gl{from{text-shadow:0 0 6px rgba(63,208,255,.5),0 0 16px rgba(63,208,255,.3)}to{text-shadow:0 0 12px rgba(127,233,255,.9),0 0 34px rgba(63,208,255,.7)}}
 @keyframes gl2{from{text-shadow:0 0 4px rgba(63,208,255,.4)}to{text-shadow:0 0 10px rgba(127,233,255,.8)}}
-@media (max-width:600px){.bts{flex-direction:column;align-items:stretch}.bt{max-width:none}.rc{flex-direction:column}.ci{flex:none;max-width:none;width:min(66vw,240px);padding:18px}.fl{flex-direction:column;overflow:visible}.bx{min-width:0}.ar{transform:rotate(90deg)}.nv{min-width:80px}}
+#ct{display:none;place-items:center;text-align:center;background:rgba(2,4,12,.6);z-index:48}
+#ct.on{display:grid}
+#ct h2{font-size:clamp(30px,8vw,64px);color:#7fe9ff;font-weight:700;margin:0 0 10px;line-height:1.25;text-shadow:0 0 12px rgba(63,208,255,.8)}
+#ct p{color:#7fe9ff;font-size:clamp(15px,4vw,24px);margin:0 0 28px;padding:0 4vw}
+.cb{display:flex;flex-direction:row;gap:16px;justify-content:center;align-items:stretch}
+.cbtn{min-width:min(78vw,300px);padding:14px 18px;border-radius:4px;font-size:1.2em;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3}
+.cbtn small{font-size:.65em;font-weight:400;opacity:.95}
+.cbtn svg{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:8px}
+#cgo{border:0;color:#fff;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,var(--y),var(--s),var(--l),var(--y));background-size:300% 100%;animation:gm 5s linear infinite}
+#cre{background:none;border:1.5px solid #7fe9ff;color:#7fe9ff}
+.cbtn.lit{animation:lit .35s}
+#cgo.lit{animation:lit .35s,gm 5s linear infinite}
+@keyframes lit{0%{box-shadow:0 0 0 rgba(127,233,255,0)}50%{box-shadow:0 0 30px 8px rgba(127,233,255,.85);filter:brightness(1.4)}100%{box-shadow:0 0 0 rgba(127,233,255,0)}}
+@media (max-width:600px){.cb{flex-direction:column;align-items:center}.bts{flex-direction:column;align-items:stretch}.bt{max-width:none}.rc{flex-direction:column}.ci{flex:none;max-width:none;width:min(66vw,240px);padding:18px}.fl{flex-direction:column;overflow:visible}.bx{min-width:0}.ar{transform:rotate(90deg)}.nv{min-width:80px}}
 @media (max-height:500px) and (orientation:landscape){:root{--fs:15px}.cv{padding:4vh 10px}}
 @media (min-width:900px){:root{--fs:23px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
@@ -182,6 +195,7 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 <div class="ov" id="toc"></div>
 <div class="ov" id="md"><div id="mb"></div></div>
 <div class="ov" id="qo"><div id="qs"></div><div id="qt"><b class="g" id="qb"></b><p id="qe"></p><button class="nv" id="qn">次へ</button></div></div>
+<div class="ov" id="ct"><div><h2>続きから始めますか？</h2><p id="ctp"></p><div class="cb"><button class="cbtn" id="cgo"><span class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 5l12 7-12 7z"/></svg>続きから</span><small id="cgs"></small></button><button class="cbtn" id="cre"><span class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="#7fe9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>はじめから</span></button></div></div></div>
 <div class="ov" id="pp"><div id="pr"></div><div id="pc2"><button id="px" aria-label="閉じる">×</button><div id="ph"></div><div id="pbd"></div></div></div>
 
 <script>
@@ -330,9 +344,9 @@ const P={mouth:"M3 12c2-3 5-4 9-2 4-2 7-1 9 2-2 4-5 6-9 6s-7-2-9-6zM3 12h18",lun
 const ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(P[n]||P.book)+'"/></svg>';
 const imh=(L,dl)=>{const F=L.filter(m=>IMGS[m]);return F.length?'<div class="im it" '+dl+'>'+F.map(m=>'<img data-m="'+esc(m)+'" src="'+esc(IMGS[m])+'" alt="">').join('')+'</div>':'';};
 const btx=b=>Array.isArray(b)?b[1]:(b&&typeof b==="object"?b.x:b);
-const N=S.length;let i=0,busy=false;
+const N=S.length,KEY="kagakunetsusho-pos-v1";let saveOn=false;let i=0,busy=false;
 function show(){
- const s=S[i];theme(s.c);document.body.classList.toggle("ttl",s.t===4);let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
+ const s=S[i];theme(s.c);document.body.classList.toggle("ttl",s.t===4);if(saveOn){try{localStorage.setItem(KEY,String(i));}catch(e){}}let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
  let h='';
  if(s.t===4){h='<div class="card cv nc"><h1 class="it" '+d()+'>'+esc(s.ti)+'</h1><div class="km it" '+d()+'>'+fm(s.k||"")+'</div>'+(s.im?imh(s.im,d()):"")+'</div>';}
  else{
@@ -391,7 +405,7 @@ function toc(){const t=$("#toc");t.textContent="";
  t.classList.add("on");}
 $("#tg").onclick=toc;$("#pv").onclick=()=>go(i-1);$("#nx").onclick=()=>go(i+1);
 $("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeP();$("#toc").classList.remove("on");}else if(e.key==="ArrowRight")go(i+1);else if(e.key==="ArrowLeft")go(i-1);});
+addEventListener("keydown",e=>{if($("#ct").classList.contains("on"))return;if(e.key==="Escape"){closeM();closeP();$("#toc").classList.remove("on");}else if(e.key==="ArrowRight")go(i+1);else if(e.key==="ArrowLeft")go(i-1);});
 /* 3択・ボタン式 */
 const ok={};
 function pick(k,e){const s=S[i];
@@ -453,5 +467,15 @@ function fr(){const T=document.body.classList.contains("ttl"),K=T?2.6:1;cx.globa
  ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/30+p.h*9)*.6;p.l-=T?.0045:.006;p.r*=.996;const c=(p.h>.5?FC[0]:FC[1]).join(","),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
   g.addColorStop(0,"rgba("+c+","+.2*p.l*(T?1.05:1)+")");g.addColorStop(1,"rgba("+c+",0)");cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
  ps=ps.filter(p=>p.l>0);requestAnimationFrame(fr);}
-fr();show();
+fr();
+function readPos(){try{const v=localStorage.getItem(KEY);if(v!==null&&/^\d{1,4}$/.test(v)){const n=parseInt(v,10);if(n>0&&n<N)return n;}}catch(e){}return 0;}
+(function(){const sv=readPos();
+ if(!sv){saveOn=true;show();return;}
+ show();const c=S[sv].c;
+ $("#ctp").textContent="前回は "+(sv+1)+" / "+N+"（"+(c?"Chapter "+p2(c)+"　"+CH[c]:CH[0])+"）まで見ました";
+ $("#cgs").textContent=(sv+1)+" / "+N;$("#ct").classList.add("on");
+ const lit=(b,f)=>{b.classList.remove("lit");void b.offsetWidth;b.classList.add("lit");setTimeout(f,320);};
+ $("#cgo").onclick=function(){lit(this,()=>{$("#ct").classList.remove("on");saveOn=true;go(sv);});};
+ $("#cre").onclick=function(){lit(this,()=>{try{localStorage.removeItem(KEY);}catch(e){}$("#ct").classList.remove("on");saveOn=true;show();});};
+})();
 </script></body></html>
