@@ -173,14 +173,27 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 #ct h2{font-size:clamp(30px,8vw,64px);color:#7fe9ff;font-weight:700;margin:0 0 10px;line-height:1.25;text-shadow:0 0 12px rgba(63,208,255,.8)}
 #ct p{color:#7fe9ff;font-size:clamp(15px,4vw,24px);margin:0 0 28px;padding:0 4vw}
 .cb{display:flex;flex-direction:row;gap:16px;justify-content:center;align-items:stretch}
-.cbtn{min-width:min(78vw,300px);padding:14px 18px;border-radius:4px;font-size:1.2em;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3}
+.cbtn{min-width:min(78vw,300px);padding:14px 30px;border-radius:999px;font-size:1.2em;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3}
 .cbtn small{font-size:.65em;font-weight:400;opacity:.95}
 .cbtn svg{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:8px}
-#cgo{border:0;color:#fff;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,var(--y),var(--s),var(--l),var(--y));background-size:300% 100%;animation:gm 5s linear infinite}
+#cgo{border:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);background:#1fa8ff;box-shadow:0 0 18px 2px rgba(63,208,255,.8)}
 #cre{background:none;border:1.5px solid #7fe9ff;color:#7fe9ff}
 .cbtn.lit{animation:lit .35s}
-#cgo.lit{animation:lit .35s,gm 5s linear infinite}
+#cgo.lit{animation:lit .35s}
 @keyframes lit{0%{box-shadow:0 0 0 rgba(127,233,255,0)}50%{box-shadow:0 0 30px 8px rgba(127,233,255,.85);filter:brightness(1.4)}100%{box-shadow:0 0 0 rgba(127,233,255,0)}}
+#sc{position:fixed;inset:0;display:none;z-index:47;overflow:hidden;cursor:pointer;background:rgba(2,4,12,.5)}
+#sc.on{display:block;animation:scbg 1.8s ease-in-out forwards}
+@keyframes scbg{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+#scr{position:absolute;left:50%;top:50%;width:130vw;height:56vh;border-radius:4px;background:linear-gradient(100deg,var(--y),var(--l),var(--s),var(--b));box-shadow:0 0 40px rgba(0,0,0,.5);opacity:0;transform:translate(-160%,-50%) rotate(-8deg)}
+#sc.on #scr{animation:scr .3s cubic-bezier(.15,.85,.25,1) forwards}
+@keyframes scr{from{transform:translate(-160%,-50%) rotate(-8deg);opacity:0}to{transform:translate(-50%,-50%) rotate(-8deg);opacity:.92}}
+#sct{position:absolute;left:50%;top:50%;white-space:nowrap;font-size:clamp(30px,8.5vw,96px);font-weight:800;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6);opacity:0;transform:translate(calc(-50% - 100vw),-50%) rotate(-8deg)}
+#sc.on #sct{animation:sct .3s .15s cubic-bezier(.15,.85,.25,1) forwards}
+@keyframes sct{from{transform:translate(calc(-50% - 100vw),-50%) rotate(-8deg);opacity:0}to{transform:translate(-50%,-50%) rotate(-8deg);opacity:1}}
+#scg{position:absolute;inset:0;opacity:0;background:rgba(63,208,255,.22);box-shadow:inset 0 0 140px 40px rgba(63,208,255,.6)}
+#sc.on #scg{animation:scg 1.8s ease-in-out forwards}
+@keyframes scg{0%,48%{opacity:0}68%{opacity:1}100%{opacity:0}}
+#mn.fast .it{animation-delay:0s!important}
 @media (max-width:600px){.cb{flex-direction:column;align-items:center}.bts{flex-direction:column;align-items:stretch}.bt{max-width:none}.rc{flex-direction:column}.ci{flex:none;max-width:none;width:min(66vw,240px);padding:18px}.fl{flex-direction:column;overflow:visible}.bx{min-width:0}.ar{transform:rotate(90deg)}.nv{min-width:80px}}
 @media (max-height:500px) and (orientation:landscape){:root{--fs:15px}.cv{padding:4vh 10px}}
 @media (min-width:900px){:root{--fs:23px}}
@@ -195,6 +208,7 @@ td svg{width:1.2em;height:1.2em;stroke:var(--y);fill:none;stroke-width:2;stroke-
 <div class="ov" id="toc"></div>
 <div class="ov" id="md"><div id="mb"></div></div>
 <div class="ov" id="qo"><div id="qs"></div><div id="qt"><b class="g" id="qb"></b><p id="qe"></p><button class="nv" id="qn">次へ</button></div></div>
+<div id="sc"><div id="scr"></div><div id="sct"></div><div id="scg"></div></div>
 <div class="ov" id="ct"><div><h2>続きから始めますか？</h2><p id="ctp"></p><div class="cb"><button class="cbtn" id="cgo"><span class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 5l12 7-12 7z"/></svg>続きから</span><small id="cgs"></small></button><button class="cbtn" id="cre"><span class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="#7fe9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>はじめから</span></button></div></div></div>
 <div class="ov" id="pp"><div id="pr"></div><div id="pc2"><button id="px" aria-label="閉じる">×</button><div id="ph"></div><div id="pbd"></div></div></div>
 
@@ -221,13 +235,13 @@ const S=[
 {c:1,t:1,ic:"drop",ti:"最優先は、薬品を取り除くこと",k:"早く取り除くほど、傷は[[浅く]]済みます。",num:1,lb:1,b:["[[服を脱がせ]]ます","[[粉は先に払い落と]]します","[[大量の水で洗い]]ます"]},
 {c:1,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"化学熱傷の対応の目的は、どれですか？",ch:["冷やす","薬品を取り除く","傷を乾かす"],a:1,hint:"熱によるやけどとの違いを思い出しましょう。薬品が残る限り進みます。",ex:"化学熱傷は、薬品が残る限り進みます。対応の目的は、薬品を取り除くことです。"},
 {c:2,t:1,ic:"book",ti:"この章で学ぶこと",k:"原因物質を[[3つの枠]]で考えます。",rc:[["[[酸]]","塩酸・硫酸・硝酸など"],["[[アルカリ]]","水酸化ナトリウム・セメントなど"],["[[特殊枠]]","酸・アルカリと重なることもあります"]]},
-{c:2,t:1,ic:"flask",ti:"酸の仕組み",k:"酸は、組織を[[固めて]]傷つけます。",b:[{x:"「[[凝固壊死]]」を起こします",dk:1},"固まった層が防壁になり、比較的[[浅く]]とどまりやすいです"]},
+{c:2,t:1,ic:"flask",ti:"酸の仕組み",ct:"酸について",k:"酸は、組織を[[固めて]]傷つけます。",b:[{x:"「[[凝固壊死]]」を起こします",dk:1},"固まった層が防壁になり、比較的[[浅く]]とどまりやすいです"]},
 {c:2,t:1,ic:"bolt",ti:"酸の注意",k:"高濃度の酸は、[[深く]]傷つけます。",b:["[[高濃度の強酸]]は、深くなります","[[フッ化水素酸]]は、特に注意が必要です"]},
-{c:2,t:1,ic:"flask",ti:"アルカリの仕組み",k:"アルカリは、組織を[[溶かして]]傷つけます。",b:[{x:"「[[液化壊死]]」を起こします",dk:1},"[[かさぶた（痂皮）ができず]]、薬品が奥へ進みます"]},
+{c:2,t:1,ic:"flask",ti:"アルカリの仕組み",ct:"アルカリについて",k:"アルカリは、組織を[[溶かして]]傷つけます。",b:[{x:"「[[液化壊死]]」を起こします",dk:1},"[[かさぶた（痂皮）ができず]]、薬品が奥へ進みます"]},
 {c:2,t:3,ic:"flow",ti:"アルカリ　\"けん化\"の影響",end:"skull",im:["saponification"],k:"脂肪が石けんになり、薬品が[[入りやすく]]なります。",nm:1,st:["アルカリが皮膚に触れる","脂肪が石けん化（けん化）","皮膚のバリアが弱まる","さらに深くしみ込む"]},
 {c:2,t:1,ic:"eye",ti:"見た目に頼れません",k:"初めは軽く見えても、[[深い]]ことがあります。",b:["時間とともに、[[傷が進みます]]","見た目だけで、[[軽症と判断しません]]"]},
 {c:2,t:1,ic:"bolt",ti:"石灰・セメントは、例外があります",k:"石灰は深さが限られますが、[[重症]]もあります。",b:["[[石灰]]は、カルシウム石けんが沈殿して、深部への進行が止まりやすいです","[[セメント]]でも、難治性の潰瘍や全層熱傷の症例があります"]},
-{c:2,t:1,ic:"flask",ti:"特殊枠は、5つのタイプです",k:"特殊枠には、[[取り扱いの注意点]]があります。",b:["[[水と反応する]]（生石灰、金属ナトリウム・カリウム）","[[粉を払ってから水洗する]]（セメント）","[[全身に毒性がある]]（フッ化水素酸、フェノール）","[[油を溶かす]]（ガソリン、灯油）","[[酸化剤]]（漂白剤、過酸化水素、臭素）"]},
+{c:2,t:1,ic:"flask",ti:"特殊枠は、5つのタイプです",ct:"特殊枠について",k:"特殊枠には、[[取り扱いの注意点]]があります。",b:["[[水と反応する]]（生石灰、金属ナトリウム・カリウム）","[[粉を払ってから水洗する]]（セメント）","[[全身に毒性がある]]（フッ化水素酸、フェノール）","[[油を溶かす]]（ガソリン、灯油）","[[酸化剤]]（漂白剤、過酸化水素、臭素）"]},
 {c:2,t:3,ic:"flow",ti:"特殊枠は、酸・アルカリと重なります",k:"本来の型を、[[あわせて]]覚えます。",na:1,st:["[[生石灰]]：特殊＋アルカリ（水と反応して発熱）","[[セメント]]：アルカリ＋特殊（吸水性が強い）","[[金属Na・K]]：特殊＋アルカリ（発熱・発火）","[[フッ化水素酸]]：特殊＋酸（全身毒性）"]},
 {c:2,t:10,ic:"table",ti:"酸とアルカリの比較",k:"酸は[[固め]]、アルカリは[[溶かし]]ます。",tb:[["","酸","アルカリ"],["壊死のしかた","凝固壊死（固める）","液化壊死（溶かす）"],["かさぶた","できる","できない"],["深さ","比較的浅くとどまりやすい","深くなりやすい"],["例外","高濃度の強酸、フッ化水素酸","石灰（深さが限られる）"]]},
 {c:2,t:1,ic:"book",ti:"この章のまとめ",k:"どの枠でも、早く取り除くことが[[最優先]]です。",b:["[[酸・アルカリ・特殊枠]]で考えます","薬品が[[残る限り]]、傷は進みます"]},
@@ -253,11 +267,11 @@ const S=[
 {c:4,t:10,ic:"table",ti:"この章のまとめ",k:"特殊枠は、[[タイプごと]]に対応が変わります。",tb:[["タイプ","対応のポイント"],["水と反応","先に[[払い落とす・取り除く]]"],["セメント","[[払い落としてから]]水洗"],["全身毒性","[[濃度・面積]]を病院へ伝える"],["油を溶かす","[[脱衣と洗浄]]"],["酸化剤","[[液・ガスの両方]]に注意"]]},
 {c:4,t:9,ic:"book",ti:"タイプ別の対応",k:"ボタンを押して、対応を確認します。",bt:[{ic:"flask",l:"水と反応する",tt:"水と反応する（生石灰・金属Na・K）",ex:["[[生石灰]]は、[[十分に払い落としてから]]洗います。","[[金属Na・K]]は、先に[[静かに取り除き]]、そのあと大量の流水で洗います。[[いきなり水をかけません]]。"]},{ic:"bolt",l:"全身に毒性",tt:"全身に毒性（フッ化水素酸・フェノール）",ex:["[[フッ化水素酸]]は、[[濃度と面積]]を病院へ伝えます。[[心電図モニター]]を装着します。","[[フェノール]]：救急現場では[[厳しい]]ため、[[物質を可能な限り取り除きます]]。","（参考）フェノールは、水だけでは落ちにくく、[[院内]]では[[PEG]]を用います。"]},{ic:"drop",l:"油を溶かす",tt:"油を溶かす（ガソリン・灯油）",ex:["症状がなくても、[[脱衣と洗浄]]で早く除去します。","痛みや皮膚の変化は、[[遅れて出ます]]。受傷の原因となった病気も確認します。"]}]},
 {c:5,t:1,ic:"book",ti:"この章で学ぶこと",k:"口からと、息からの[[曝露]]を学びます。",b:["[[誤飲]]：消化管と気道が傷つきます","[[吸入]]：ミストやガスが、気道を傷つけます"]},
-{c:5,t:3,ic:"flow",ti:"誤飲で起こること",k:"アルカリは、飲み込むと[[食道]]から傷つけます。",b:["液体は広範囲に、固形は限られた範囲に傷が出ます"],st:["アルカリを飲む","液化壊死（かさぶたができない）","中和・希釈されるまで進む","食道に影響しやすく、大量なら胃にも"]},
+{c:5,t:3,ic:"flow",ti:"誤飲で起こること",ct:"誤飲について",k:"アルカリは、飲み込むと[[食道]]から傷つけます。",b:["液体は広範囲に、固形は限られた範囲に傷が出ます"],st:["アルカリを飲む","液化壊死（かさぶたができない）","中和・希釈されるまで進む","食道に影響しやすく、大量なら胃にも"]},
 {c:5,t:3,ic:"flow",ti:"穿孔と狭窄の時間経過",k:"[[穿孔]]は早く、[[狭窄]]は遅れて起こります。",na:1,st:["[[数時間〜1週間以内]]：穿孔（縦隔炎・膿胸・腹膜炎）","[[数週間後]]：食道の狭窄（瘢痕）"]},
 {c:5,t:1,ic:"mouth",ti:"口の中が無事でも、安心できません",k:"口の中に傷がなくても、[[食道]]が傷ついています。",b:["口腔内に熱傷がなくても、[[10〜30%]]で食道損傷が見つかります","痛みや見た目で、[[軽症と判断しません]]"]},
 {c:5,t:1,ic:"lung",ti:"気道の浮腫",k:"飲んだ数時間後に、[[息ができなく]]なることがあります。",b:["約1.5時間後に呼吸困難、2.5時間後に咽頭の浮腫で声門が狭くなりました","挿管できず、[[緊急気管切開]]で救命した症例です"]},
-{c:5,t:1,ic:"lung",ti:"ミスト・ガスの吸入",k:"水に溶けやすいガスは、[[数分]]で気道を傷つけます。",b:[{x:"ガス・ヒューム・蒸気・ミスト・エアロゾルとして吸い込みます",dk:1},"[[塩素・アンモニア・フッ化水素酸]]は、眼・鼻・のど・気管を傷つけます"]},
+{c:5,t:1,ic:"lung",ti:"ミスト・ガスの吸入",ct:"化学物質の蒸気吸入",k:"水に溶けやすいガスは、[[数分]]で気道を傷つけます。",b:[{x:"ガス・ヒューム・蒸気・ミスト・エアロゾルとして吸い込みます",dk:1},"[[塩素・アンモニア・フッ化水素酸]]は、眼・鼻・のど・気管を傷つけます"]},
 {c:5,t:1,ic:"lung",ti:"アンモニアの例",k:"アンモニアは、粘膜の上で[[アルカリ]]になります。",b:["溶けやすく、すぐに上気道を傷つけます","大量では、[[喉頭痙攣や肺水腫]]に至ることもあります"]},
 {c:5,t:1,ic:"lung",ti:"遅れて悪化します",k:"重い曝露は、[[翌日]]まで経過を見ます。",b:["[[ARDS]]（急性呼吸窮迫症候群）が、遅ければ24時間かかって起こります","軽症に見えても、[[気道を繰り返し評価]]します"]},
 {c:5,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"口の中に熱傷がなくても、食道損傷が見つかる割合は？",ch:["ほぼ0%","10〜30%","ほぼ100%"],a:1,hint:"口の中が無事でも安心できない、という内容でした。",ex:"口腔内に熱傷がなくても、10〜30%で食道損傷が見つかります。痛みや見た目で、軽症と判断しません。"},
@@ -280,17 +294,17 @@ const S=[
 {c:6,t:10,ic:"table",ti:"事例からわかる共通点",k:"事故は、[[特定の場面]]で起こりやすいです。",b:["厚生労働省の分析では、[[清掃・洗浄作業中が約3割]]です（有害物等との接触による労働災害）"],tb:[["場面","よくある原因"],["[[清掃・洗浄]]","洗剤のはね、手袋の隙間"],["[[移し替え・投入]]","はね、突沸、取り違え"],["[[点検・修理]]","配管・バルブの残液"],["[[全般]]","保護具の穴・未着用"]]},
 {c:6,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"「長靴に生コンが入った」事故は、どのパターンですか？",ch:["噴き出す","靴・手袋に入る","ミスト・ガス"],a:1,hint:"気づかず長く触れ続けるパターンです。",ex:"靴や手袋の口から入り、気づかないまま長く触れ続けます。数時間後に強い痛みが出た例もあります。"},
 {c:7,t:3,ic:"flow",ti:"この章で学ぶこと",k:"現着前の準備が、[[洗浄開始の早さ]]を決めます。",b:["※地域の基準を確認"],st:[["phone","指令"],["box","[[準備・積み込み]]"],["shield","[[PPE]]着装"],["pin","現着"],["shieldck","[[3S]]に基づく活動、除染"],["swap","引き継ぎ"]]},
-{c:7,t:1,ic:"bolt",ti:"指令を受けた時点",k:"化学熱傷が疑われたら、そのモードで[[準備]]します。",b:[{x:"熱傷緊急度・重症度判定では、[[化学熱傷]]はその時点で[[赤]]",dk:1},"薬品・洗剤・目・工場などの情報に注意します","物質名・ラベルを聞き、[[酸・アルカリ・特殊枠]]のどれか見当をつけます"]},
+{c:7,t:1,ic:"bolt",ti:"指令を受けた時点",ct:"指　令",k:"化学熱傷が疑われたら、そのモードで[[準備]]します。",b:[{x:"熱傷緊急度・重症度判定では、[[化学熱傷]]はその時点で[[赤]]",dk:1},"薬品・洗剤・目・工場などの情報に注意します","物質名・ラベルを聞き、[[酸・アルカリ・特殊枠]]のどれか見当をつけます"]},
 {c:7,t:10,ic:"table",ti:"積み込む資機材",im:["equipment"],k:"洗浄・除染・保温・記録の[[4種類]]を準備します。",tb:[["目的","資機材"],[["drop","[[洗浄]]"],"2Lペットボトルの水（冬は温水も）、生食、吸水シート、ガーゼ"],[["bag","[[除染]]"],"脱がせた服を密閉する袋、排水の受け皿"],[["therm","[[保温]]"],"毛布、アルミシート"],[["camera","[[記録]]"],"カメラ・スマホ（袋に入れて使います）"]]},
 {c:7,t:1,ic:"flask",ti:"PPEは、現着前に着ます",im:["ppe"],k:"現着後に着ると、洗浄の開始が[[遅れます]]。",b:["防護レベルは、物質・濃度・形態・状況で決まります","消防庁の資料では、レベルAからDに分けています","※地域の基準を確認"]},
-{c:7,t:3,ic:"flow",ti:"3S：安全確保の順序",k:"安全は、[[自分、現場、傷病者]]の順に確保します。",nm:1,st:["Self（自分）","Scene（現場）","Survivor（傷病者）"]},
+{c:7,t:3,ic:"flow",ti:"3S：安全確保の順序",ct:"現　着",k:"安全は、[[自分、現場、傷病者]]の順に確保します。",nm:1,st:["Self（自分）","Scene（現場）","Survivor（傷病者）"]},
 {c:7,t:1,ic:"book",ti:"現場最高指揮者の指示を受けます",k:"立入りの可否は、[[指揮者]]が判断します。",b:["活動区域・応援の要否は、指揮者の指示に従います","救急隊は原則、[[危険な区域に入りません]]","消防隊・救助隊から、傷病者を引き継ぎます"]},
 {c:7,t:1,ic:"shield",ti:"入らない基準",k:"次の場合は、入らずに[[応援を要請]]します。",b:["[[ガス・煙・強い刺激臭・密閉空間]]","[[物質が不明、大量漏洩]]","開放空間か、有毒ガスの滞留・噴出がないかが、判断材料です"]},
 {c:7,t:1,ic:"book",ti:"他隊からの引き継ぎ",k:"引き継ぎでは、[[5つ]]を確認します。",b:["除染は済んだか（脱衣・洗浄の有無）","洗浄の時間と量","物質の情報","接触時間と部位、汚染が残っていないか","洗浄が不十分と判断したら、[[可能な限り洗浄しながら活動する]]"]},
 {c:7,t:3,ic:"flow",ti:"活動の流れ（Chapter 7のまとめ）",k:"準備から引き継ぎまで、[[1本の流れ]]です。",st:["準備・積み込み","PPEは現着前","指揮者の指示","入らない基準の確認","傷病者を引き継ぐ","安全区域で洗浄・評価"]},
 {c:7,t:5,ic:"book",ti:"確認クイズ",k:"正しいものを選びます。",q:"安全確保の順序として、正しいものは？",ch:["傷病者→現場→自分","自分→現場→傷病者","現場→傷病者→自分"],a:1,hint:"3Sは、Self・Scene・Survivorの順です。",ex:"3Sは、自分（Self）、現場（Scene）、傷病者（Survivor）の順に確保します。"},
 {c:8,t:3,ic:"flow",ti:"この章で学ぶこと",k:"現場では、[[取り除いてから]]、洗います。",b:["※地域の基準を確認"],st:["物質の確認","脱衣","粉を払う","洗浄の開始","搬送中も洗浄を続ける"]},
-{c:8,t:1,ic:"eye",ti:"物質の確認",k:"ラベルと容器を、[[写真]]に撮ります。",b:["名称・成分・SDS（安全データシート）を確認します","酸・アルカリ・特殊枠のどれかを判断します"]},
+{c:8,t:1,ic:"eye",ti:"物質の確認",ct:"私たちにできること",k:"ラベルと容器を、[[写真]]に撮ります。",b:["名称・成分・SDS（安全データシート）を確認します","酸・アルカリ・特殊枠のどれかを判断します"]},
 {c:8,t:1,ic:"drop",ti:"脱衣",k:"汚れた服は、[[すぐ]]に脱がせます。",b:["衣服・装飾品を取り除きます","脱がせた服からガスが出て、救助者が吸うことがあります","すぐに[[袋に密閉]]します"]},
 {c:8,t:1,ic:"bolt",ti:"乾的除染",im:["dry_decon"],k:"粉や固形物は、水をかける[[前]]に払い落とします。",b:["乾いた粉や粒子は、ブラシなどで落とします","[[生石灰・セメント・金属Na・K]]で、特に重要です"]},
 {c:8,t:3,ic:"flow",ti:"水で洗う：時間の目安",k:"[[10分以内]]に始めて、[[15分以上]]洗います。",b:[{x:"皮膚のpHを[[正常化]]し、[[化学反応を鈍化]]させることも、洗う目的の一つです",dk:"p"},"皮膚のpHが戻るまで、30分以上かかることもあります"],na:1,st:["受傷から[[10分以内]]：洗浄を開始","[[15分以上]]：十分な洗浄の目安","[[30分〜2時間]]：濃度や範囲によっては必要"]},
@@ -316,7 +330,7 @@ const S=[
 {c:10,t:1,ic:"lung",ti:"気道の評価",k:"気道は、[[繰り返し]]評価します。",b:["嗄声・喘鳴・すすの付着を確認します","急な浮腫に備えて、[[酸素]]を投与します"]},
 {c:10,t:1,ic:"drop",ti:"面積の見方",k:"手のひらと指で、約[[1%]]です。",b:["患者さんの手のひらと指で、約0.8〜1%です","目・誤飲・全身症状も、あわせて確認します"]},
 {c:10,t:1,ic:"bolt",ti:"搬送先の考え方",k:"化学熱傷は、[[専門施設]]への紹介基準に含まれます。",b:[{x:"熱傷緊急度・重症度判定では、[[化学熱傷]]はその時点で[[赤]]",dk:1},"米国熱傷学会の紹介基準に、化学熱傷が含まれます","実際の搬送先は、[[地域のプロトコル]]に従います"]},
-{c:10,t:1,ic:"book",ti:"病院連絡",k:"受け入れ前に、[[除染の準備]]を依頼します。",b:["[[物質名・洗浄の状況（時間・量）・症状]]を伝えます","受け入れ時の除染の準備を依頼します","容器・ラベルは、写真を撮り、病院へ持参します"]},
+{c:10,t:1,ic:"book",ti:"病院連絡",ct:"病院連絡",k:"受け入れ前に、[[除染の準備]]を依頼します。",b:["[[物質名・洗浄の状況（時間・量）・症状]]を伝えます","受け入れ時の除染の準備を依頼します","容器・ラベルは、写真を撮り、病院へ持参します"]},
 {c:10,t:3,ic:"flow",ti:"MISTで引き継ぎます",k:"[[4つの順番]]で、簡潔に伝えます。",na:1,st:["[[M 受傷機転]]：物質・分類（酸／アルカリ／特殊）、接触時間","[[I 受傷部位]]：面積・深さ・目","[[S 症状・徴候]]：気道・痛み・全身症状","[[T 処置]]：洗浄の時間・量、実施した処置"]},
 {c:10,t:10,ic:"table",ti:"中毒110番",k:"物質がわからないときは、[[相談]]します。",tb:[["区分","大阪","つくば"],["[[一般向け]]（24時間・365日、無料）","072-727-2499","029-852-9999"],["[[医療機関専用]]（有料）","072-726-9923","029-851-9999"]]},
 {c:10,t:6,ic:"book",ti:"確認クイズ（虫食い）",k:"空欄に入る言葉を答えます。",tx:"傷病者の手のひらと指で、体表面積の約{}%です。気道は{}評価し、急な浮腫に備えて酸素を投与します。",an:["1","繰り返し"],ex:"手のひらと指で約[[1]]%です。気道は[[繰り返し]]評価し、目・誤飲・全身症状もあわせて確認します。"},
@@ -329,7 +343,7 @@ const S=[
 {c:12,t:3,ic:"flow",ti:"全体の要点",k:"[[分類して、取り除き、洗って、伝え]]ます。",st:["[[酸・アルカリ・特殊枠]]で考える","安全を確保（Self → Scene → Survivor）","[[脱衣・乾的除染]]","[[大量の水で洗う]]","[[病院へ情報を伝える]]"]},
 {c:12,t:1,ic:"bolt",ti:"現場の合言葉",k:"「[[脱ぐ・払う・洗う・伝える]]」です。",b:["[[中和はしません]]","粉は先に払い、[[早く、多く、やさしく]]洗います","[[物質名・洗浄の状況・症状]]を、病院へ伝えます"]},
 {c:12,t:7,ic:"book",ti:"確認クイズ（記述）",k:"自分の言葉で書きます。",q:"現場の合言葉「脱ぐ・払う・洗う・伝える」を、自分の言葉で説明してください。",kw:[["脱"],["払"],["洗"],["伝"]],model:"服を脱がせ、粉は先に払い、大量の水で早く・やさしく洗い、物質名・洗浄の状況・症状を病院へ伝えます。中和はしません。",ex:"どの現場でも、この順番を思い出します。"},
-{c:12,t:8,ic:"flask",ti:"総合シミュレーション①",k:"症例を読んで、回答を記入します。",sm:0},
+{c:12,t:8,ic:"flask",ti:"総合シミュレーション①",ct:"総合シミュレーション",k:"症例を読んで、回答を記入します。",sm:0},
 {c:12,t:8,ic:"flask",ti:"総合シミュレーション②",k:"症例を読んで、回答を記入します。",sm:1},
 {c:12,t:8,ic:"flask",ti:"総合シミュレーション③",k:"症例を読んで、回答を記入します。",sm:2},
 {c:12,t:8,ic:"flask",ti:"総合シミュレーション④",k:"症例を読んで、回答を記入します。",sm:3},
@@ -344,9 +358,9 @@ const P={mouth:"M3 12c2-3 5-4 9-2 4-2 7-1 9 2-2 4-5 6-9 6s-7-2-9-6zM3 12h18",lun
 const ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(P[n]||P.book)+'"/></svg>';
 const imh=(L,dl)=>{const F=L.filter(m=>IMGS[m]);return F.length?'<div class="im it" '+dl+'>'+F.map(m=>'<img data-m="'+esc(m)+'" src="'+esc(IMGS[m])+'" alt="">').join('')+'</div>':'';};
 const btx=b=>Array.isArray(b)?b[1]:(b&&typeof b==="object"?b.x:b);
-const N=S.length,KEY="kagakunetsusho-pos-v1";let saveOn=false;let i=0,busy=false;
+const N=S.length,KEY="kagakunetsusho-pos-v1";let saveOn=false,scTm=null;let i=0,busy=false;
 function show(){
- const s=S[i];theme(s.c);document.body.classList.toggle("ttl",s.t===4);if(saveOn){try{localStorage.setItem(KEY,String(i));}catch(e){}}let k=0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
+ const s=S[i];theme(s.c);document.body.classList.toggle("ttl",s.t===4);$("#mn").classList.remove("fast");if(s.ct)scIn(s.ct);else scOff();if(saveOn){try{localStorage.setItem(KEY,String(i));}catch(e){}}let k=s.ct?17:0;const d=()=>'style="--d:'+(.08*k++).toFixed(2)+'s"';
  let h='';
  if(s.t===4){h='<div class="card cv nc"><h1 class="it" '+d()+'>'+esc(s.ti)+'</h1><div class="km it" '+d()+'>'+fm(s.k||"")+'</div>'+(s.im?imh(s.im,d()):"")+'</div>';}
  else{
@@ -378,6 +392,8 @@ function show(){
  const sa=$("#sa");if(sa){sa.value=simAns[s.sm]||"";if(sa.value.trim())ok[i]=1;sa.oninput=()=>{simAns[s.sm]=sa.value;ok[i]=sa.value.trim()?1:0;$("#nx").disabled=i===N-1||gate(i);};$("#nx").disabled=i===N-1||gate(i);}
  const cp=$("#cp");if(cp)cp.onclick=()=>copyTxt(simTxt(),cp);
 }
+function scOff(){clearTimeout(scTm);$("#sc").classList.remove("on");}
+function scIn(t){const o=$("#sc");$("#sct").textContent=t;clearTimeout(scTm);o.classList.remove("on");void o.offsetWidth;o.classList.add("on");o.onclick=()=>{scOff();$("#mn").classList.add("fast");};scTm=setTimeout(scOff,1800);}
 function laser(){for(const q of [$("#dk"),$("#lz")]){q.classList.remove("go");void q.offsetWidth;q.classList.add("go");}}
 function chap(c,cb){
  const o=$("#co"),l=$("#cl");l.textContent="";
