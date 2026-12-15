@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第10話 その先にあるもの｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第10話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":10,
+  "title":"その先にあるもの",
+  "fin":["次は電撃傷。","待っとるぞ！"],
+  "L":[
+    {"w":"s","e":"praise","t":"よくぞ試練を突破した！お主もこれで、熱傷に対応できるようになったじゃろう。"},
+    {"w":"a","e":"fired","t":"はい！ありがとうございます！これで熱傷のすべてを理解しました！何が来てもへっちゃらです！"},
+    {"w":"s","e":"n","t":"そうか。ならば問うぞ？"},
+    {"w":"s","e":"n","t":"電撃傷の傷病者じゃ。歩いて近づいてきて、ぱっと見は左手に電撃斑がある。この人は軽症じゃよな？"},
+    {"w":"a","e":"fired","t":"はい！当たり前です！"},
+    {"w":"s","e":"n","t":"では、労災の事案じゃ。セメントに長靴ごと右足を突っ込んでしまった傷病者。セメントが付着しておるが、明らかな所見はない。これも軽症じゃよな？"},
+    {"w":"a","e":"fired","t":"そんなんで救急車を呼ばれたら困りますよねー、本当。救急車の適正利用！自分で行けっての！"},
+    {"w":"s","e":"angry","t":"ばかもの！こいつらは、実は全部重症じゃ！そもそも、緊急度重症度判定を忘れたのか！！"},
+    {"w":"s","e":"n","t":"ほれ見てみろ。お主は、熱傷についてまだ十分に理解しておらぬ！"},
+    {"w":"s","e":"n","t":"電撃傷と化学熱傷。これらについても理解し、備えておかなければならぬ！","k":{"h":"備えるべきもの","l":["[[電撃傷]]","[[化学熱傷]]"]}},
+    {"w":"a","e":"shock","t":"すみません！私が間違ってました！"},
+    {"w":"a","e":"fired","t":"そうですね！電撃傷、化学熱傷。私に教えてください！"},
+    {"w":"s","e":"praise","t":"いい目をしとる。じゃが、わしは甘くないぞ？"},
+    {"w":"a","e":"fired","t":"知ってます！"},
+    {"w":"s","e":"smile","t":"では、電撃傷からじゃ！次の章で待っとるぞ！"},
+    {"w":"a","e":"fired","t":"はい！"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
