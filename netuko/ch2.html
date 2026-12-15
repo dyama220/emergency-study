@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第2話 熱傷の病態と定義｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第2話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":2,
+  "title":"熱傷の病態と定義",
+  "teaser":"「痛くない」からセーフ！と胸を張る熱子！どうする！？",
+  "next":{"no":3,"title":"熱傷の深達度分類"},
+  "L":[
+    {"w":"s","e":"smile","t":"第2話じゃ。熱傷の病態と定義じゃ。まず、熱傷の定義を言うてみい。"},
+    {"w":"a","e":"fired","t":"熱いやつです！"},
+    {"w":"s","e":"angry","t":"それは答えになっとらん！"},
+    {"w":"s","e":"n","t":"熱だけではない。定義はこうじゃ。","k":{"h":"熱傷の定義","l":["熱・化学物質・電気・放射線などによる","[[皮膚・深部組織の損傷]]"]}},
+    {"w":"s","e":"n","t":"熱傷が起きる一例を挙げるぞ。","k":{"h":"熱傷が起きる一例","n":1,"l":["高温物体との接触","火災現場・火炎","高温液体","電気損傷","化学熱傷"]}},
+    {"w":"s","e":"n","t":"熱による熱傷では[[蛋白変性と凝固壊死]]が生じ、周囲に炎症や浮腫が起こる。"},
+    {"w":"a","e":"puzzled","t":"広範囲だと、どうなりますか？"},
+    {"w":"s","e":"n","t":"[[血管透過性が亢進]]し、血漿成分が組織へ漏れ出す。その結果、ショックを来しうるのじゃ。","fig":"leak"},
+    {"w":"a","e":"shock","t":"皮膚のケガがショックに！？"},
+    {"w":"s","e":"n","t":"皮膚は70℃以上で約1秒、60℃で約10秒で熱傷を生じる。","k":{"h":"熱傷までの時間","l":["70℃以上 → [[約1秒]]","60℃ → [[約10秒]]"]}},
+    {"w":"s","e":"n","t":"乳幼児や高齢者は皮膚が薄く、もっと短い。低温でも長時間なら熱傷になりうる。","img":"IMG_9487.jpeg"},
+    {"w":"s","e":"n","t":"広範囲・深い熱傷は全身性炎症反応で、ショック、DIC、MOFを来す。この地域では[[TBSA（熱傷表面積）10%]]がキーワードじゃ。","k":{"h":"本地域のキーワード「10%」","l":["TBSA（熱傷表面積）10%未満 → [[局所冷却]]","TBSA（熱傷表面積）10%以上 → [[全身保温]]"]}},
+    {"w":"a","e":"fired","t":"10%が分かれ目！覚えました！"},
+    {"w":"s","e":"smile","t":"数時間単位で全身循環不全に至る。だから急ぐのじゃ。"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
