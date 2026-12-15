@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第8話 全身管理の死角「低体温」｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第8話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":8,
+  "title":"全身管理の死角「低体温」",
+  "teaser":"血圧計は水疱の上から高圧でバッチリ測れ！と張り切る熱子！どうする！？",
+  "next":{"no":9,"title":"病院連絡と活動時の二次被害防止"},
+  "L":[
+    {"w":"s","e":"smile","t":"第8話は、全身管理の死角、低体温じゃ。"},
+    {"w":"a","e":"fired","t":"やけどは冷やせば冷やすほど良いです！全身に水をかけ続けます！"},
+    {"w":"s","e":"angry","t":"広範囲熱傷に対する冷却は厳禁じゃ！","k":{"h":"広範囲熱傷","l":["冷却は[[厳禁]]","[[アルミシート]]や保温毛布で全身を被覆"]}},
+    {"w":"a","e":"shock","t":"えっ、冷やしちゃダメなんですか！？"},
+    {"w":"s","e":"n","t":"外傷死の3徴というのがある。低体温、アシドーシス、凝固異常の負の連鎖じゃ。","k":{"h":"外傷死の3徴","l":["[[低体温]]","[[アシドーシス]]","[[凝固異常]]"]}},
+    {"w":"s","e":"n","t":"救急隊が現場で最も介入しやすいのは、[[低体温の予防]]じゃ。"},
+    {"w":"a","e":"puzzled","t":"なぜ熱傷だと低体温になるんですか？"},
+    {"w":"s","e":"n","t":"バリア機能が障害され、創面から体液が蒸発して[[気化熱]]が奪われる。体温保持機能も破綻し、急激に体温が下がるのじゃ。","fig":"evap"},
+    {"w":"s","e":"n","t":"体温が下がると凝固酵素の活性が落ち、制御不能なDICを招く。血小板や凝固因子も機能不全になり、出血傾向が著しく増すのじゃ。"},
+    {"w":"a","e":"shock","t":"低体温が、出血まで…！"},
+    {"w":"s","e":"n","t":"だから過度な冷却は避け、アルミシートで全身を保温する。TBSA10%以上は全身保温じゃぞ。","img":"IMG_9512.jpeg"},
+    {"w":"a","e":"happy","t":"全身ぐるぐるアルミシート！了解です！"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
