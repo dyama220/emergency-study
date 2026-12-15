@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第7話 ショックと早期輸液の根拠｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第7話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":7,
+  "title":"ショックと早期輸液の根拠",
+  "teaser":"やけどは冷やせば冷やすほど良い！と全身に水をかけ続ける熱子！どうする！？",
+  "next":{"no":8,"title":"全身管理の死角「低体温」"},
+  "L":[
+    {"w":"s","e":"smile","t":"第7話は、ショックと早期輸液の根拠じゃ。"},
+    {"w":"a","e":"fired","t":"出血してないから、ショックじゃないです！"},
+    {"w":"s","e":"angry","t":"出血がなくても、著しい血管内脱水が起こるのじゃ！","fig":"leak"},
+    {"w":"s","e":"n","t":"分布異常性と循環血液量減少性の複合ショックじゃ。サイトカインで血管透過性が亢進し、水分とタンパクが組織へ流出する。","k":{"h":"熱傷のショック","l":["[[分布異常性]]＋[[循環血液量減少性]]","の複合病態"]}},
+    {"w":"a","e":"puzzled","t":"じゃあ、いつ輸液を考えますか？"},
+    {"w":"s","e":"n","t":"熱傷診療ガイドラインでは、成人TBSA15%以上で輸液を考慮するとされておる。ただし、あくまでショック輸液の判断材料じゃ。","k":{"h":"ショック輸液の判断基準","l":["成人 TBSA 15%以上 → [[輸液を考慮]]"]}},
+    {"w":"s","e":"n","t":"時間が経つと血管確保が困難になる。早期輸液が、急性腎障害や多臓器不全を防ぐのじゃ。"},
+    {"w":"s","e":"n","t":"増悪するショックの可能性があれば、[[指示要請]]をするのじゃ。"},
+    {"w":"a","e":"puzzled","t":"小児はどうなりますか？"},
+    {"w":"s","e":"n","t":"小児は体液保持能力が低く、TBSA10%で激しいショックに陥る。体水分量が多く、代償機構が破綻しやすいのじゃ。","k":{"h":"小児の脱水リスク","l":["TBSA [[10%]]で激しいショック"]}},
+    {"w":"s","e":"angry","t":"そして救急隊は、15歳未満にはショック輸液ができん！だからこそ、急がねばならんのじゃ！","k":{"h":"救急隊の制限","l":["[[15歳未満]]には","ショック輸液できない"]}},
+    {"w":"a","e":"fired","t":"急ぎます！全力で！"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
