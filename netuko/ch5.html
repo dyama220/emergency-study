@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第5話 重症度判定と危険部位｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第5話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":5,
+  "title":"重症度判定と危険部位",
+  "teaser":"SpO2が99%だから元気です！と信じ切る熱子！どうする！？",
+  "next":{"no":6,"title":"致命的な気道熱傷と特殊中毒"},
+  "L":[
+    {"w":"s","e":"smile","t":"第5話じゃ。重症度判定と、危険部位を見ていくぞ。"},
+    {"w":"s","e":"n","t":"重症熱傷は、成人でTBSAⅡ度20%以上。小児・高齢者は半分のⅡ度10%以上じゃ。","k":{"h":"重症熱傷（Ⅱ度）","l":["成人：[[Ⅱ度 20%以上]]","小児・高齢者：[[Ⅱ度 10%以上]]"]}},
+    {"w":"a","e":"puzzled","t":"なぜ小児と高齢者は半分なんですか？"},
+    {"w":"s","e":"n","t":"生理的予備能力が低く、成人の半分の面積で重症になるからじゃ。全身管理と厳重な保温が必須じゃぞ。"},
+    {"w":"s","e":"n","t":"Ⅲ度なら、成人10%以上、小児・高齢者は5%以上で重症じゃ。","k":{"h":"重症熱傷（Ⅲ度）","l":["成人：[[Ⅲ度 10%以上]]","小児・高齢者：[[Ⅲ度 5%以上]]"]}},
+    {"w":"s","e":"n","t":"面積に関わらず重症とみなす場合もある。化学熱傷、電撃傷、そして顔・首・手・足・陰部・関節の熱傷じゃ。","k":{"h":"面積に関わらず重症","l":["特殊機序：[[化学熱傷・電（雷）撃傷]]","部位：[[気道・顔・首・手・足・陰部・関節]]","他の外傷を合併する熱傷"]}},
+    {"w":"a","e":"fired","t":"顔のやけどは面積が小さいから、軽症です！"},
+    {"w":"s","e":"angry","t":"大馬鹿者！顔や首は急速な上気道浮腫で、気道閉塞のおそれがあるのじゃ！","fig":"airway","img":"IMG_9513.jpeg","stack":1},
+    {"w":"a","e":"shock","t":"搬送中に窒息しちゃう…！"},
+    {"w":"s","e":"n","t":"手足・関節は瘢痕拘縮とADL障害に直結する。高度医療施設へ引き継ぐのじゃ。"},
+    {"w":"s","e":"n","t":"会陰部は、排泄物による感染・敗血症リスクがある。見落としやすいので、全身観察（E）で必ず確認じゃ。","img":"IMG_9509.jpeg"},
+    {"w":"s","e":"n","t":"四肢の全周性Ⅲ度は、止血帯のように作用して循環が止まる。定期的に末梢の脈拍を確認せよ。","fig":"limb"},
+    {"w":"a","e":"happy","t":"面積だけじゃなく、場所と機序も見ます！"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
