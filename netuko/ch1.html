@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第1話 本資料が目指すところ｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第1話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":1,
+  "title":"本資料が目指すところ",
+  "teaser":"熱傷の定義を聞かれて「熱いやつです！」と即答する熱子！どうする！？",
+  "next":{"no":2,"title":"熱傷の病態と定義"},
+  "E":["smile","fired","angry","n","shock","n","puzzled","n","happy","praise","fired","angry","shock","n","fired","smile"],
+  "L":[
+    {"w":"s","t":"ほっほっ、よう来たの。今日の題は「救急現場における熱傷」じゃ。"},
+    {"w":"a","t":"師匠！熱子、気合い入ってます！やけどなんて、冷やして終わりですよね！"},
+    {"w":"s","t":"待たんか！いきなり決めつけるでない！"},
+    {"w":"s","t":"熱傷は[[単なる「やけど」ではない]]。部位や範囲によっては、こんなものを引き起こすのじゃ。","k":{"h":"熱傷が引き起こすもの","l":["気道閉塞","循環血液量減少性ショック","DIC","低体温"]}},
+    {"w":"a","t":"えっ、皮膚のケガなのに、そんなに全身に…！"},
+    {"w":"s","t":"じゃから、この資料の[[到達目標]]はこれじゃ。","k":{"h":"到達目標","l":["熱傷の[[「評価」と「介入」]]ができること"]}},
+    {"w":"a","t":"評価と介入…！具体的には、何をすればいいんですか？"},
+    {"w":"s","t":"病態を把握し、[[急ぐべきか]]を判断し、[[評価に応じた適切な活動]]を行う。救急活動での主眼は3つじゃ。","k":{"h":"救急活動での主眼","n":1,"l":["「[[急ぐべきか]]の判断」","「熱傷の[[深さ・広さ・場所]]の評価」","「起こりうるリスク→[[気道・輸液・保温・感染防止]]への介入」"]}},
+    {"w":"a","t":"3つ、覚えました！あの、3つ目の「感染防止」って、救急隊もやるんですか？"},
+    {"w":"s","t":"うむ、よい質問じゃ。[[感染防止]]も、熱傷への介入目的の一つじゃよ。"},
+    {"w":"a","t":"了解です！じゃあ傷をじーっと見て、しっかり観察します！"},
+    {"w":"s","t":"こりゃ！目の前の局所損傷を見る「だけ」ではいかん！常に[[ABCDEアプローチ]]を念頭に置くのじゃ。","k":{"h":"局所だけを見ない","l":["常に[[ABCDEアプローチ]]"]}},
+    {"w":"a","t":"ABCDE…！局所だけじゃなく、全身を見るんですね！"},
+    {"w":"s","t":"そうじゃ。[[迅速な病院選定]]と、[[活動中の介入]]が、傷病者の[[予後を左右]]する。"},
+    {"w":"a","t":"評価と介入、全力でやります！"},
+    {"w":"s","t":"気合いだけでは足りんぞ！…じゃが、その熱意は悪くない。次の章では、熱傷の病態と定義を見ていくぞ。"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
