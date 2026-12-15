@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第4話 熱傷面積（TBSA）評価｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第4話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":4,
+  "title":"熱傷面積（TBSA）評価",
+  "teaser":"顔のやけどは面積が小さいから軽症！と言い張る熱子！どうする！？",
+  "next":{"no":5,"title":"重症度判定と危険部位"},
+  "L":[
+    {"w":"s","e":"smile","t":"第4話は面積じゃ。TBSAを評価する。"},
+    {"w":"s","e":"n","t":"TBSA（熱傷表面積）とは、全身の体表面積のうち、[[どれだけ熱傷があるか]]の割合じゃ。","k":{"h":"TBSA（熱傷表面積）","l":["全身の体表面積のうち","[[どれだけ熱傷があるか]]の割合"]}},
+    {"w":"a","e":"puzzled","t":"赤いところは、全部数えればいいですか？"},
+    {"w":"s","e":"n","t":"いや、TBSAは、Ⅰ度を除いた[[Ⅱ度＋Ⅲ度]]の合計面積で出すのじゃ。","fig":"tbsa","k":{"h":"TBSAの計算","l":["[[Ⅱ度 ＋ Ⅲ度]]","（Ⅰ度は除く）"]}},
+    {"w":"s","e":"n","t":"Ⅰ度熱傷は疼痛対策以外の治療対象とならないので、[[熱傷面積には含めない]]のじゃ。"},
+    {"w":"a","e":"puzzled","t":"どうして面積が大事なんですか？"},
+    {"w":"s","e":"n","t":"緊急度・重症度の判断や、保温・輸液の判断材料になるからじゃ。"},
+    {"w":"s","e":"n","t":"広範囲は「9の法則」で、9%単位の暗算じゃ。","fig":"nine"},
+    {"w":"a","e":"fired","t":"9の法則！9回唱えれば解決です！9の法則、9の法則、9の法則…"},
+    {"w":"s","e":"angry","t":"唱えるのではない、使うのじゃ！"},
+    {"w":"s","e":"n","t":"では問題じゃ。右腕の腹側全体に水疱があるとき、Ⅱ度は何%かの？"},
+    {"w":"a","e":"fired","t":"右腕は9%だから、9%です！"},
+    {"w":"s","e":"angry","t":"惜しい！腕1本が9%で、腹側だけなら半分の[[4.5%]]じゃ。","k":{"h":"右腕の腹側全体","l":["9%の半分 ＝ [[4.5%]]"]}},
+    {"w":"s","e":"n","t":"小児は頭が大きく下肢が小さいので「5の法則」じゃ。","fig":"child","k":{"h":"小児「5の法則」","l":["頭部20％","体幹 前面20％・後面20％","上肢 各10％","下肢 各10％"]}},
+    {"w":"s","e":"n","t":"狭い範囲は手掌法。[[傷病者本人の手のひら全体が1%]]じゃ。"},
+    {"w":"a","e":"happy","t":"隊員の手で測ってもいいですよね！"},
+    {"w":"s","e":"angry","t":"ならん！基準は傷病者本人の手のひらじゃ！"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
