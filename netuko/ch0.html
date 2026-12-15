@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第0話 登場人物紹介｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第0話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":0,
+  "title":"登場人物紹介",
+  "teaser":"やけどなんて冷やして終わり！と笑う熱子に、雷が落ちる！？",
+  "next":{"no":1,"title":"本資料が目指すところ"},
+  "L":[
+    {"w":"s","e":"smile","t":"ほっほっ、よう来たの。まずは、わしらの紹介からじゃ。画面をタップして進むのじゃぞ。"},
+    {"w":"s","e":"n","t":"わしは[[仙人]]。ベテランの救急隊員じゃ。熱傷のことなら、なんでも聞くがよい。","fig":"profS"},
+    {"w":"a","e":"fired","t":"熱子です！新人の救急隊員！熱血だけが取り柄です！","fig":"profA"},
+    {"w":"s","e":"n","t":"熱子は気合いが入ると、目が炎になる。見ておると熱いわい。"},
+    {"w":"a","e":"fired","t":"気合いなら、誰にも負けません！"},
+    {"w":"s","e":"n","t":"ただし、わしは怒ると雷を落とす。気をつけるのじゃぞ。"},
+    {"w":"a","e":"shock","t":"えっ、雷！？"},
+    {"w":"s","e":"smile","t":"では、次の第1話の予告じゃ。熱傷の評価と介入を学ぶ話じゃぞ。"},
+    {"w":"a","e":"fired","t":"熱傷なんて、冷やして終わりですよね！"},
+    {"w":"s","e":"angry","t":"待たんか！"},
+    {"w":"a","e":"puzzled","t":"ひぃ…焦げました…。"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
