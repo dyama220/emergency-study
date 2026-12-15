@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第3話 熱傷の深達度分類｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第3話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":3,
+  "title":"熱傷の深達度分類",
+  "teaser":"「9の法則」を、9回唱えれば解決すると信じる熱子！どうする！？",
+  "next":{"no":4,"title":"熱傷面積（TBSA）評価"},
+  "L":[
+    {"w":"s","e":"smile","t":"第3話は「深さ」じゃ。皮膚の断面を見るぞ。","img":"IMG_9488.jpeg"},
+    {"w":"a","e":"puzzled","t":"皮膚にも層があるんですね！"},
+    {"w":"s","e":"n","t":"深さでⅠ度、Ⅱ度（浅達・深達）、Ⅲ度に分かれる。","k":{"h":"熱傷深達度","l":["Ⅰ度（表層）：[[表皮のみ]]","Ⅱ度浅達：[[真皮浅層]]","Ⅱ度深達：[[真皮深層]]","Ⅲ度（全層）：[[皮膚全層壊死]]"]}},
+    {"w":"s","e":"n","t":"Ⅰ度は表皮のみ。日焼けのような発赤で水疱はなく、痕を残さず治る。疼痛対策以外の治療対象とならないので、[[熱傷面積（TBSA）には含めない]]のじゃ。","img":"IMG_9489.jpeg"},
+    {"w":"a","e":"fired","t":"Ⅰ度は数えない、ですね！"},
+    {"w":"s","e":"n","t":"Ⅱ度浅達は真皮浅層。鮮紅色の[[水疱]]と激しい痛みで、1〜2週で治る。","img":"IMG_9490.jpeg","cap":["[[水疱]]がポイント！"]},
+    {"w":"s","e":"n","t":"Ⅱ度深達は真皮深層。水疱が破れやすく[[皮膚剥離]]を認め、痛みは鈍く、瘢痕を残しやすい。","k":{"h":"Ⅱ度深達（DDB）","l":["[[皮膚剥離]]がポイント！"]}},
+    {"w":"s","e":"n","t":"Ⅲ度は皮膚全層。[[白色乾燥]]か[[炭化]]で、植皮手術が必須じゃ。","img":"IMG_9491.jpeg","cap":["[[白色乾燥]]・[[炭化]]","がポイント！"]},
+    {"w":"s","e":"n","t":"Ⅱ度以降では、[[滲出液]]が出ることもあるぞ。これも目安になる。"},
+    {"w":"a","e":"fired","t":"Ⅲ度は痛くないから、セーフです！"},
+    {"w":"s","e":"angry","t":"大馬鹿者！痛覚神経が壊れているだけじゃ！","img":"IMG_9492.jpeg","cap":["「痛くない」＝[[熱傷なしではない]]","服や靴の内側は[[Ⅲ度]]かも"],"fig":"pain"},
+    {"w":"a","e":"fired","t":"痛くなくても要注意！了解です！"},
+    {"w":"s","e":"n","t":"衣服は最終的に取り除くことが望ましいが、張り付いた衣服は無理に除去せず、可能な範囲でな。無理に剥ぐと皮膚剥離が悪化するぞ。"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
