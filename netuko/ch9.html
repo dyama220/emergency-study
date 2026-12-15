@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>第9話 病院連絡と活動時の二次被害防止｜熱傷ミニ講座</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="cut" id="cut" hidden></div>
+<div id="app">
+  <header>
+    <h1>救急現場における熱傷</h1>
+    <p id="chp"></p>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <div class="stage" id="stage"><div class="fire" id="fire"></div>
+    <div class="av" id="avS"></div>
+    <div class="av" id="avA"></div>
+  </div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="タップして次へ">
+    <div class="who" id="who"></div>
+    <div class="txt" id="txt"></div>
+    <div id="card"></div>
+    <div class="foot"><button class="back" id="back" type="button">← 戻る</button><span class="hint" id="hint">タップで次へ</span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+// 第9話のデータ（セリフ・カットイン・図解・画像・予告）
+var CH={
+  "no":9,
+  "title":"病院連絡と活動時の二次被害防止",
+  "fin":["次は試練。","健闘を祈る！"],
+  "L":[
+    {"w":"s","e":"smile","t":"第9話は、病院連絡と、活動時の二次被害防止じゃ。"},
+    {"w":"s","e":"n","t":"病院へ伝えるのは、受傷機転、受傷部位・範囲、接触時間、深達度とTBSA、バイタル、処置、輸液の必要性じゃ。","k":{"h":"病院へ伝えること","l":["受傷機転・[[受傷部位・範囲]]・接触（暴露）時間","[[深達度とTBSA]]","バイタルサイン・実施した処置","[[ショック輸液の必要性]]"]}},
+    {"w":"s","e":"n","t":"受傷状況、生理学的評価、熱傷の評価から、[[伝える情報に優先順位]]をつけるのじゃ。"},
+    {"w":"a","e":"fired","t":"バイタル測定！血圧計は、水疱の上から高圧でバッチリ測ります！"},
+    {"w":"s","e":"angry","t":"マンシェットの加圧で水疱が破れたらどうする！創部や水疱を圧迫すると、感染と組織破壊が進むのじゃ！","k":{"h":"バイタル測定の注意","l":["[[水疱]]を圧迫しない","非受傷部位 または [[手動触診法]]"]}},
+    {"w":"a","e":"shock","t":"非受傷部位か、手動触診法ですね…！"},
+    {"w":"s","e":"n","t":"搬送具も大事じゃ。スクープストレッチャーなどで、体幹を曲げず愛護的に収容する。","k":{"h":"搬送具","l":["[[スクープストレッチャー]]で","体幹を曲げず愛護的に収容"]}},
+    {"w":"s","e":"n","t":"摩擦や剪断力（ズレ）を防ぎ、組織破壊を最小限に抑えるのじゃ。"},
+    {"w":"s","e":"praise","t":"正しい処置は、スクープストレッチャーでフラットに収容することじゃ。"},
+    {"w":"s","e":"smile","t":"熱子よ、今までよく頑張った。"},
+    {"w":"s","e":"praise","t":"次はいよいよ試練じゃ。お主ならやれるじゃろう！健闘を祈る！"},
+    {"w":"a","e":"fired","t":"頑張ります！"}
+  ]
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>
