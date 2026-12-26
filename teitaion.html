@@ -1,0 +1,144 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>低体温について｜傷病者の命をつなぐ</title>
+<meta name="claude:search" content="救急隊員向けの偶発性低体温症の学習スライド。原因、小児、重症度分類、外傷死の三徴、現場での保温を章ごとの確認テストで学べる。雪が降る紺と紫の背景に氷のガラスカード。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;color:#f0f8ff;background:linear-gradient(170deg,#2a0a4f,#140c46 50%,#05112e)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:3}
+main{position:fixed;inset:calc(62px + env(safe-area-inset-top,0px)) 12px calc(68px + env(safe-area-inset-bottom,0px));display:flex;overflow:auto;z-index:1}
+.card,.title{margin:auto;width:100%;max-width:860px}
+.card{padding:clamp(18px,4vw,48px);border-radius:24px;border:1px solid #bfefff66;background:linear-gradient(120deg,#1e5bd04d,#6fdcff30,#2a7be04d,#a8ecff26);background-size:300% 300%;animation:ice 8s ease infinite alternate;backdrop-filter:blur(10px);box-shadow:inset 0 1px 18px #c9f4ff33,0 12px 40px #0008}
+@keyframes ice{to{background-position:100% 100%}}
+h2{font-size:clamp(21px,3.4vw,34px);line-height:1.45;margin-bottom:18px}
+p,li{font-size:clamp(15px,2vw,20px);line-height:1.85;margin-bottom:10px}
+li{list-style:none;padding-left:16px;border-left:3px solid #7fe4ff}
+em{font-style:normal;font-weight:900;color:#8ff3ff;text-shadow:0 0 6px #19d9ff,0 0 16px #008cff99}
+svg{width:44px;height:44px;fill:none;stroke:#9eeaff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.in{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(38px)}}
+.title{text-align:center}
+.title h1{font-size:clamp(36px,8vw,84px);font-weight:900;text-shadow:0 0 24px #19d9ff;animation:up 1.6s .3s both}
+.title p{font-size:clamp(18px,3vw,28px);animation:up 1.6s 1.3s both}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #9eeaff88;border-radius:12px;background:#0a1c5599;font-size:16px;padding:10px 14px}
+button{cursor:pointer}button:hover,button:focus-visible{box-shadow:0 0 12px #19d9ff}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px}
+.ok{background:#087a8ccc}.ng{background:#7a2458cc}
+textarea{width:100%;min-height:100px;margin-bottom:10px}
+input{width:8.5em;padding:3px 8px;margin:0 4px}
+#res{margin-top:12px}
+.bar{position:fixed;z-index:5}
+#menu{top:calc(10px + env(safe-area-inset-top,0px));left:12px}
+#full{top:calc(10px + env(safe-area-inset-top,0px));right:12px;display:none}
+@media(min-width:900px) and (hover:hover){#full{display:block}}
+#nav{bottom:calc(10px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:16px;align-items:center}
+#toc{position:fixed;inset:0;z-index:6;background:#06102ef2;padding:calc(20px + env(safe-area-inset-top,0px)) 20px;overflow:auto;display:none}
+#toc button{display:block;width:100%;max-width:560px;margin:0 auto 10px;text-align:left}
+#cut{position:fixed;inset:0;z-index:7;background:#01030cf2;display:none;place-content:center;text-align:center;cursor:pointer}
+#cut b{font-size:clamp(42px,11vw,130px);color:#7ff6ff;text-shadow:0 0 14px #00d0ff,0 0 48px #007bff;animation:up .6s both}
+#cut span{font-size:clamp(16px,3vw,28px);padding:0 16px;animation:up .6s .25s both}
+</style></head><body>
+<canvas id="bg"></canvas><main id="main"></main><canvas id="fx"></canvas>
+<button class="bar" id="menu">Chapter一覧</button><button class="bar" id="full">全画面</button>
+<div class="bar" id="nav"><button id="prev">前へ</button><span id="num"></span><button id="next">次へ</button></div>
+<nav id="toc"></nav><div id="cut"></div>
+<script>
+const I={snow:'M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2',drop:'M12 3s7 8 7 12a7 7 0 01-14 0c0-4 7-12 7-12z',kid:'M12 3a3 3 0 100 6 3 3 0 000-6zM6 13l6-2 6 2M12 11v5l-3 5M12 16l3 5',temp:'M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0zM12 9v8',heart:'M3 12h4l2-6 4 12 2-6h6',warn:'M12 3l10 18H2zM12 10v5M12 18v.5',warm:'M4 6h16v12H4zM4 10h16M8 6v12',q:'M9 9a3 3 0 115 2c-2 1-2 2-2 3M12 18v.5'};
+const C=['低体温とは','どこで低体温になるか','小児の低体温リスク','重症度分類','何が危険なのか','救急隊ができる介入'];
+const S=[[0],
+[1,'temp','低体温症は「深部体温35℃以下」','体の中心（脳・心臓などの内臓）の温度が[[35℃以下]]になった状態です。|病気や事故で意図せず起こるものを[[偶発性低体温症]]と呼びます。'],
+[1,'temp','測るのは「体の中心の温度」','直腸温・膀胱温・食道温などが[[深部体温]]です。腋窩（わきの下）の温度は低く出やすく、あてになりません。|現場では低い温度まで測れる体温計を使い、測れなければ[[意識レベル]]で判断します。'],
+[1,'snow','熱は4つの経路で逃げる','-[[放射]]：周りの冷たい空間へ熱が出る|-[[伝導]]：冷たい床や水に直接うばわれる|-[[対流]]：風や水の流れが運び去る|-[[蒸発]]：汗や雨が乾くときにうばう'],
+[1,{c:['冷たい床に倒れていた人が、床に熱をうばわれる仕組みは？',['対流','伝導','蒸発'],1,'直接触れた物へ熱が移るのが伝導です。']}],
+[1,{b:['深部体温が{35}℃以下を低体温症という。汗が乾くときに熱がうばわれる仕組みを{蒸発|じょうはつ}という。','深部体温35℃以下、蒸発です。']}],
+[2,'snow','屋外だけでなく屋内でも起こる','寒冷環境への暴露は典型例です。さらに[[高齢者が室内で倒れて動けない]]例も要注意です。|飲酒、薬物、低血糖、脳卒中、栄養不良は危険を高めます。'],
+[2,'drop','雨と風は「冬でなくても」危険','ぬれた服は保温力を失い、風が[[蒸発と対流]]を強めます。春や秋でも起こります。'],
+[2,'drop','水難事故は急速に冷える','水は空気の[[約25倍]]熱を伝えやすいとされます。|救出後も冷えは続きます。溺水では[[低酸素]]の対応を優先して考えます。'],
+[2,'warn','山岳事故は悪条件が重なる','低い気温、風、雨や雪、疲労、エネルギー切れ、けが。そして[[救助と搬送に時間がかかる]]ことが重なります。'],
+[2,'heart','敗血症でも体温は下がる','感染で体の調節が乱れると、熱が出ずに[[低体温]]になることがあります。高齢者に多く、[[重症のサイン]]です。|「熱がないから感染ではない」と考えないこと。'],
+[2,'drop','大量の発汗は熱をうばう','ショック、低血糖、強い痛みでは[[カテコラミン]]（アドレナリンなど）が出て冷汗をかきます。|カテコラミンは血管を縮めて熱を守る働きもありますが、[[汗でぬれた体]]は蒸発で冷えます。運動後の発汗も同じです。'],
+[2,{f:['屋内で低体温症になりやすい状況や原因を挙げてください。',[['高齢','老人'],['倒','動けな','転倒'],['飲酒','アルコール','薬'],['敗血症','感染','低血糖','脳卒中']],'高齢者が倒れて動けない、飲酒や薬物、敗血症・低血糖・脳卒中などの病気。']}],
+[2,{c:['敗血症の傷病者の低体温で正しいのは？',['重症のサインになりうる','感染が軽い証拠','敗血症では起こらない'],0,'低体温を伴う敗血症は予後が悪い傾向があります。']}],
+[3,'kid','子どもは冷えるのが速い','体重に対して[[体の表面積が大きい]]ためです。頭の割合も大きく、そこからも熱が逃げます。'],
+[3,'kid','熱を作る力と守る力が弱い','皮下脂肪が薄く、蓄えた糖（グリコーゲン）が少ないため[[低血糖]]になりやすいです。|新生児や乳児は[[ふるえ]]で熱を作る力が未熟で、褐色脂肪に頼ります。'],
+[3,'warn','自分で訴えられず、逃げられない','寒いと言えず、着替えもできません。|不自然な状況、合わない服装、説明の食い違いがあれば[[虐待やネグレクト]]も考え、医療機関へ引き継ぎます。'],
+[3,{b:['小児は体重に比べて{体表面積|表面積}が大きく、蓄えた糖が少ないので{低血糖}になりやすい。','体表面積と低血糖がポイントです。']}],
+[3,{c:['乳児の低体温対策で最も適切なのは？',['体をこすって温める','ぬれた衣類を替え、頭も覆う','寒がる訴えを待つ'],1,'乳児は訴えられず、頭からの熱の逃げも大きいです。']}],
+[4,'temp','体温による3段階','-[[軽症]] 32〜35℃：ふるえ、頻脈、判断力の低下|-[[中等症]] 28〜32℃：ふるえが弱まり消える、意識障害、徐脈、不整脈|-[[重症]] 28℃未満：昏睡、呼吸抑制、心室細動、心停止'],
+[4,'q','体温が測れないときは意識を見る','改訂スイス分類はAVPUを使い、[[心停止の危険度]]を見積もります。|-I：清明（A）危険は低い|-II：声に反応（V）中等度|-III：痛みのみ・無反応（P/U）で生命徴候あり 高い|-IV：生命徴候なし 心停止'],
+[4,'warn','心停止が迫るサイン','[[深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈]]。|体外式膜型人工肺（[[ECMO]]）で加温できる施設への搬送を考えます。'],
+[4,'q','分類のわなに注意','頭部外傷、中毒、窒息でも意識は下がります。意識だけで[[低体温のせいと決めつけない]]こと。'],
+[4,{c:['深部体温30℃の重症度は？',['軽症','中等症','重症'],1,'28〜32℃は中等症です。心停止の危険が高まる点にも注意します。']}],
+[4,{f:['心停止が迫る危険サインを挙げてください。',[['30'],['45','徐脈'],['90','血圧'],['心室','不整脈','VF','VT']],'深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈。']}],
+[5,'heart','心臓が刺激に弱くなる','徐脈や心房細動が現れ、心電図に[[J波（Osborn波）]]が出ることがあります。|30℃未満では乱暴な移動などで[[心室細動]]が起こりえます。'],
+[5,'warn','脳・呼吸・血液量も落ちる','意識と呼吸が抑えられます。尿が増える[[寒冷利尿]]で血液量が減ります。|薬の分解も遅くなります。'],
+[5,'drop','血が止まりにくくなる','血を固める酵素と血小板の働きが落ち、[[凝固障害]]になります。|検査は37℃で行うため、数値が実際より良く見えることがあります。'],
+[5,'warn','外傷死の三徴','[[低体温・アシドーシス・凝固障害]]の3つです。|そろうと止血が難しくなり、死亡の危険が大きく高まります。'],
+[5,'heart','なぜ低体温が入るのか：悪循環','-出血で体が冷える（脱衣や輸液も影響）|-冷えて[[血が固まらない]]ので出血が増える|-酸素が届かず乳酸がたまり[[アシドーシス]]になる|-心臓の力と熱を作る力が落ち、さらに冷える'],
+[5,{b:['外傷死の三徴は、低体温、{アシドーシス|代謝性アシドーシス}、{凝固障害|凝固異常|血液凝固障害}である。','3つは互いに悪化させ合います。']}],
+[5,{f:['外傷の傷病者で低体温がなぜ危険なのか説明してください。',[['凝固','固ま','止血','血小板'],['出血'],['アシドーシス','乳酸','酸性'],['悪循環','不整脈','心','死']],'凝固の働きが落ちて出血が増え、アシドーシスが進み、心機能が低下してさらに冷える悪循環になるため。']}],
+[6,'warn','そっと、水平に運ぶ','急な体位変換や乱暴な移動を避け、[[水平で愛護的に]]扱います。手足のマッサージや、本人を歩かせることは避けます。'],
+[6,'heart','脈と呼吸は最長1分かけて確認','低体温では脈も呼吸もとても弱く遅くなります。意識がなければ[[最長60秒]]確認します。|心停止なら通常どおりCPRを開始し、体温だけで死亡と判断しません。'],
+[6,'heart','30℃未満の心停止は特別','除細動や薬が効きにくくなります。ERC 2025では除細動は3回まで試み、無効なら30℃を超えるまで待つ考え方です。|実施は[[地域のMCプロトコルと指示医師]]に従います。'],
+[6,'drop','ぬれた衣類は脱がせて乾かす','寒風を避け、車内などで行います。衣類は[[切って]]外すと体を動かさずに済みます。|水分は押さえるように拭き、露出は最小限にします。'],
+[6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ|アルミシートは[[熱を作りません]]。毛布と併用します。'],
+[6,'warm','暖房と加温は体幹から','車内は早めに暖房します。加温材があれば[[胸・わき・背中]]などの体幹へ。|直接肌に当てず、低温やけどを確認します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
+[6,{c:['重症低体温の傷病者への対応で適切なのは？',['手足を強くこする','歩かせて熱を作る','水平を保ち静かに搬送する'],2,'刺激は心室細動のきっかけになりえます。']}],
+[6,{b:['ぬれた衣類を脱がせ、毛布と{アルミシート|アルミ|保温シート}で包み、加温は{体幹|胸部}を中心にする。意識がなければ脈と呼吸は最長{60|60秒|1分}秒確認する。','アルミシート、体幹、最長1分（60秒）です。']}],
+[6,'snow','まとめ：冷やさない、揺らさない、急ぐ','[[脱衣と乾燥、保温、体幹加温、愛護的な搬送]]。危険サインがあれば高次医療機関へ。|外傷では症状が出る前から保温を始めます。'],
+[6,'q','参考にした指針','-ERC蘇生ガイドライン2025（特殊な状況、偶発性低体温症）|-改訂スイス分類（ICAR MedCom）|-JRC蘇生ガイドライン2025は原本で確認してください|活動は所属のMCプロトコルを優先してください。']];
+const $=id=>document.getElementById(id),main=$('main'),pad=n=>'Chapter'+String(n).padStart(2,'0');
+const rich=t=>t.replace(/\[\[(.*?)\]\]/g,'<em>$1</em>');
+const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[\s℃、。]/g,'');
+const icon=k=>`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+let cur=0,timer,pending;
+function grade(r){const [l,c]=r>=.7?['正解','ok']:r>=.4?['まあ正解','']:['残念','ng'];return `<p class="${c}" style="padding:6px 12px;border-radius:10px"><em>${l}</em>（合致率 ${Math.round(r*100)}%）</p>`}
+function body(t){return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x)}</p>`).join('')}
+function render(){
+const [ch,ic,h,t]=S[cur];
+if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>傷病者の命をつなぐ</p></div>';
+else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h}</h2>${body(t)}</div>`;
+else quiz(ic);
+if(cur)[...main.firstChild.children].forEach((e,i,a)=>{e.classList.add('in');e.style.animationDelay=i*.45/a.length+'s'});
+main.scrollTop=0;$('num').textContent=`${cur+1} / ${S.length}`;
+}
+function quiz(q){
+const type=q.c?'3択テスト':q.f?'自由記載テスト':'虫食いテスト',d=q.c||q.f||q.b;let k=0;
+const text=q.b?d[0].replace(/\{.*?\}/g,()=>`<input aria-label="空欄${++k}">`):d[0];
+const ui=q.c?d[1].map(o=>`<button class="opt">${o}</button>`).join(''):(q.f?'<textarea aria-label="回答" placeholder="自分の言葉で入力"></textarea>':'')+'<button id="go">採点する</button>';
+main.innerHTML=`<div class="card">${icon('q')}<h2>確認：${type}</h2><p>${text}</p><div>${ui}</div><div id="res" aria-live="polite"></div></div>`;
+const res=$('res');
+if(q.c)main.querySelectorAll('.opt').forEach((b,i,all)=>b.onclick=()=>{all.forEach((x,j)=>x.className='opt'+(j==d[2]?' ok':x==b?' ng':''));res.innerHTML=`<p><em>${i==d[2]?'正解':'残念'}</em>　${d[3]}</p>`});
+else $('go').onclick=()=>{
+if(q.f){const a=norm(main.querySelector('textarea').value),hit=d[1].filter(g=>g.some(w=>a.includes(norm(w)))).length;res.innerHTML=grade(hit/d[1].length)+`<p>模範解答：${d[2]}</p>`}
+else{const ans=[...d[0].matchAll(/\{(.*?)\}/g)].map(m=>m[1].split('|').map(norm)),inp=main.querySelectorAll('input');let n=0;inp.forEach((e,i)=>{const ok=ans[i].includes(norm(e.value));n+=ok;e.className=ok?'ok':'ng'});res.innerHTML=grade(n/ans.length)+`<p>解説：${d[1]}</p>`}
+};
+}
+function show(){clearTimeout(timer);$('cut').style.display='none';render();burst()}
+function go(n){
+if(n<0||n>=S.length||n==cur)return;const old=S[cur][0];cur=n;const ch=S[n][0];$('toc').style.display='none';
+if(ch&&ch!=old){clearTimeout(timer);main.innerHTML='';const c=$('cut');c.innerHTML=`<b>${pad(ch)}</b><span>${C[ch-1]}</span>`;c.style.display='grid';timer=setTimeout(show,1900)}else show();
+}
+$('cut').onclick=show;$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('toc').innerHTML='<button data-i="-1">閉じる</button><button data-i="0">タイトル</button>'+C.map((c,i)=>`<button data-i="${S.findIndex(s=>s[0]==i+1)}">${pad(i+1)}　${c}</button>`).join('');
+$('toc').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;$('toc').style.display='none';go(+i)};
+$('menu').onclick=()=>$('toc').style.display='block';
+$('full').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();const f=()=>$('full').textContent='F11キーで全画面';try{document.documentElement.requestFullscreen().catch(f)}catch(e){f()}};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1);if(e.key=='Escape')$('toc').style.display='none'});
+let sx,sy;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y))go(cur+(x<0?1:-1))});
+const bg=$('bg'),fx=$('fx'),b=bg.getContext('2d'),f=fx.getContext('2d');let W,H,lasers=[],flakes=[];
+const R=(a,z)=>a+Math.random()*(z-a);
+function size(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight}size();addEventListener('resize',size);
+function flake(g,x,y,r,a,o){g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=o;g.strokeStyle='#dff6ff';g.lineWidth=Math.max(.7,r/9);g.beginPath();for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.moveTo(0,0);g.lineTo(r,0);if(r>4){g.moveTo(r*.5,0);g.lineTo(r*.8,r*.25);g.moveTo(r*.5,0);g.lineTo(r*.8,-r*.25)}}g.stroke();g.restore()}
+const snow=Array.from({length:90},()=>({x:R(0,1),y:R(0,1),r:R(1.5,8),v:R(.3,1.2),a:R(0,6)}));
+function burst(){lasers=Array.from({length:55},()=>({x:W+R(0,W*.6),y:R(0,H),l:R(60,220),v:R(38,65),c:['#5ee7ff','#3b8bff','#fff'][R(0,3)|0]}));flakes=Array.from({length:14},()=>({x:R(W*.2,W),y:R(0,H),r:R(8,22),a:R(0,6),o:1}))}
+(function loop(t){
+b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+for(const s of snow){s.y+=s.v/H;s.a+=.008;if(s.y>1.02){s.y=-.02;s.x=R(0,1)}flake(b,s.x*W+Math.sin(s.a*3)*12,s.y*H,s.r,s.a,.55)}
+lasers=lasers.filter(l=>l.x+l.l>0);for(const l of lasers){l.x-=l.v;f.strokeStyle=l.c;f.shadowColor=l.c;f.shadowBlur=8;f.lineWidth=1.6;f.beginPath();f.moveTo(l.x,l.y);f.lineTo(l.x+l.l,l.y);f.stroke()}
+f.shadowBlur=0;flakes=flakes.filter(s=>s.o>0);for(const s of flakes){s.x-=4;s.a-=.05;s.o-=.022;flake(f,s.x,s.y,s.r,s.a,Math.max(0,s.o))}
+requestAnimationFrame(loop)})();
+render();
+</script></body></html>
