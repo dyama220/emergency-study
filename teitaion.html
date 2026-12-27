@@ -89,7 +89,7 @@ const I={snow:'M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2',drop:
 const C=['低体温とは','どこで低体温になるか','重症度分類','低体温の危険性','小児の低体温リスク','救急隊ができる介入'];
 const S=[[0],
 [1,'temp','低体温症は「深部体温35℃以下」','体の中心（脳・心臓などの内臓）の温度が[[35℃以下]]になった状態です。|病気や事故で意図せず起こるものを[[偶発性低体温症]]と呼びます。'],
-[1,'temp','深部体温と救急現場','深部体温で測るのが望ましいですが、救急現場では[[腋窩などの表面体温しか測定できない]]ことが多くあります。|このことを念頭に置いて活動します。表面体温は低く・不正確に出ることがあるため、[[意識や全身状態]]も合わせて判断します。|深部体温が[[30℃近く]]になると、心電図は[[心房細動（AF）]]になりやすいと言われています。'],
+[1,'temp','深部体温と救急現場','深部体温で測るのが望ましいですが、救急現場では、[[腋窩など表面体温の測定しかできません]]。|このことを念頭に置いて活動します。表面体温は低く・不正確に出ることがあるため、[[意識や全身状態]]も合わせて判断します。|深部体温が[[30℃近く]]になると、心電図は[[心房細動（AF）]]になりやすいと言われています。'],
 [1,'snow','熱は4つの経路で逃げる','@放射<br>空間へ|伝導<br>床や水へ|対流<br>風や水流|蒸発<br>汗や雨'],
 [1,{c:['冷たい床に倒れていた人が、床に熱をうばわれる仕組みは？',['対流','伝導','蒸発'],1,'直接触れた物へ熱が移るのが伝導です。']}],
 [1,{b:['深部体温が{35}℃以下を低体温症という。汗が乾くときに熱がうばわれる仕組みを{蒸発|じょうはつ}という。','深部体温35℃以下、蒸発です。']}],
@@ -108,7 +108,7 @@ const S=[[0],
 [3,'!','','35度以下から<br>[[低体温]]に該当することに注意！'],
 [3,'warn','中等度：28〜32℃','-ふるえが弱まり、[[消える]]|-意識障害、徐脈、[[心房細動]]、J波|-対応：[[水平で安静]]、体幹加温、心電図監視'],
 [3,'heart','重度：28℃未満','-昏睡、呼吸抑制、血圧低下|-[[心室細動]]や心停止の危険|-対応：[[ECMO]]が可能な施設を考える'],
-[3,'!','','救急隊は、深部体温が測定できないため|-温度の測定|-意識状態の確認|-心電図波形|から[[総合的に判断！]]'],
+[3,'!','','救急隊は深部体温が測定できないため|-体表・表面体温|-意識状態|-心電図波形|などから[[総合的に判断！]]'],
 [3,'warn','心停止が迫るサイン','[[深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈]]。|体外式膜型人工肺（[[ECMO]]）で加温できる施設への搬送を考えます。'],
 [3,'q','分類のわなに注意','頭部外傷、中毒、窒息でも意識は下がります。意識だけで[[低体温のせいと決めつけない]]こと。'],
 [3,{c:['深部体温30℃の重症度は？',['軽症','中等度','重度'],1,'28〜32℃は中等度です。心停止の危険が高まる点にも注意します。']}],
@@ -132,6 +132,14 @@ const S=[[0],
 [6,'drop','ぬれた衣類は脱がせて乾かす','寒風を避け、車内などで行います。衣類は[[切って]]外すと体を動かさずに済みます。|水分は押さえるように拭き、露出は最小限にします。'],
 [6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ'],
 [6,'warm','暖房と加温は体幹から','車内は早めに暖房します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
+[6,'!','','【参考】<br>Active Rewarming|救急現場でできる加温は<br>[[限定的]]|最優先は、保温と速やかな搬送'],
+[6,'warn','【参考】現場でできることの限界','-[[できること]]：脱衣、毛布・アルミシートでの保温、車内の暖房、装備とプロトコルの範囲での体幹加温|-[[限られること]]：深部体温の測定、装備による加温|-[[現場ではできないこと]]：加温を目的とした温めた輸液の投与、ECMOなどの体外循環による加温'],
+[6,'temp','【参考】重症度で使い分ける','-[[軽度]]：シバリングによる熱産生が保たれているため、毛布やアルミシート、濡れた衣類の脱衣などで保温する|-[[中等度以降]]：熱産生が保たれないため、電気毛布や加温パックなどで体幹部を積極的に加温する方法が取られる|軽度でも、可能なら体幹加温を併用します。Active Rewarmingは外から熱を加える方法です。'],
+[6,'warm','【参考】温める場所は体幹','@わき|胸|背中#手足ではなく[[体幹]]を温めます。'],
+[6,'warn','【参考】熱源と熱傷予防','-[[大きめ]]の加温パックや電気毛布を使う|-直接肌に当てない|-皮膚をこまめに確認する|-小型のカイロは加温効果が乏しい'],
+[6,'drop','【参考】アフタードロップ','>手足を温める・動かす|手足の血管が開き血流が増える|冷たい血が体の中心へ戻る|[[深部体温がさらに低下]]'],
+[6,'snow','【参考】現場の手順','>濡れた衣類を除去|断熱と保温|可能なら体幹加温|水平のまま搬送#[[加温のために現場滞在を延ばさない]]'],
+[6,'heart','【参考】医療機関で行う加温','@温風式加温|温めた輸液|ECMOなど#現場でできない加温は、[[速やかに医療機関へつなぐ]]ことが大切です。'],
 [6,{c:['重症低体温の傷病者への対応で適切なのは？',['手足を強くこする','歩かせて熱を作る','水平を保ち静かに搬送する'],2,'刺激は心室細動のきっかけになりえます。']}],
 [6,{b:['ぬれた衣類を脱がせ、毛布と{アルミシート|アルミ|保温シート}で包み、加温は{体幹|胸部}を中心にする。意識がなければ脈と呼吸は最長{60|60秒|1分}秒確認する。','アルミシート、体幹、最長1分（60秒）です。']}],
 [6,'snow','まとめ：冷やさない、揺らさない、急ぐ','>脱衣と乾燥|保温|体幹の加温|愛護的な搬送#危険サインがあれば[[高次医療機関]]へ。'],
@@ -140,10 +148,10 @@ const $=id=>document.getElementById(id),main=$('main'),pad=n=>'Chapter'+String(n
 const rich=t=>t.replace(/\[\[(.*?)\]\]/g,'<em>$1</em>');
 const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[\s℃、。]/g,'');
 const icon=k=>`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
-let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v4';
+let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v5';
 // 画像：{'スライドの見出し':'data:image/...'} を追加。無いスライドは非表示
 const IMG={};
-const KW=/35℃以下|表面体温|救急現場|4つの経路|原因|屋内でも|雨と風|急速に冷える|悪条件|体温は下がる|発汗|冷えるのが速い|弱い|逃げられない|分類|32〜35℃|28〜32℃|28℃未満|心停止|わな|刺激に弱く|血液量も落ちる|酸素消費量|止まりにくく|三徴|悪循環|水平に|最長1分|特別|ぬれた衣類|毛布|体幹|冷やさない、揺らさない、急ぐ|指針/g;
+const KW=/限界|重症度|温める場所|熱傷予防|アフタードロップ|現場の手順|医療機関|35℃以下|表面体温|救急現場|4つの経路|原因|屋内でも|雨と風|急速に冷える|悪条件|体温は下がる|発汗|冷えるのが速い|弱い|逃げられない|分類|32〜35℃|28〜32℃|28℃未満|心停止|わな|刺激に弱く|血液量も落ちる|酸素消費量|止まりにくく|三徴|悪循環|水平に|最長1分|特別|ぬれた衣類|毛布|体幹|冷やさない、揺らさない、急ぐ|指針/g;
 const isQ=i=>typeof S[i][1]=='object';
 function save(){if(ready)try{localStorage.setItem(KEY,JSON.stringify({cur,done:[...done]}))}catch(e){}}
 function toast(m){const t=$('toast');t.innerHTML=`<em>${m}</em>`;clearTimeout(t.t);t.t=setTimeout(()=>t.innerHTML='',2200)}
@@ -154,7 +162,7 @@ function body(t){const k={'@':'circle','>':'flow','%':'circle arrow'}[t[0]];if(k
 return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x)}</p>`).join('')}
 function render(){
 const [ch,ic,h,t]=S[cur];
-if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>傷病者の命をつなぐ</p></div>';
+if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>〜傷病者の命をつなぐ〜</p></div>';
 else if(ic=='!')main.innerHTML=`<div class="callout">${body(t)}</div>`;
 else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h.replace(KW,'<em>$&</em>')}</h2>${body(t)}${IMG[h]?`<img class="pic" src="${IMG[h]}" alt="${h}">`:''}</div>`;
 else quiz(ic);
@@ -175,14 +183,14 @@ else{const ans=[...d[0].matchAll(/\{(.*?)\}/g)].map(m=>m[1].split('|').map(norm)
 };
 }
 function show(){clearTimeout(timer);$('cut').style.display='none';render();burst()}
-function go(n){
+function go(n,jump){
 if(n<0||n>=S.length||n==cur||$('judge').style.display=='flex'||$('resume').style.display=='flex')return;
-if(S.some((x,i)=>i<n&&isQ(i)&&!done.has(i))&&n>cur){$('toc').style.display='none';toast('先に確認テストに回答してください');return}const old=S[cur][0];cur=n;save();const ch=S[n][0];$('toc').style.display='none';
-if(ch&&ch!=old){clearTimeout(timer);main.innerHTML='';const c=$('cut');c.innerHTML=`<b>${pad(ch)}</b><span>${C[ch-1]}</span>`;c.style.display='grid';timer=setTimeout(show,1900)}else show();
+if(!jump&&n>cur&&isQ(cur)&&!done.has(cur)){$('toc').style.display='none';toast('先に確認テストに回答してください');return}const old=S[cur][0];cur=n;save();const ch=S[n][0];$('toc').style.display='none';
+if(ch&&ch!=old){clearTimeout(timer);main.innerHTML='';const c=$('cut');c.innerHTML=`<b>${pad(ch)}</b><span>〜${C[ch-1]}〜</span>`;c.style.display='grid';timer=setTimeout(show,1900)}else show();
 }
 $('cut').onclick=show;$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-$('toc').innerHTML='<button data-i="-1">閉じる</button><button data-i="0">タイトル</button>'+C.map((c,i)=>`<button class="ch" style="animation-delay:${i*.09}s" data-i="${S.findIndex(s=>s[0]==i+1)}">${pad(i+1)}　${c}</button>`).join('');
-$('toc').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;$('toc').style.display='none';go(+i)};
+$('toc').innerHTML='<button data-i="-1">閉じる</button><button data-i="0">タイトル</button>'+C.map((c,i)=>`<button class="ch" style="animation-delay:${i*.09}s" data-i="${S.findIndex(s=>s[0]==i+1)}">${pad(i+1)}　〜${c}〜</button>`).join('');
+$('toc').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;$('toc').style.display='none';go(+i,true)};
 $('menu').onclick=()=>$('toc').style.display='block';
 $('full').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();const f=()=>$('full').textContent='F11キーで全画面';try{document.documentElement.requestFullscreen().catch(f)}catch(e){f()}};
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1);if(e.key=='Escape')$('toc').style.display='none'});
