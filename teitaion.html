@@ -60,6 +60,18 @@ p,li{font-size:clamp(17px,2.4vw,23px)}.seq>div{font-size:17px}
 .ice{position:fixed;inset:0;margin:0;pointer-events:none}
 .ice i{position:absolute;aspect-ratio:1;background:linear-gradient(135deg,#ffffffaa,#7fd8ff33 45%,#3b8bff55);clip-path:polygon(25% 3%,78% 0,100% 40%,84% 94%,30% 100%,0 58%);animation:pop .7s both,bob 3s ease-in-out infinite alternate}
 @keyframes pop{from{opacity:0;scale:.2}}@keyframes bob{to{transform:translateY(-22px) rotate(25deg)}}
+body.home::before{content:'';position:fixed;inset:0;background:#0008}
+#toc button.ch,#toc button{border:0;background:none;box-shadow:none;border-radius:0;padding:12px 4px}
+#toc button.ch{position:relative;padding-left:22px;font-size:19px;animation:drop .5s cubic-bezier(.2,.8,.2,1) both}
+#toc button.ch::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:6px;border-radius:3px;background:linear-gradient(#a8f4ff,#1f6bff,#a8f4ff);background-size:100% 200%;box-shadow:0 0 10px #19d9ff;animation:flow 2s linear infinite}
+#toc button:hover,#toc button:focus-visible{text-shadow:0 0 10px #19d9ff}
+@keyframes drop{from{opacity:0;translate:0 -60vh}}@keyframes flow{to{background-position:0 200%}}
+.ice{filter:drop-shadow(0 0 8px #bff4ff)}
+.ice i{background:conic-gradient(from 20deg,#fffd,#7fd8ff44,#e9d8ffaa,#3b8bff55,#fff9,#8ff6ff33,#fffd)}
+.ice b{position:absolute;aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;scale:.2;rotate:0deg}50%{opacity:1;scale:1.2;rotate:45deg}}
+#resume p{margin-bottom:28px}#resume button{margin:6px;padding:14px 34px;font-size:19px}
+#yes{color:#031238;background:#8ff6ff;font-weight:900;box-shadow:0 0 14px #8ff6ff,0 0 36px #19d9ff}
 </style></head><body>
 <canvas id="bg"></canvas><main id="main"></main><canvas id="fx"></canvas>
 <button class="bar" id="menu">Chapter一覧</button><button class="bar" id="full">全画面</button>
@@ -67,7 +79,7 @@ p,li{font-size:clamp(17px,2.4vw,23px)}.seq>div{font-size:17px}
 <nav id="toc"></nav><div id="cut"></div><div class="over" id="judge" role="dialog"></div><div class="over" id="resume" role="dialog"></div><div id="toast" role="alert"></div>
 <script>
 const I={snow:'M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2',drop:'M12 3s7 8 7 12a7 7 0 01-14 0c0-4 7-12 7-12z',kid:'M12 3a3 3 0 100 6 3 3 0 000-6zM6 13l6-2 6 2M12 11v5l-3 5M12 16l3 5',temp:'M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0zM12 9v8',heart:'M3 12h4l2-6 4 12 2-6h6',warn:'M12 3l10 18H2zM12 10v5M12 18v.5',warm:'M4 6h16v12H4zM4 10h16M8 6v12',q:'M9 9a3 3 0 115 2c-2 1-2 2-2 3M12 18v.5'};
-const C=['低体温とは','どこで低体温になるか','小児の低体温リスク','重症度分類','何が危険なのか','救急隊ができる介入'];
+const C=['低体温とは','どこで低体温になるか','重症度分類','低体温の危険性','小児の低体温リスク','救急隊ができる介入'];
 const S=[[0],
 [1,'temp','低体温症は「深部体温35℃以下」','体の中心（脳・心臓などの内臓）の温度が[[35℃以下]]になった状態です。|病気や事故で意図せず起こるものを[[偶発性低体温症]]と呼びます。'],
 [1,'temp','深部体温と救急現場','深部体温で測るのが望ましいですが、救急現場では[[腋窩などの表面体温しか測定できない]]ことが多くあります。|このことを念頭に置いて活動します。表面体温は低く・不正確に出ることがあるため、[[意識や全身状態]]も合わせて判断します。|深部体温が[[30℃近く]]になると、心電図は[[心房細動（AF）]]になりやすいと言われています。'],
@@ -84,33 +96,33 @@ const S=[[0],
 [2,'drop','大量の発汗は熱をうばう','ショック、低血糖、強い痛みでは[[カテコラミン]]（アドレナリンなど）が出て冷汗をかきます。|カテコラミンは血管を縮めて熱を守る働きもありますが、[[汗でぬれた体]]は蒸発で冷えます。運動後の発汗も同じです。'],
 [2,{f:['屋内で低体温症になりやすい状況や原因を挙げてください。',[['高齢','老人'],['倒','動けな','転倒'],['飲酒','アルコール','薬'],['敗血症','感染','低血糖','脳卒中']],'高齢者が倒れて動けない、飲酒や薬物、敗血症・低血糖・脳卒中などの病気。']}],
 [2,{c:['敗血症の傷病者の低体温で正しいのは？',['重症のサインになりうる','感染が軽い証拠','敗血症では起こらない'],0,'低体温を伴う敗血症は予後が悪い傾向があります。']}],
-[3,'kid','子どもは冷えるのが速い','体重に対して[[体の表面積が大きい]]ためです。頭の割合も大きく、そこからも熱が逃げます。'],
-[3,'kid','熱を作る力と守る力が弱い','皮下脂肪が薄く、蓄えた糖（グリコーゲン）が少ないため[[低血糖]]になりやすいです。|新生児や乳児は[[ふるえ]]で熱を作る力が未熟で、褐色脂肪に頼ります。'],
-[3,'warn','自分で訴えられず、逃げられない','寒いと言えず、着替えもできません。|不自然な状況、合わない服装、説明の食い違いがあれば[[虐待やネグレクト]]も考え、医療機関へ引き継ぎます。'],
-[3,{b:['小児は体重に比べて{体表面積|表面積}が大きく、蓄えた糖が少ないので{低血糖}になりやすい。','体表面積と低血糖がポイントです。']}],
-[3,{c:['乳児の低体温対策で最も適切なのは？',['体をこすって温める','ぬれた衣類を替え、頭も覆う','寒がる訴えを待つ'],1,'乳児は訴えられず、頭からの熱の逃げも大きいです。']}],
-[4,'temp','低体温の分類','%軽症|中等度|重度'],
-[4,'temp','軽症：32〜35℃','-[[ふるえ]]、頻脈、呼吸が速い|-判断力の低下、ろれつが回りにくい|-対応：[[脱衣・乾燥・保温]]で冷えを止める'],
-[4,'warn','中等度：28〜32℃','-ふるえが弱まり、[[消える]]|-意識障害、徐脈、[[心房細動]]、J波|-対応：[[水平で安静]]、体幹加温、心電図監視'],
-[4,'heart','重度：28℃未満','-昏睡、呼吸抑制、血圧低下|-[[心室細動]]や心停止の危険|-対応：脈と呼吸を最長60秒確認し、[[ECMO]]が可能な施設を考える'],
-[4,'warn','心停止が迫るサイン','[[深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈]]。|体外式膜型人工肺（[[ECMO]]）で加温できる施設への搬送を考えます。'],
-[4,'q','分類のわなに注意','頭部外傷、中毒、窒息でも意識は下がります。意識だけで[[低体温のせいと決めつけない]]こと。'],
-[4,{c:['深部体温30℃の重症度は？',['軽症','中等度','重度'],1,'28〜32℃は中等度です。心停止の危険が高まる点にも注意します。']}],
-[4,{f:['心停止が迫る危険サインを挙げてください。',[['30'],['45','徐脈'],['90','血圧'],['心室','不整脈','VF','VT']],'深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈。']}],
-[5,'heart','心臓が刺激に弱くなる','徐脈や心房細動が現れ、心電図に[[J波（Osborn波）]]が出ることがあります。|30℃未満では乱暴な移動などで[[心室細動]]が起こりえます。'],
-[5,'warn','脳・呼吸・血液量も落ちる','意識と呼吸が抑えられます。尿が増える[[寒冷利尿]]で血液量が減ります。|薬の分解も遅くなります。'],
-[5,'heart','酸素消費量の変化','-[[ふるえている時期]]：代謝はふるえの強さに応じて[[2〜5倍]]になります。|-[[さらに冷えた時期]]：ふるえが消えると、むしろ酸素消費量は下がります。'],
-[5,'drop','血が止まりにくくなる','血を固める酵素と血小板の働きが落ち、[[凝固障害]]になります。|いわば[[血液がサラサラ]]の状態で、固まりにくくなります（血の粘り気が下がる意味ではありません）。'],
-[5,'warn','外傷死の三徴','@低体温|アシドーシス|凝固障害#3つがそろうと[[止血が難しく]]なり、死亡の危険が大きく高まります。'],
-[5,'heart','なぜ低体温が入るのか：悪循環','>出血で体が冷える|[[血が固まらない]]|出血が増える|[[アシドーシス]]|心臓と熱産生が弱る|さらに冷える'],
-[5,{b:['外傷死の三徴は、低体温、{アシドーシス|代謝性アシドーシス}、{凝固障害|凝固異常|血液凝固障害}である。','3つは互いに悪化させ合います。']}],
-[5,{f:['外傷の傷病者で低体温がなぜ危険なのか説明してください。',[['凝固','固ま','止血','血小板'],['出血'],['アシドーシス','乳酸','酸性'],['悪循環','不整脈','心','死']],'凝固の働きが落ちて出血が増え、アシドーシスが進み、心機能が低下してさらに冷える悪循環になるため。']}],
+[3,'temp','低体温の分類','%軽症|中等度|重度'],
+[3,'temp','軽症：32〜35℃','-[[ふるえ]]、頻脈、呼吸が速い|-判断力の低下、ろれつが回りにくい|-対応：[[脱衣・乾燥・保温]]で冷えを止める'],
+[3,'warn','中等度：28〜32℃','-ふるえが弱まり、[[消える]]|-意識障害、徐脈、[[心房細動]]、J波|-対応：[[水平で安静]]、体幹加温、心電図監視'],
+[3,'heart','重度：28℃未満','-昏睡、呼吸抑制、血圧低下|-[[心室細動]]や心停止の危険|-対応：[[ECMO]]が可能な施設を考える'],
+[3,'warn','心停止が迫るサイン','[[深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈]]。|体外式膜型人工肺（[[ECMO]]）で加温できる施設への搬送を考えます。'],
+[3,'q','分類のわなに注意','頭部外傷、中毒、窒息でも意識は下がります。意識だけで[[低体温のせいと決めつけない]]こと。'],
+[3,{c:['深部体温30℃の重症度は？',['軽症','中等度','重度'],1,'28〜32℃は中等度です。心停止の危険が高まる点にも注意します。']}],
+[3,{f:['心停止が迫る危険サインを挙げてください。',[['30'],['45','徐脈'],['90','血圧'],['心室','不整脈','VF','VT']],'深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈。']}],
+[4,'heart','心臓が刺激に弱くなる','徐脈や心房細動が現れ、心電図に[[J波（Osborn波）]]が出ることがあります。|30℃未満では乱暴な移動などで[[心室細動]]が起こりえます。'],
+[4,'warn','脳・呼吸・血液量も落ちる','意識と呼吸が抑えられます。尿が増える[[寒冷利尿]]で血液量が減ります。|薬の分解も遅くなります。'],
+[4,'heart','酸素消費量の変化','-[[ふるえている時期]]：代謝はふるえの強さに応じて[[2〜5倍]]になります。|-[[さらに冷えた時期]]：ふるえが消えると、むしろ酸素消費量は下がります。'],
+[4,'drop','血が止まりにくくなる','血を固める酵素と血小板の働きが落ち、[[凝固障害]]になります。|いわば[[血液がサラサラ]]の状態で、固まりにくくなります（血の粘り気が下がる意味ではありません）。'],
+[4,'warn','外傷死の三徴','@低体温|アシドーシス|凝固障害#3つがそろうと[[止血が難しく]]なり、死亡の危険が大きく高まります。'],
+[4,'heart','なぜ低体温が入るのか：悪循環','>出血で体が冷える|[[血が固まらない]]|出血が増える|[[アシドーシス]]|心臓と熱産生が弱る|さらに冷える'],
+[4,{b:['外傷死の三徴は、低体温、{アシドーシス|代謝性アシドーシス}、{凝固障害|凝固異常|血液凝固障害}である。','3つは互いに悪化させ合います。']}],
+[4,{f:['外傷の傷病者で低体温がなぜ危険なのか説明してください。',[['凝固','固ま','止血','血小板'],['出血'],['アシドーシス','乳酸','酸性'],['悪循環','不整脈','心','死']],'凝固の働きが落ちて出血が増え、アシドーシスが進み、心機能が低下してさらに冷える悪循環になるため。']}],
+[5,'kid','子どもは冷えるのが速い','体重に対して[[体の表面積が大きい]]ためです。頭の割合も大きく、そこからも熱が逃げます。'],
+[5,'kid','熱を作る力と守る力が弱い','皮下脂肪が薄く、蓄えた糖（グリコーゲン）が少ないため[[低血糖]]になりやすいです。|新生児や乳児は[[ふるえ]]で熱を作る力が未熟で、褐色脂肪に頼ります。'],
+[5,'warn','自分で訴えられず、逃げられない','寒いと言えず、着替えもできません。|不自然な状況、合わない服装、説明の食い違いがあれば[[虐待やネグレクト]]も考え、医療機関へ引き継ぎます。'],
+[5,{b:['小児は体重に比べて{体表面積|表面積}が大きく、蓄えた糖が少ないので{低血糖}になりやすい。','体表面積と低血糖がポイントです。']}],
+[5,{c:['乳児の低体温対策で最も適切なのは？',['体をこすって温める','ぬれた衣類を替え、頭も覆う','寒がる訴えを待つ'],1,'乳児は訴えられず、頭からの熱の逃げも大きいです。']}],
 [6,'warn','そっと、水平に運ぶ','急な体位変換や乱暴な移動を避け、[[水平で愛護的に]]扱います。手足のマッサージや、本人を歩かせることは避けます。'],
 [6,'heart','脈と呼吸は最長1分かけて確認','低体温では脈も呼吸もとても弱く遅くなります。意識がなければ[[最長60秒]]確認します。|心停止なら通常どおりCPRを開始し、体温だけで死亡と判断しません。'],
 [6,'heart','30℃未満の心停止は特別','除細動や薬が効きにくくなります。ERC 2025では除細動は3回まで試み、無効なら30℃を超えるまで待つ考え方です。|実施は[[地域のMCプロトコルと指示医師]]に従います。'],
 [6,'drop','ぬれた衣類は脱がせて乾かす','寒風を避け、車内などで行います。衣類は[[切って]]外すと体を動かさずに済みます。|水分は押さえるように拭き、露出は最小限にします。'],
 [6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ'],
-[6,'warm','暖房と加温は体幹から','車内は早めに暖房します。加温材があれば[[胸・わき・背中]]などの体幹へ。|直接肌に当てず、低温やけどを確認します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
+[6,'warm','暖房と加温は体幹から','車内は早めに暖房します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
 [6,{c:['重症低体温の傷病者への対応で適切なのは？',['手足を強くこする','歩かせて熱を作る','水平を保ち静かに搬送する'],2,'刺激は心室細動のきっかけになりえます。']}],
 [6,{b:['ぬれた衣類を脱がせ、毛布と{アルミシート|アルミ|保温シート}で包み、加温は{体幹|胸部}を中心にする。意識がなければ脈と呼吸は最長{60|60秒|1分}秒確認する。','アルミシート、体幹、最長1分（60秒）です。']}],
 [6,'snow','まとめ：冷やさない、揺らさない、急ぐ','>脱衣と乾燥|保温|体幹の加温|愛護的な搬送#危険サインがあれば[[高次医療機関]]へ。'],
@@ -119,7 +131,7 @@ const $=id=>document.getElementById(id),main=$('main'),pad=n=>'Chapter'+String(n
 const rich=t=>t.replace(/\[\[(.*?)\]\]/g,'<em>$1</em>');
 const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[\s℃、。]/g,'');
 const icon=k=>`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
-let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v2';
+let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v3';
 // 画像：{'スライドの見出し':'data:image/...'} を追加。無いスライドは非表示
 const IMG={};
 const KW=/35℃以下|表面体温|救急現場|4つの経路|原因|屋内でも|雨と風|急速に冷える|悪条件|体温は下がる|発汗|冷えるのが速い|弱い|逃げられない|分類|32〜35℃|28〜32℃|28℃未満|心停止|わな|刺激に弱く|血液量も落ちる|酸素消費量|止まりにくく|三徴|悪循環|水平に|最長1分|特別|ぬれた衣類|毛布|体幹|冷やさない、揺らさない、急ぐ|指針/g;
@@ -128,7 +140,7 @@ function save(){if(ready)try{localStorage.setItem(KEY,JSON.stringify({cur,done:[
 function toast(m){const t=$('toast');t.innerHTML=`<em>${m}</em>`;clearTimeout(t.t);t.t=setTimeout(()=>t.innerHTML='',2200)}
 const grade=r=>r>=.7?['正解','#2f8cff']:r>=.4?['まあ正解','#8ff6ff']:['残念','#c65cff'];
 function judge([l,c],html){done.add(cur);save();$('res').innerHTML=`<p><em>${l}</em></p>${html}`;const j=$('judge');document.activeElement.blur();document.body.classList.add('still');
-j.innerHTML=`<div class="big" style="color:${c}">${l}</div><div class="box">${html}<button id="ok">閉じる</button></div>`;if(l!='残念')j.insertAdjacentHTML('afterbegin','<div class="ice" aria-hidden="true">'+Array.from({length:18},()=>`<i style="left:${R(0,92)}%;top:${R(3,88)}%;width:${R(28,80)}px;animation-delay:${R(0,.8)}s,${R(1,2)}s"></i>`).join('')+'</div>');j.style.display='flex';j.scrollTop=0;$('ok').onclick=()=>{j.style.display='none';document.body.classList.remove('still')}}
+j.innerHTML=`<div class="big" style="color:${c}">${l}</div><div class="box">${html}<button id="ok">閉じる</button></div>`;if(l!='残念')j.insertAdjacentHTML('afterbegin','<div class="ice" aria-hidden="true">'+Array.from({length:18},()=>`<i style="left:${R(0,92)}%;top:${R(3,88)}%;width:${R(28,80)}px;animation-delay:${R(0,.8)}s,${R(1,2)}s"></i>`).join('')+Array.from({length:30},()=>`<b style="left:${R(2,95)}%;top:${R(2,95)}%;width:${R(10,28)}px;animation-delay:-${R(0,1.6)}s"></b>`).join('')+'</div>');j.style.display='flex';j.scrollTop=0;$('ok').onclick=()=>{j.style.display='none';document.body.classList.remove('still')}}
 function body(t){const k={'@':'circle','>':'flow','%':'circle arrow'}[t[0]];if(k){const [a,n]=t.slice(1).split('#');return `<div class="seq ${k}">${a.split('|').map(x=>`<div>${rich(x)}</div>`).join('')}</div>`+(n?`<p>${rich(n)}</p>`:'')}
 return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x)}</p>`).join('')}
 function render(){
@@ -137,7 +149,7 @@ if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>傷�
 else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h.replace(KW,'<em>$&</em>')}</h2>${body(t)}${IMG[h]?`<img class="pic" src="${IMG[h]}" alt="${h}">`:''}</div>`;
 else quiz(ic);
 if(cur)[...main.firstChild.children].forEach((e,i,a)=>{e.classList.add('in');e.style.animationDelay=i*.45/a.length+'s'});
-main.scrollTop=0;$('num').textContent=`${cur+1} / ${S.length}`;
+main.scrollTop=0;document.body.classList.toggle('home',!cur);$('num').textContent=`${cur+1} / ${S.length}`;
 }
 function quiz(q){
 const type=q.c?'3択テスト':q.f?'自由記載テスト':'虫食いテスト',d=q.c||q.f||q.b;let k=0;
@@ -159,7 +171,7 @@ if(S.some((x,i)=>i<n&&isQ(i)&&!done.has(i))&&n>cur){$('toc').style.display='none
 if(ch&&ch!=old){clearTimeout(timer);main.innerHTML='';const c=$('cut');c.innerHTML=`<b>${pad(ch)}</b><span>${C[ch-1]}</span>`;c.style.display='grid';timer=setTimeout(show,1900)}else show();
 }
 $('cut').onclick=show;$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-$('toc').innerHTML='<button data-i="-1">閉じる</button><button data-i="0">タイトル</button>'+C.map((c,i)=>`<button data-i="${S.findIndex(s=>s[0]==i+1)}">${pad(i+1)}　${c}</button>`).join('');
+$('toc').innerHTML='<button data-i="-1">閉じる</button><button data-i="0">タイトル</button>'+C.map((c,i)=>`<button class="ch" style="animation-delay:${i*.09}s" data-i="${S.findIndex(s=>s[0]==i+1)}">${pad(i+1)}　${c}</button>`).join('');
 $('toc').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;$('toc').style.display='none';go(+i)};
 $('menu').onclick=()=>$('toc').style.display='block';
 $('full').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();const f=()=>$('full').textContent='F11キーで全画面';try{document.documentElement.requestFullscreen().catch(f)}catch(e){f()}};
@@ -180,7 +192,7 @@ f.shadowBlur=0;flakes=flakes.filter(s=>s.o>0);for(const s of flakes){s.x-=4;s.a-
 requestAnimationFrame(loop)})();
 render();
 let old;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(old&&old.cur>0&&old.cur<S.length){const m=$('resume');m.innerHTML='<div class="box"><p>最後に見たスライドから表示しますか？</p><button id="yes">はい</button> <button id="no">いいえ</button></div>';m.style.display='flex';
+if(old&&old.cur>0&&old.cur<S.length){const m=$('resume');m.innerHTML='<p>最後に見たスライドから表示しますか？</p><div><button id="yes">続きから</button> <button id="no">最初から</button></div>';m.style.display='flex';
 $('yes').onclick=()=>{m.style.display='none';old.done.forEach(i=>done.add(i));cur=old.cur;ready=true;show()};
 $('no').onclick=()=>{m.style.display='none';ready=true;save()}}else ready=true;
 </script></body></html>
