@@ -79,6 +79,10 @@ body.home::before{content:'';position:fixed;inset:0;background:#0008}
 h2{padding:12px 16px;border-radius:14px;background:linear-gradient(110deg,#0d2a78,#050d2e,#0d2a78);background-size:250% 100%;animation:key 5s ease-in-out infinite alternate}
 @keyframes key{to{background-position:100% 0}}
 .card h2.in{animation:up .55s both,key 5s ease-in-out infinite alternate}
+.callout{text-align:left}
+.callout.ref p,.callout.ref li{font-size:clamp(18px,2.8vw,28px);line-height:1.8}
+.callout.ref li::before{content:''}.callout.ref li{border-left:3px solid #8ff6ff;padding-left:14px;margin-bottom:16px}
+.callout .seq{margin:8px 0 18px}.callout .seq>div{color:#f0f8ff}
 </style></head><body>
 <canvas id="bg"></canvas><main id="main"></main><canvas id="fx"></canvas>
 <button class="bar" id="menu">Chapter一覧</button><button class="bar" id="full">全画面</button>
@@ -133,13 +137,13 @@ const S=[[0],
 [6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ'],
 [6,'warm','暖房と加温は体幹から','車内は早めに暖房します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
 [6,'!','','【参考】<br>Active Rewarming|救急現場でできる加温は<br>[[限定的]]|最優先は、保温と速やかな搬送'],
-[6,'warn','【参考】現場でできることの限界','-[[できること]]：脱衣、毛布・アルミシートでの保温、車内の暖房、装備とプロトコルの範囲での体幹加温|-[[限られること]]：深部体温の測定、装備による加温|-[[現場ではできないこと]]：加温を目的とした温めた輸液の投与、ECMOなどの体外循環による加温'],
-[6,'temp','【参考】重症度で使い分ける','-[[軽度]]：シバリングによる熱産生が保たれているため、毛布やアルミシート、濡れた衣類の脱衣などで保温する|-[[中等度以降]]：熱産生が保たれないため、電気毛布や加温パックなどで体幹部を積極的に加温する方法が取られる|軽度でも、可能なら体幹加温を併用します。Active Rewarmingは外から熱を加える方法です。'],
-[6,'warm','【参考】温める場所は体幹','@わき|胸|背中#手足ではなく[[体幹]]を温めます。'],
-[6,'warn','【参考】熱源と熱傷予防','-[[大きめ]]の加温パックや電気毛布を使う|-直接肌に当てない|-皮膚をこまめに確認する|-小型のカイロは加温効果が乏しい'],
-[6,'drop','【参考】アフタードロップ','>手足を温める・動かす|手足の血管が開き血流が増える|冷たい血が体の中心へ戻る|[[深部体温がさらに低下]]'],
-[6,'snow','【参考】現場の手順','>濡れた衣類を除去|断熱と保温|可能なら体幹加温|水平のまま搬送#[[加温のために現場滞在を延ばさない]]'],
-[6,'heart','【参考】医療機関で行う加温','@温風式加温|温めた輸液|ECMOなど#現場でできない加温は、[[速やかに医療機関へつなぐ]]ことが大切です。'],
+[6,'!','【参考】救急現場での限界','-[[できること]]：脱衣、毛布・アルミシートでの保温、車内の暖房、装備とプロトコルの範囲での体幹加温|-[[現場では難しいこと]]：深部体温の測定、装備の制約を超える加温、加温を目的とした温めた輸液の投与、ECMOなどの体外循環による加温'],
+[6,'!','【参考】重症度で使い分ける','-[[軽度]]：シバリングによる熱産生が保たれているため、毛布やアルミシート、濡れた衣類の脱衣などで保温する|-[[中等度以降]]：熱産生が保たれないため、電気毛布や加温パックなどで体幹部を積極的に加温する方法が取られる|軽度でも、可能なら体幹加温を併用します。Active Rewarmingは外から熱を加える方法です。'],
+[6,'!','【参考】温める場所は体幹','@わき|胸|背中#手足ではなく[[体幹]]を温めます。'],
+[6,'!','【参考】熱源と熱傷予防','-[[大きめ]]の加温パックや電気毛布を使う|-直接肌に当てない|-皮膚をこまめに確認する|-小型のカイロは加温効果が乏しい'],
+[6,'!','【参考】アフタードロップ','>手足を温める・動かす|手足の血管が開き血流が増える|冷たい血が体の中心へ戻る|[[深部体温がさらに低下]]'],
+[6,'!','【参考】現場の手順','>濡れた衣類を除去|断熱と保温|可能なら体幹加温|水平のまま搬送#[[加温のために現場滞在を延ばさない]]'],
+[6,'!','【参考】医療機関で行う加温','@温風式加温|温めた輸液|ECMOなど#現場では難しい加温は、[[速やかに医療機関へつなぐ]]ことが大切です。'],
 [6,{c:['重症低体温の傷病者への対応で適切なのは？',['手足を強くこする','歩かせて熱を作る','水平を保ち静かに搬送する'],2,'刺激は心室細動のきっかけになりえます。']}],
 [6,{b:['ぬれた衣類を脱がせ、毛布と{アルミシート|アルミ|保温シート}で包み、加温は{体幹|胸部}を中心にする。意識がなければ脈と呼吸は最長{60|60秒|1分}秒確認する。','アルミシート、体幹、最長1分（60秒）です。']}],
 [6,'snow','まとめ：冷やさない、揺らさない、急ぐ','>脱衣と乾燥|保温|体幹の加温|愛護的な搬送#危険サインがあれば[[高次医療機関]]へ。'],
@@ -163,7 +167,7 @@ return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x
 function render(){
 const [ch,ic,h,t]=S[cur];
 if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>〜傷病者の命をつなぐ〜</p></div>';
-else if(ic=='!')main.innerHTML=`<div class="callout">${body(t)}</div>`;
+else if(ic=='!')main.innerHTML=`<div class="callout${h?' ref':''}">${h?`<h2>${h.replace(KW,'<em>$&</em>')}</h2>`:''}${body(t)}</div>`;
 else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h.replace(KW,'<em>$&</em>')}</h2>${body(t)}${IMG[h]?`<img class="pic" src="${IMG[h]}" alt="${h}">`:''}</div>`;
 else quiz(ic);
 if(cur)[...main.firstChild.children].forEach((e,i,a)=>{e.classList.add('in');e.style.animationDelay=i*.45/a.length+'s'});
