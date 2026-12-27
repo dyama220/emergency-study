@@ -88,6 +88,11 @@ h2{padding:12px 16px;border-radius:14px;background:linear-gradient(110deg,#0d2a7
 #zoom{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:#01030ce0;cursor:zoom-out;padding:calc(64px + env(safe-area-inset-top,0px)) 10px 20px}
 #zoom img{width:100%;height:100%;object-fit:contain}
 #zoom button{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px}
+.duo{display:grid;gap:14px;margin-bottom:14px}
+.duo>section{border:1px solid #bfefff77;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#1e6be066,#8fe8ff26);box-shadow:inset 0 0 18px #c9f4ff33}
+.duo h3{font-size:21px;color:#8ff3ff;text-shadow:0 0 10px #19d9ff;margin-bottom:6px}
+.callout .duo p,.duo p{font-size:clamp(17px,1.9vw,21px);font-weight:500;margin:0}
+@media(min-width:760px){.duo{grid-auto-flow:column;grid-auto-columns:1fr}}
 </style></head><body>
 <canvas id="bg"></canvas><main id="main"></main><canvas id="fx"></canvas>
 <button class="bar" id="menu">Chapter一覧</button><button class="bar" id="full">全画面</button>
@@ -98,7 +103,7 @@ const I={snow:'M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2',drop:
 const C=['低体温とは','どこで低体温になるか','重症度分類','低体温の危険性','小児の低体温リスク','救急隊ができる介入'];
 const S=[[0],
 [1,'temp','低体温症は「深部体温35℃以下」','体の中心（脳・心臓などの内臓）の温度が[[35℃以下]]になった状態です。|病気や事故で意図せず起こるものを[[偶発性低体温症]]と呼びます。'],
-[1,'temp','深部体温と救急現場','深部体温で測るのが望ましいですが、救急現場では、[[腋窩など表面体温の測定しかできません]]。|このことを念頭に置いて活動します。表面体温は低く・不正確に出ることがあるため、[[意識や全身状態]]も合わせて判断します。|深部体温が[[30℃近く]]になると、心電図は[[心房細動（AF）]]になりやすいと言われています。'],
+[1,'temp','深部体温と救急現場','=深部体温で測るのが望ましいですが、救急現場では、[[腋窩など表面体温の測定しかできません]]。|このことを念頭に置いて活動します。表面体温は低く・不正確に出ることがあるため、[[意識や全身状態]]も合わせて判断します。|深部体温が[[30℃近く]]になると、心電図は[[心房細動（AF）]]になりやすいと言われています。'],
 [1,'snow','熱は4つの経路で逃げる','@放射<br>空間へ|伝導<br>床や水へ|対流<br>風や水流|蒸発<br>汗や雨'],
 [1,{c:['冷たい床に倒れていた人が、床に熱をうばわれる仕組みは？',['対流','伝導','蒸発'],1,'直接触れた物へ熱が移るのが伝導です。']}],
 [1,{b:['深部体温が{35}℃以下を低体温症という。汗が乾くときに熱がうばわれる仕組みを{蒸発|じょうはつ}という。','深部体温35℃以下、蒸発です。']}],
@@ -124,7 +129,7 @@ const S=[[0],
 [3,{f:['心停止が迫る危険サインを挙げてください。',[['30'],['45','徐脈'],['90','血圧'],['心室','不整脈','VF','VT']],'深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈。']}],
 [4,'heart','心臓が刺激に弱くなる','徐脈や心房細動が現れ、心電図に[[J波（Osborn波）]]が出ることがあります。|30℃未満では乱暴な移動などで[[心室細動]]が起こりえます。'],
 [4,'warn','脳・呼吸・血液量も落ちる','意識と呼吸が抑えられます。尿が増える[[寒冷利尿]]で血液量が減ります。|薬の分解も遅くなります。'],
-[4,'heart','酸素消費量の変化','-[[ふるえている時期]]：代謝はふるえの強さに応じて[[2〜5倍]]になります。|-[[さらに冷えた時期]]：ふるえが消えると、むしろ酸素消費量は下がります。'],
+[4,'heart','酸素消費量の変化','=ふるえている時期~代謝はふるえの強さに応じて[[2〜5倍]]になります。|さらに冷えた時期~ふるえが消えると、むしろ酸素消費量は下がります。'],
 [4,'drop','血が止まりにくくなる','血を固める酵素と血小板の働きが落ち、[[凝固障害]]になります。|いわば[[血液がサラサラ]]の状態で、固まりにくくなります（血の粘り気が下がる意味ではありません）。'],
 [4,'warn','外傷死の三徴','@低体温|アシドーシス|凝固障害#3つがそろうと[[止血が難しく]]なり、死亡の危険が大きく高まります。'],
 [4,'heart','なぜ低体温が入るのか：悪循環','>出血で体が冷える|[[血が固まらない]]|出血が増える|[[アシドーシス]]|心臓と熱産生が弱る|さらに冷える'],
@@ -143,8 +148,8 @@ const S=[[0],
 [6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ'],
 [6,'warm','暖房と加温は体幹から','車内は早めに暖房します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
 [6,'!','','【参考】<br>Active Rewarming|救急現場でできる加温は<br>[[限定的]]|最優先は、保温と速やかな搬送'],
-[6,'!','【参考】救急現場での限界','-[[できること]]：脱衣、毛布・アルミシートでの保温、車内の暖房、装備とプロトコルの範囲での体幹加温|-[[現場では難しいこと]]：深部体温の測定、装備の制約を超える加温、加温を目的とした温めた輸液の投与、ECMOなどの体外循環による加温'],
-[6,'!','【参考】重症度で使い分ける','-[[軽度]]：シバリングによる熱産生が保たれているため、毛布やアルミシート、濡れた衣類の脱衣などで保温する|-[[中等度以降]]：熱産生が保たれないため、電気毛布や加温パックなどで体幹部を積極的に加温する方法が取られる|軽度でも、可能なら体幹加温を併用します。Active Rewarmingは外から熱を加える方法です。'],
+[6,'!','【参考】救急現場での限界','=できること~脱衣、毛布・アルミシートでの保温、車内の暖房、装備とプロトコルの範囲での体幹加温|現場では難しいこと~深部体温の測定、装備の制約を超える加温、加温を目的とした温めた輸液の投与、ECMOなどの体外循環による加温'],
+[6,'!','【参考】重症度で使い分ける','=軽度~シバリングによる熱産生が保たれているため、毛布やアルミシート、濡れた衣類の脱衣などで保温する|中等度以降~熱産生が保たれないため、電気毛布や加温パックなどで体幹部を積極的に加温する方法が取られる#軽度でも、可能なら体幹加温を併用します。Active Rewarmingは外から熱を加える方法です。'],
 [6,'!','【参考】温める場所は体幹','@わき|胸|背中#手足ではなく[[体幹]]を温めます。'],
 [6,'!','【参考】熱源と熱傷予防','-[[大きめ]]の加温パックや電気毛布を使う|-[[直接肌に当てない]]|-皮膚をこまめに確認する|-小型のカイロは加温効果が乏しい'],
 [6,'!','【参考】アフタードロップ','>手足を温める・動かす|手足の血管が開き血流が増える|冷たい血が体の中心へ戻る|[[深部体温がさらに低下]]'],
@@ -166,7 +171,8 @@ function toast(m){const t=$('toast');t.innerHTML=`<em>${m}</em>`;clearTimeout(t.
 const grade=r=>r>=.7?['正解','#2f8cff']:r>=.4?['まあ正解','#8ff6ff']:['残念','#c65cff'];
 function judge([l,c],html){done.add(cur);save();$('res').innerHTML=`<p><em>${l}</em></p>${html}`;const j=$('judge');document.activeElement.blur();document.body.classList.add('still');
 j.innerHTML=`<div class="big" style="color:${c}">${l}</div><div class="box">${html}<button id="ok">閉じる</button></div>`;if(l!='残念')j.insertAdjacentHTML('afterbegin','<div class="ice" aria-hidden="true">'+Array.from({length:18},()=>`<i style="left:${R(0,92)}%;top:${R(3,88)}%;width:${R(28,80)}px;animation-delay:${R(0,.8)}s,${R(1,2)}s"></i>`).join('')+Array.from({length:30},()=>`<b style="left:${R(2,95)}%;top:${R(2,95)}%;width:${R(10,28)}px;animation-delay:-${R(0,1.6)}s"></b>`).join('')+'</div>');j.style.display='flex';j.scrollTop=0;$('ok').onclick=()=>{j.style.display='none';document.body.classList.remove('still')}}
-function body(t){const k={'@':'circle','>':'flow','%':'circle arrow'}[t[0]];if(k){const [a,n]=t.slice(1).split('#');return `<div class="seq ${k}">${a.split('|').map(x=>`<div>${rich(x)}</div>`).join('')}</div>`+(n?`<p>${rich(n)}</p>`:'')}
+function body(t){if(t[0]=='='){const [c,n]=t.slice(1).split('#');return `<div class="duo">${c.split('|').map(x=>{const [h,v]=x.includes('~')?x.split('~'):['',x];return `<section>${h?`<h3>${h}</h3>`:''}<p>${rich(v)}</p></section>`}).join('')}</div>`+(n?`<p>${rich(n)}</p>`:'')}
+const k={'@':'circle','>':'flow','%':'circle arrow'}[t[0]];if(k){const [a,n]=t.slice(1).split('#');return `<div class="seq ${k}">${a.split('|').map(x=>`<div>${rich(x)}</div>`).join('')}</div>`+(n?`<p>${rich(n)}</p>`:'')}
 return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x)}</p>`).join('')}
 function render(){
 const [ch,ic,h,t]=S[cur];
