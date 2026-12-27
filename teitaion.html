@@ -52,6 +52,14 @@ input{width:8.5em;padding:3px 8px;margin:0 4px}
 .box{width:100%;max-width:640px;border:1px solid #9eeaff88;border-radius:18px;padding:20px;background:#0c1d55;animation:up .7s .8s both}
 body.still .card{animation-play-state:paused}
 #toast{position:fixed;z-index:9;left:16px;right:16px;bottom:80px;text-align:center;pointer-events:none}
+p,li{font-size:clamp(17px,2.4vw,23px)}.seq>div{font-size:17px}
+.arrow>div+div{margin-top:36px;position:relative}.arrow>div+div::before{content:'▼';position:absolute;top:-32px;left:0;right:0;color:#8ff3ff}
+@media(min-width:760px){.arrow>div+div{margin:0 0 0 30px}.arrow>div+div::before{content:'▶︎';top:50%;transform:translateY(-50%);left:-30px;right:auto}}
+.box{position:relative;background:linear-gradient(135deg,#bfefff33,#4aa8ff1f,#dff8ff2b);backdrop-filter:blur(12px);box-shadow:inset 0 0 24px #dff8ff44,0 0 24px #19d9ff33}
+.over>.big{position:relative;margin-top:auto}.over>.box{margin-bottom:auto}
+.ice{position:fixed;inset:0;margin:0;pointer-events:none}
+.ice i{position:absolute;aspect-ratio:1;background:linear-gradient(135deg,#ffffffaa,#7fd8ff33 45%,#3b8bff55);clip-path:polygon(25% 3%,78% 0,100% 40%,84% 94%,30% 100%,0 58%);animation:pop .7s both,bob 3s ease-in-out infinite alternate}
+@keyframes pop{from{opacity:0;scale:.2}}@keyframes bob{to{transform:translateY(-22px) rotate(25deg)}}
 </style></head><body>
 <canvas id="bg"></canvas><main id="main"></main><canvas id="fx"></canvas>
 <button class="bar" id="menu">Chapter一覧</button><button class="bar" id="full">全画面</button>
@@ -62,11 +70,12 @@ const I={snow:'M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2',drop:
 const C=['低体温とは','どこで低体温になるか','小児の低体温リスク','重症度分類','何が危険なのか','救急隊ができる介入'];
 const S=[[0],
 [1,'temp','低体温症は「深部体温35℃以下」','体の中心（脳・心臓などの内臓）の温度が[[35℃以下]]になった状態です。|病気や事故で意図せず起こるものを[[偶発性低体温症]]と呼びます。'],
-[1,'temp','測るのは「体の中心の温度」','直腸温・膀胱温・食道温などが[[深部体温]]です。腋窩（わきの下）の温度は低く出やすく、あてになりません。|現場では低い温度まで測れる体温計を使い、測れなければ[[意識レベル]]で判断します。'],
+[1,'temp','深部体温と救急現場','深部体温で測るのが望ましいですが、救急現場では[[腋窩などの表面体温しか測定できない]]ことが多くあります。|このことを念頭に置いて活動します。表面体温は低く・不正確に出ることがあるため、[[意識や全身状態]]も合わせて判断します。|深部体温が[[30℃近く]]になると、心電図は[[心房細動（AF）]]になりやすいと言われています。'],
 [1,'snow','熱は4つの経路で逃げる','@放射<br>空間へ|伝導<br>床や水へ|対流<br>風や水流|蒸発<br>汗や雨'],
 [1,{c:['冷たい床に倒れていた人が、床に熱をうばわれる仕組みは？',['対流','伝導','蒸発'],1,'直接触れた物へ熱が移るのが伝導です。']}],
 [1,{b:['深部体温が{35}℃以下を低体温症という。汗が乾くときに熱がうばわれる仕組みを{蒸発|じょうはつ}という。','深部体温35℃以下、蒸発です。']}],
-[2,'warn','低体温に至る原因','@寒冷環境への暴露|雨と風|水難事故|山岳事故|屋内で動けない高齢者|敗血症|低血糖・脳卒中|飲酒・薬物|大量の発汗|外傷・出血'],
+[2,'warn','低体温に至る原因①屋外・外傷','@寒冷環境への暴露|雨と風|水難事故|山岳・崖|外傷出血'],
+[2,'warn','低体温に至る原因②屋内・病気','@屋内で動けない高齢者|敗血症|カテコラミン<br>リリース|飲酒・薬物#カテコラミンが出て[[冷汗]]で体がぬれると、冷えやすくなります。'],
 [2,'snow','屋外だけでなく屋内でも起こる','寒冷環境への暴露は典型例です。さらに[[高齢者が室内で倒れて動けない]]例も要注意です。|飲酒、薬物、低血糖、脳卒中、栄養不良は危険を高めます。'],
 [2,'drop','雨と風は「冬でなくても」危険','ぬれた服は保温力を失い、風が[[蒸発と対流]]を強めます。春や秋でも起こります。'],
 [2,'drop','水難事故は急速に冷える','水は空気の[[約25倍]]熱を伝えやすいとされます。|救出後も冷えは続きます。溺水では[[低酸素]]の対応を優先して考えます。'],
@@ -80,16 +89,18 @@ const S=[[0],
 [3,'warn','自分で訴えられず、逃げられない','寒いと言えず、着替えもできません。|不自然な状況、合わない服装、説明の食い違いがあれば[[虐待やネグレクト]]も考え、医療機関へ引き継ぎます。'],
 [3,{b:['小児は体重に比べて{体表面積|表面積}が大きく、蓄えた糖が少ないので{低血糖}になりやすい。','体表面積と低血糖がポイントです。']}],
 [3,{c:['乳児の低体温対策で最も適切なのは？',['体をこすって温める','ぬれた衣類を替え、頭も覆う','寒がる訴えを待つ'],1,'乳児は訴えられず、頭からの熱の逃げも大きいです。']}],
-[4,'temp','体温による3段階','-[[軽症]] 32〜35℃：ふるえ、頻脈、判断力の低下|-[[中等症]] 28〜32℃：ふるえが弱まり消える、意識障害、徐脈、不整脈|-[[重症]] 28℃未満：昏睡、呼吸抑制、心室細動、心停止'],
-[4,'q','体温が測れないときは意識を見る','改訂スイス分類はAVPUを使い、[[心停止の危険度]]を見積もります。|-I：清明（A）危険は低い|-II：声に反応（V）中等度|-III：痛みのみ・無反応（P/U）で生命徴候あり 高い|-IV：生命徴候なし 心停止'],
+[4,'temp','低体温の分類','%軽症|中等度|重度'],
+[4,'temp','軽症：32〜35℃','-[[ふるえ]]、頻脈、呼吸が速い|-判断力の低下、ろれつが回りにくい|-対応：[[脱衣・乾燥・保温]]で冷えを止める'],
+[4,'warn','中等度：28〜32℃','-ふるえが弱まり、[[消える]]|-意識障害、徐脈、[[心房細動]]、J波|-対応：[[水平で安静]]、体幹加温、心電図監視'],
+[4,'heart','重度：28℃未満','-昏睡、呼吸抑制、血圧低下|-[[心室細動]]や心停止の危険|-対応：脈と呼吸を最長60秒確認し、[[ECMO]]が可能な施設を考える'],
 [4,'warn','心停止が迫るサイン','[[深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈]]。|体外式膜型人工肺（[[ECMO]]）で加温できる施設への搬送を考えます。'],
 [4,'q','分類のわなに注意','頭部外傷、中毒、窒息でも意識は下がります。意識だけで[[低体温のせいと決めつけない]]こと。'],
-[4,{c:['深部体温30℃の重症度は？',['軽症','中等症','重症'],1,'28〜32℃は中等症です。心停止の危険が高まる点にも注意します。']}],
+[4,{c:['深部体温30℃の重症度は？',['軽症','中等度','重度'],1,'28〜32℃は中等度です。心停止の危険が高まる点にも注意します。']}],
 [4,{f:['心停止が迫る危険サインを挙げてください。',[['30'],['45','徐脈'],['90','血圧'],['心室','不整脈','VF','VT']],'深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈。']}],
 [5,'heart','心臓が刺激に弱くなる','徐脈や心房細動が現れ、心電図に[[J波（Osborn波）]]が出ることがあります。|30℃未満では乱暴な移動などで[[心室細動]]が起こりえます。'],
 [5,'warn','脳・呼吸・血液量も落ちる','意識と呼吸が抑えられます。尿が増える[[寒冷利尿]]で血液量が減ります。|薬の分解も遅くなります。'],
 [5,'heart','酸素消費量の変化','-[[ふるえている時期]]：代謝はふるえの強さに応じて[[2〜5倍]]になります。|-[[さらに冷えた時期]]：ふるえが消えると、むしろ酸素消費量は下がります。'],
-[5,'drop','血が止まりにくくなる','血を固める酵素と血小板の働きが落ち、[[凝固障害]]になります。|検査は37℃で行うため、数値が実際より良く見えることがあります。'],
+[5,'drop','血が止まりにくくなる','血を固める酵素と血小板の働きが落ち、[[凝固障害]]になります。|いわば[[血液がサラサラ]]の状態で、固まりにくくなります（血の粘り気が下がる意味ではありません）。'],
 [5,'warn','外傷死の三徴','@低体温|アシドーシス|凝固障害#3つがそろうと[[止血が難しく]]なり、死亡の危険が大きく高まります。'],
 [5,'heart','なぜ低体温が入るのか：悪循環','>出血で体が冷える|[[血が固まらない]]|出血が増える|[[アシドーシス]]|心臓と熱産生が弱る|さらに冷える'],
 [5,{b:['外傷死の三徴は、低体温、{アシドーシス|代謝性アシドーシス}、{凝固障害|凝固異常|血液凝固障害}である。','3つは互いに悪化させ合います。']}],
@@ -98,7 +109,7 @@ const S=[[0],
 [6,'heart','脈と呼吸は最長1分かけて確認','低体温では脈も呼吸もとても弱く遅くなります。意識がなければ[[最長60秒]]確認します。|心停止なら通常どおりCPRを開始し、体温だけで死亡と判断しません。'],
 [6,'heart','30℃未満の心停止は特別','除細動や薬が効きにくくなります。ERC 2025では除細動は3回まで試み、無効なら30℃を超えるまで待つ考え方です。|実施は[[地域のMCプロトコルと指示医師]]に従います。'],
 [6,'drop','ぬれた衣類は脱がせて乾かす','寒風を避け、車内などで行います。衣類は[[切って]]外すと体を動かさずに済みます。|水分は押さえるように拭き、露出は最小限にします。'],
-[6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ|アルミシートは[[熱を作りません]]。毛布と併用します。'],
+[6,'warm','毛布とアルミシートで包む','-体の下にも敷き、[[床からの伝導]]を断つ|-乾いた毛布で体と頭を包む|-外側をアルミシートなどで覆い、風と蒸発を防ぐ'],
 [6,'warm','暖房と加温は体幹から','車内は早めに暖房します。加温材があれば[[胸・わき・背中]]などの体幹へ。|直接肌に当てず、低温やけどを確認します。手足を先に温めると冷たい血が戻り体温がさらに下がる恐れがあります。'],
 [6,{c:['重症低体温の傷病者への対応で適切なのは？',['手足を強くこする','歩かせて熱を作る','水平を保ち静かに搬送する'],2,'刺激は心室細動のきっかけになりえます。']}],
 [6,{b:['ぬれた衣類を脱がせ、毛布と{アルミシート|アルミ|保温シート}で包み、加温は{体幹|胸部}を中心にする。意識がなければ脈と呼吸は最長{60|60秒|1分}秒確認する。','アルミシート、体幹、最長1分（60秒）です。']}],
@@ -108,21 +119,22 @@ const $=id=>document.getElementById(id),main=$('main'),pad=n=>'Chapter'+String(n
 const rich=t=>t.replace(/\[\[(.*?)\]\]/g,'<em>$1</em>');
 const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[\s℃、。]/g,'');
 const icon=k=>`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
-let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides';
+let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v2';
 // 画像：{'スライドの見出し':'data:image/...'} を追加。無いスライドは非表示
 const IMG={};
+const KW=/35℃以下|表面体温|救急現場|4つの経路|原因|屋内でも|雨と風|急速に冷える|悪条件|体温は下がる|発汗|冷えるのが速い|弱い|逃げられない|分類|32〜35℃|28〜32℃|28℃未満|心停止|わな|刺激に弱く|血液量も落ちる|酸素消費量|止まりにくく|三徴|悪循環|水平に|最長1分|特別|ぬれた衣類|毛布|体幹|冷やさない、揺らさない、急ぐ|指針/g;
 const isQ=i=>typeof S[i][1]=='object';
 function save(){if(ready)try{localStorage.setItem(KEY,JSON.stringify({cur,done:[...done]}))}catch(e){}}
 function toast(m){const t=$('toast');t.innerHTML=`<em>${m}</em>`;clearTimeout(t.t);t.t=setTimeout(()=>t.innerHTML='',2200)}
 const grade=r=>r>=.7?['正解','#2f8cff']:r>=.4?['まあ正解','#8ff6ff']:['残念','#c65cff'];
 function judge([l,c],html){done.add(cur);save();$('res').innerHTML=`<p><em>${l}</em></p>${html}`;const j=$('judge');document.activeElement.blur();document.body.classList.add('still');
-j.innerHTML=`<div class="big" style="color:${c}">${l}</div><div class="box">${html}<button id="ok">閉じる</button></div>`;j.style.display='flex';j.scrollTop=0;$('ok').onclick=()=>{j.style.display='none';document.body.classList.remove('still')}}
-function body(t){const k={'@':'circle','>':'flow'}[t[0]];if(k){const [a,n]=t.slice(1).split('#');return `<div class="seq ${k}">${a.split('|').map(x=>`<div>${rich(x)}</div>`).join('')}</div>`+(n?`<p>${rich(n)}</p>`:'')}
+j.innerHTML=`<div class="big" style="color:${c}">${l}</div><div class="box">${html}<button id="ok">閉じる</button></div>`;if(l!='残念')j.insertAdjacentHTML('afterbegin','<div class="ice" aria-hidden="true">'+Array.from({length:18},()=>`<i style="left:${R(0,92)}%;top:${R(3,88)}%;width:${R(28,80)}px;animation-delay:${R(0,.8)}s,${R(1,2)}s"></i>`).join('')+'</div>');j.style.display='flex';j.scrollTop=0;$('ok').onclick=()=>{j.style.display='none';document.body.classList.remove('still')}}
+function body(t){const k={'@':'circle','>':'flow','%':'circle arrow'}[t[0]];if(k){const [a,n]=t.slice(1).split('#');return `<div class="seq ${k}">${a.split('|').map(x=>`<div>${rich(x)}</div>`).join('')}</div>`+(n?`<p>${rich(n)}</p>`:'')}
 return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x)}</p>`).join('')}
 function render(){
 const [ch,ic,h,t]=S[cur];
 if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>傷病者の命をつなぐ</p></div>';
-else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h}</h2>${body(t)}${IMG[h]?`<img class="pic" src="${IMG[h]}" alt="${h}">`:''}</div>`;
+else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h.replace(KW,'<em>$&</em>')}</h2>${body(t)}${IMG[h]?`<img class="pic" src="${IMG[h]}" alt="${h}">`:''}</div>`;
 else quiz(ic);
 if(cur)[...main.firstChild.children].forEach((e,i,a)=>{e.classList.add('in');e.style.animationDelay=i*.45/a.length+'s'});
 main.scrollTop=0;$('num').textContent=`${cur+1} / ${S.length}`;
