@@ -72,6 +72,13 @@ body.home::before{content:'';position:fixed;inset:0;background:#0008}
 @keyframes twinkle{0%,100%{opacity:0;scale:.2;rotate:0deg}50%{opacity:1;scale:1.2;rotate:45deg}}
 #resume p{margin-bottom:28px}#resume button{margin:6px;padding:14px 34px;font-size:19px}
 #yes{color:#031238;background:#8ff6ff;font-weight:900;box-shadow:0 0 14px #8ff6ff,0 0 36px #19d9ff}
+.callout{margin:auto;width:100%;max-width:860px;text-align:center;font-weight:900}
+.callout p{font-size:clamp(25px,4.6vw,48px);line-height:1.7}
+.callout li{border:0;padding:0;font-size:clamp(28px,5vw,52px);color:#8ff6ff;text-shadow:0 0 8px #8ff6ff,0 0 24px #19d9ff}
+.callout li::before{content:'・'}
+h2{padding:12px 16px;border-radius:14px;background:linear-gradient(110deg,#0d2a78,#050d2e,#0d2a78);background-size:250% 100%;animation:key 5s ease-in-out infinite alternate}
+@keyframes key{to{background-position:100% 0}}
+.card h2.in{animation:up .55s both,key 5s ease-in-out infinite alternate}
 </style></head><body>
 <canvas id="bg"></canvas><main id="main"></main><canvas id="fx"></canvas>
 <button class="bar" id="menu">Chapter一覧</button><button class="bar" id="full">全画面</button>
@@ -98,8 +105,10 @@ const S=[[0],
 [2,{c:['敗血症の傷病者の低体温で正しいのは？',['重症のサインになりうる','感染が軽い証拠','敗血症では起こらない'],0,'低体温を伴う敗血症は予後が悪い傾向があります。']}],
 [3,'temp','低体温の分類','%軽症|中等度|重度'],
 [3,'temp','軽症：32〜35℃','-[[ふるえ]]、頻脈、呼吸が速い|-判断力の低下、ろれつが回りにくい|-対応：[[脱衣・乾燥・保温]]で冷えを止める'],
+[3,'!','','35度以下から<br>[[低体温]]に該当することに注意！'],
 [3,'warn','中等度：28〜32℃','-ふるえが弱まり、[[消える]]|-意識障害、徐脈、[[心房細動]]、J波|-対応：[[水平で安静]]、体幹加温、心電図監視'],
 [3,'heart','重度：28℃未満','-昏睡、呼吸抑制、血圧低下|-[[心室細動]]や心停止の危険|-対応：[[ECMO]]が可能な施設を考える'],
+[3,'!','','救急隊は、深部体温が測定できないため|-温度の測定|-意識状態の確認|-心電図波形|から[[総合的に判断！]]'],
 [3,'warn','心停止が迫るサイン','[[深部体温30℃未満、心拍45回/分未満、収縮期血圧90mmHg未満、心室性不整脈]]。|体外式膜型人工肺（[[ECMO]]）で加温できる施設への搬送を考えます。'],
 [3,'q','分類のわなに注意','頭部外傷、中毒、窒息でも意識は下がります。意識だけで[[低体温のせいと決めつけない]]こと。'],
 [3,{c:['深部体温30℃の重症度は？',['軽症','中等度','重度'],1,'28〜32℃は中等度です。心停止の危険が高まる点にも注意します。']}],
@@ -131,7 +140,7 @@ const $=id=>document.getElementById(id),main=$('main'),pad=n=>'Chapter'+String(n
 const rich=t=>t.replace(/\[\[(.*?)\]\]/g,'<em>$1</em>');
 const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[\s℃、。]/g,'');
 const icon=k=>`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
-let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v3';
+let cur=0,timer,ready=false;const done=new Set(),KEY='hypo-slides-v4';
 // 画像：{'スライドの見出し':'data:image/...'} を追加。無いスライドは非表示
 const IMG={};
 const KW=/35℃以下|表面体温|救急現場|4つの経路|原因|屋内でも|雨と風|急速に冷える|悪条件|体温は下がる|発汗|冷えるのが速い|弱い|逃げられない|分類|32〜35℃|28〜32℃|28℃未満|心停止|わな|刺激に弱く|血液量も落ちる|酸素消費量|止まりにくく|三徴|悪循環|水平に|最長1分|特別|ぬれた衣類|毛布|体幹|冷やさない、揺らさない、急ぐ|指針/g;
@@ -146,10 +155,11 @@ return t.split('|').map(x=>x[0]=='-'?`<li>${rich(x.slice(1))}</li>`:`<p>${rich(x
 function render(){
 const [ch,ic,h,t]=S[cur];
 if(!cur)main.innerHTML='<div class="title"><h1>低体温について</h1><p>傷病者の命をつなぐ</p></div>';
+else if(ic=='!')main.innerHTML=`<div class="callout">${body(t)}</div>`;
 else if(typeof ic=='string')main.innerHTML=`<div class="card">${icon(ic)}<h2>${h.replace(KW,'<em>$&</em>')}</h2>${body(t)}${IMG[h]?`<img class="pic" src="${IMG[h]}" alt="${h}">`:''}</div>`;
 else quiz(ic);
 if(cur)[...main.firstChild.children].forEach((e,i,a)=>{e.classList.add('in');e.style.animationDelay=i*.45/a.length+'s'});
-main.scrollTop=0;document.body.classList.toggle('home',!cur);$('num').textContent=`${cur+1} / ${S.length}`;
+main.scrollTop=0;document.body.classList.toggle('home',!cur||ic=='!');$('num').textContent=`${cur+1} / ${S.length}`;
 }
 function quiz(q){
 const type=q.c?'3択テスト':q.f?'自由記載テスト':'虫食いテスト',d=q.c||q.f||q.b;let k=0;
